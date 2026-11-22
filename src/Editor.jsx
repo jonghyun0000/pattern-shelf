@@ -1,7 +1,7 @@
 import React, { useId, useRef, useState } from 'react'
 import { ChevronDown, ImagePlus, Image as ImageIcon, Save, Trash2 } from 'lucide-react'
 import { makeThumbnail, personalCategories } from './library.js'
-import { terms } from './terms.js'
+import { fieldOf, fields as dictionaryFields, terms } from './terms.js'
 import './forms.css'
 
 const initialFields = {
@@ -97,7 +97,9 @@ export default function Editor({ term, onSave, onCancel }) {
         <div className="sf-select"><select id={formId + 'kind'} value={fields.kind}
           onChange={e => update('kind', e.target.value)}>
           <option value="note">기본 용어 카드</option>
-          {terms.map(item => <option key={item.kind} value={item.kind}>{item.name}</option>)}
+          {dictionaryFields.map(field => <optgroup key={field} label={field}>
+            {terms.filter(item => fieldOf(item) === field).map(item => <option key={item.kind} value={item.kind}>{item.name}</option>)}
+          </optgroup>)}
         </select><ChevronDown size={16} aria-hidden="true"/></div>
       </div>
     </div>

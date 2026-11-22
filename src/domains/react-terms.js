@@ -1,0 +1,73 @@
+const entries = [
+  {
+    id: 'react-component', name: '컴포넌트', en: 'Component',
+    description: '모양과 동작을 한곳에 묶어 화면 여러 곳에서 다시 사용할 수 있는 UI 단위.',
+    usage: '책마다 제목과 표지가 달라도 카드 구조가 같다면 책 카드 컴포넌트를 만드세요. 목록에는 같은 컴포넌트를 필요한 수만큼 배치할 수 있어요.',
+    prompt: '책 표지와 제목을 보여 주는 BookCard 컴포넌트를 만들어 줘. 책을 한 권 추가하면 같은 디자인의 카드가 목록에 나타나게 해 줘.',
+    keywords: ['리액트', '재사용', 'UI 조각', '함수 컴포넌트', 'component'],
+    doc: 'your-first-component', docName: '첫 번째 컴포넌트',
+  },
+  {
+    id: 'react-props', name: '프롭스', en: 'Props',
+    description: '부모 컴포넌트가 자식 컴포넌트에 전달하는 입력값.',
+    usage: '할 일의 우선순위를 부모가 정하고 배지는 그 값에 맞는 문구와 색을 보여 줄 때 씁니다. 설정을 바꾸려면 부모에서 새 값을 전달해요.',
+    prompt: '부모가 priority 값을 바꾸면 자식 PriorityBadge의 문구와 색이 함께 바뀌게 해 줘. 자식은 전달받은 값을 읽어서 화면에 표시해 줘.',
+    keywords: ['리액트', '속성', '부모 자식', '데이터 전달', '프롭', '프로퍼티', 'props'],
+    doc: 'passing-props-to-a-component', docName: '컴포넌트에 props 전달하기',
+  },
+  {
+    id: 'react-state', name: '상태', en: 'State',
+    description: '컴포넌트가 다음 렌더링까지 기억하고, 바뀔 때 화면에 반영하는 값.',
+    usage: '좋아요 수, 입력 중인 글, 열린 패널처럼 사용자 동작에 따라 달라지는 값을 보관할 때 씁니다. 숫자를 연달아 올릴 때는 바로 전 값을 기준으로 갱신하세요.',
+    prompt: '좋아요 카운터를 useState로 만들어 줘. 버튼을 누를 때마다 이전 개수에 1을 더하고, 초기화 버튼을 누르면 0으로 돌아가게 해 줘.',
+    keywords: ['리액트', '스테이트', '유즈스테이트', 'useState', '카운터', '상태 변경'],
+    doc: 'state-a-components-memory', docName: '컴포넌트의 기억 저장소',
+  },
+  {
+    id: 'react-event', name: '이벤트 핸들러', en: 'Event Handler',
+    description: '클릭이나 입력 같은 이벤트가 일어났을 때 React가 호출하도록 연결한 함수.',
+    usage: '메모를 열기만 했을 때는 두고, 저장 버튼을 눌렀을 때만 저장 동작을 실행하고 싶을 때 씁니다. 버튼의 onClick에 함수를 전달하세요.',
+    prompt: '저장 버튼의 onClick에 handleSave 함수를 연결해 줘. 사용자가 버튼을 누를 때만 저장하고, 처리한 횟수를 예시 로그에 표시해 줘.',
+    keywords: ['리액트', '이벤트 처리', '클릭', 'onClick', '콜백', '핸들러'],
+    doc: 'responding-to-events', docName: '이벤트에 응답하기',
+  },
+  {
+    id: 'react-conditional', name: '조건부 렌더링', en: 'Conditional Rendering',
+    description: '조건을 검사해 화면에 보여 줄 요소를 선택하거나 생략하는 방식.',
+    usage: '재고가 남아 있으면 장바구니 버튼을, 품절이면 재입고 안내를 보여 줄 수 있어요. 두 상태의 화면을 하나씩 확인해 두면 빠뜨린 안내를 찾기 쉽습니다.',
+    prompt: '상품 카드에서 재고가 있으면 “담기”를, 없으면 “품절”과 재입고 안내를 보여 줘. 재고를 바꿔 두 화면을 비교할 수 있는 예시도 만들어 줘.',
+    keywords: ['리액트', '조건문', '분기', '화면 전환', '삼항 연산자', '조건 렌더링'],
+    doc: 'conditional-rendering', docName: '조건부 렌더링',
+  },
+  {
+    id: 'react-key', name: '리스트 키', en: 'List Key',
+    description: '같은 목록에서 React가 항목을 계속 식별할 수 있게 해 주는 고유하고 안정적인 값.',
+    usage: '할 일의 순서를 바꿔도 체크 상태가 같은 할 일에 남아야 할 때 씁니다. 데이터에 저장한 항목 ID를 key로 지정하면 React가 이동한 항목을 알아봐요.',
+    prompt: '각 할 일의 고정 ID를 key로 쓰는 체크 목록을 만들어 줘. 체크한 뒤 순서를 뒤집어도 같은 할 일이 체크되어 있게 해 줘.',
+    keywords: ['리액트', '키', '고유 ID', '목록', '재정렬', 'map', 'key'],
+    doc: 'rendering-lists', docName: '리스트 렌더링',
+  },
+  {
+    id: 'react-effect', name: '이펙트', en: 'Effect',
+    description: '렌더링된 화면의 상태에 맞춰 타이머 같은 외부 시스템을 연결하고 동기화하는 로직.',
+    usage: '스톱워치를 실행할 때 브라우저 타이머를 시작하고, 멈추거나 화면을 닫을 때 타이머를 정리할 수 있어요. 시작과 정리를 한 쌍으로 두면 중복 실행을 막습니다.',
+    prompt: '실행 상태에 따라 useEffect에서 타이머를 시작하는 스톱워치를 만들어 줘. 일시 정지하거나 컴포넌트가 사라질 때 타이머를 해제해 줘.',
+    keywords: ['리액트', '유즈이펙트', 'useEffect', '클린업', 'cleanup', '동기화', '타이머'],
+    doc: 'synchronizing-with-effects', docName: '이펙트로 동기화하기',
+  },
+  {
+    id: 'react-context', name: '컨텍스트', en: 'Context',
+    description: '상위 컴포넌트에서 제공한 값을 아래쪽 컴포넌트들이 중간 단계를 거치지 않고 읽는 방식.',
+    usage: '여러 단계 아래에 있는 메뉴와 카드가 같은 테마를 써야 할 때 씁니다. 각 소비자는 가장 가까운 상위 제공자의 값을 읽고, 값이 바뀌면 새 값으로 표시해요.',
+    prompt: 'ThemeContext로 색상 테마를 제공해 줘. 상단에서 테마를 바꾸면 아래의 메뉴와 카드가 useContext로 같은 색을 읽어 함께 바뀌게 해 줘.',
+    keywords: ['리액트', '콘텍스트', 'useContext', 'Provider', '테마', '프롭 드릴링'],
+    doc: 'passing-data-deeply-with-context', docName: '컨텍스트로 데이터 전달하기',
+  },
+]
+
+export const reactTerms = entries.map(({ doc, docName, ...entry }) => ({
+  ...entry,
+  kind: entry.id,
+  category: 'React',
+  source: { label: 'React 공식 문서 · ' + docName, url: 'https://react.dev/learn/' + doc },
+}))

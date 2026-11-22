@@ -2,17 +2,25 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   Archive, Bookmark, BookOpen, Check, ChevronDown, Copy, Download,
   Grid2X2, Layers3, LayoutGrid, List, MessageSquare,
-  Plus, Route, Search, SlidersHorizontal, Sparkles, SquareCode, X
+  Plus, Route, Search, SlidersHorizontal, Sparkles, SquareCode, X, Atom, Database, GitBranch, ChartNoAxesColumnIncreasing, ExternalLink
 } from 'lucide-react'
-import { categories, terms } from './terms.js'
+import { fields, fieldOf, uiCategories, terms } from './terms.js'
 import { changeLibrary, initialLibrary, mergeLibrary, subscribeLibrary } from './library.js'
 import Preview from './Preview.jsx'
+import ReactExamples from './domains/ReactExamples.jsx'
+import ApiExamples from './domains/ApiExamples.jsx'
+import GitExamples from './domains/GitExamples.jsx'
+import ProductExamples from './domains/ProductExamples.jsx'
 import Editor from './Editor.jsx'
 import Backup from './Backup.jsx'
 
 const categoryIcons = { '전체': LayoutGrid, '입력 요소': SlidersHorizontal, '내비게이션': Route, '피드백': MessageSquare, '레이아웃·콘텐츠': Layers3, '개발 개념': SquareCode }
+const fieldIcons = { '전체': LayoutGrid, 'UI 디자인': Layers3, React: Atom, 'API·데이터': Database, 'Git·배포': GitBranch, '기획·분석': ChartNoAxesColumnIncreasing, '개발 개념': SquareCode }
+const demosByField = { React: ReactExamples, 'API·데이터': ApiExamples, 'Git·배포': GitExamples, '기획·분석': ProductExamples }
+const fieldByKind = new Map(terms.map(term => [term.kind, fieldOf(term)]))
 const norm = value => value.normalize('NFKC').toLocaleLowerCase().replace(/[\s·_-]+/g, '')
-const categoryStyle = value => ['blue', 'amber', 'green', 'violet', 'pink'][[...categories, '개발 개념'].indexOf(value)] || 'blue'
+const tagStyles = { '입력 요소':'blue', '내비게이션':'amber', '피드백':'green', '레이아웃·콘텐츠':'violet', '개발 개념':'pink', React:'blue', 'API·데이터':'green', 'Git·배포':'violet', '기획·분석':'rose' }
+const categoryStyle = value => tagStyles[value] || 'blue'
 
 function CategoryTag({ category }) {
   return <span className={'category-tag ' + categoryStyle(category)}><i />{category}</span>
@@ -21,7 +29,8 @@ function CategoryTag({ category }) {
 function Illustration({ term, live = false }) {
   if (term.image) return <div className="user-image-stage"><img src={term.image} alt={term.name + ' 예시 이미지'} /></div>
   if (term.kind === 'note') return <div className="note-stage"><div className="note-page"><BookOpen size={19} /><strong>{term.name}</strong><span /><span /></div></div>
-  return <Preview kind={term.kind} live={live} />
+  const Example = demosByField[fieldByKind.get(term.kind)] || Preview
+  return <Example kind={term.kind} live={live} />
 }
 
 function TermCard({ term, saved, open, bookmark }) {
@@ -76,6 +85,7 @@ function Detail({ term, saved, bookmark, edit, remove, notify }) {
     <div className="detail-example"><Illustration term={term} live /></div>
     {term.usage && <section className="detail-section"><h3><BookOpen size={17} />이럴 때 써요</h3><p>{term.usage}</p></section>}
     {term.prompt && <section className="prompt-block"><div><h3><Sparkles size={17} />AI 요청 예시</h3><button className="copy-button" onClick={copy}>{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? '복사됨' : '복사'}</button></div><p>{term.prompt}</p></section>}
+    {term.source && <a className="detail-source" href={term.source.url} target="_blank" rel="noreferrer"><BookOpen size={15} />{term.source.label}<ExternalLink size={13}/></a>}
     {custom && <div className="custom-tools">
       {confirm ? <><span>이 용어를 삭제할까요?</span><button className="text-action" onClick={() => setConfirm(false)}>취소</button><button className="text-action danger" onClick={remove}>삭제하기</button></> :
       <><button className="text-action" onClick={edit}>용어 수정</button><button className="text-action danger" onClick={() => setConfirm(true)}>삭제</button></>}
@@ -87,7 +97,7 @@ function Hero() {
   return <section className="hero" aria-labelledby="hero-title">
     <div className="hero-copy"><div className="eyebrow"><BookOpen size={15} strokeWidth={2.2} /> VISUAL DICTIONARY</div>
       <h1 id="hero-title">눈으로 보는 <br /><span>개발 용어 사전</span></h1>
-      <p>이름이 떠오르지 않는 UI, 예시로 찾고 내 서가에 담아 두세요.</p>
+      <p>화면 설계부터 배포와 분석까지, 예시로 익히고 내 서가에 담아 두세요.</p>
     </div><img className="hero-art" src="/hero-art.webp" width="1325" height="715" alt="" fetchPriority="high" />
   </section>
 }
@@ -96,6 +106,7 @@ export default function App() {
   const [library, setLibrary] = useState(initialLibrary)
   const [page, setPage] = useState(() => location.hash === '#shelf' ? 'shelf' : 'all')
   const [shelfFilter, setShelfFilter] = useState('전체')
+  const [field, setField] = useState('전체')
   const [category, setCategory] = useState('전체')
   const [query, setQuery] = useState('')
   const [layout, setLayout] = useState('grid')
@@ -113,7 +124,7 @@ export default function App() {
   useEffect(() => {
     const route = () => {
       setPage(location.hash === '#shelf' ? 'shelf' : 'all')
-      setCategory('전체'); setShelfFilter('전체'); setQuery(''); setLimit(12); setModal(null)
+      setField('전체'); setCategory('전체'); setShelfFilter('전체'); setQuery(''); setLimit(12); setModal(null)
       window.scrollTo({top: 0, behavior: 'instant'})
     }
     window.addEventListener('hashchange', route)
@@ -137,11 +148,18 @@ export default function App() {
     if (shelfFilter === '직접 추가') return t.id.startsWith('user-')
     return saved.has(t.id) || t.id.startsWith('user-')
   })
-  const filters = ['전체', ...categories, ...(collection.some(t => t.category === '개발 개념') ? ['개발 개념'] : [])]
+  const fieldCounts = new Map()
+  for (const term of collection) {
+    const label = fieldOf(term)
+    fieldCounts.set(label, (fieldCounts.get(label) || 0) + 1)
+  }
+  const fieldFilters = ['전체', ...fields, ...(fieldCounts.has('개발 개념') || field === '개발 개념' ? ['개발 개념'] : [])]
+  const hasFilters = Boolean(query) || category !== '전체' || field !== '전체'
   const parts = query.trim().split(/\s+/).filter(Boolean).map(norm)
   const filtered = collection.filter(t => {
+    if (field !== '전체' && field !== fieldOf(t)) return false
     if (category !== '전체' && category !== t.category) return false
-    const haystack = norm([t.name, t.en, t.category, t.description, ...t.keywords].join(' '))
+    const haystack = norm([t.name, t.en, fieldOf(t), t.category, t.description, ...t.keywords].join(' '))
     return parts.every(part => haystack.includes(part))
   })
   function notify(message) {
@@ -166,9 +184,10 @@ export default function App() {
     }
   }
   function setFilter(value) { setCategory(value); setLimit(12) }
-  function setScope(value) { setShelfFilter(value); setFilter('전체') }
+  function chooseField(value) { setField(value); setFilter('전체') }
+  function setScope(value) { setShelfFilter(value); chooseField('전체') }
   function openModal(next) { setNotice(''); setModal(next) }
-  const clear = () => { setFilter('전체'); setQuery(''); setShelfFilter('전체') }
+  const clear = () => { chooseField('전체'); setQuery(''); setShelfFilter('전체') }
   return <>
     <header className="mast"><div className="container mast-inner">
       <a href="#dictionary" className="brand" aria-label="패턴서가 홈"><img src="/brand.svg" width="37" height="37" alt="" /><span>패턴서가</span></a>
@@ -186,11 +205,20 @@ export default function App() {
             {query ? <button aria-label="검색어 지우기" className="clear-search" onClick={() => {setQuery('');search.current.focus()}}><X size={14} /></button> : <kbd>/</kbd>}</div>
         </div>
         {shelf && <div className="shelf-scopes" role="group" aria-label="내 서가 종류">{['전체','북마크','직접 추가'].map(s => <button key={s} aria-pressed={s === shelfFilter} onClick={() => setScope(s)}>{s}</button>)}</div>}
-        <div className="toolbar"><div className="filter-strip" role="group" aria-label="카테고리">{filters.map(f => { const Icon=categoryIcons[f];return <button key={f} className="filter" aria-pressed={f === category} onClick={() => setFilter(f)}><Icon size={15} />{f}</button> })}</div>
+        <div className="toolbar field-toolbar">
+          <div className="field-strip" role="group" aria-label="분야 선택">{fieldFilters.map(f => {
+            const Icon = fieldIcons[f]
+            const count = f === '전체' ? collection.length : fieldCounts.get(f) || 0
+            return <button key={f} className="field-button" aria-pressed={f === field} onClick={() => chooseField(f)}><Icon size={16}/><span>{f}</span><small aria-label={count + '개'}>{count}</small></button>
+          })}</div>
           <div className="view-switch" role="group" aria-label="보기 방식"><button title="카드 보기" aria-label="카드 보기" aria-pressed={layout === 'grid'} onClick={() => setLayout('grid')}><Grid2X2 size={16} /></button><button title="목록 보기" aria-label="목록 보기" aria-pressed={layout === 'list'} onClick={() => setLayout('list')}><List size={17} /></button></div>
         </div>
+        {field === 'UI 디자인' && <div className="subfilters" role="group" aria-label="UI 세부 분류">{['전체', ...uiCategories].map(f => {
+          const Icon=categoryIcons[f]
+          return <button key={f} className="filter" aria-pressed={f === category} onClick={() => setFilter(f)}><Icon size={13}/>{f === '전체' ? '모든 UI' : f}</button>
+        })}</div>}
         {filtered.length ? <div className={'terms ' + layout}>{filtered.slice(0,limit).map(term => <TermCard key={term.id} term={term} saved={saved.has(term.id)} open={() => openModal({type:'detail',id:term.id})} bookmark={() => toggleSave(term.id)} />)}</div>
-          : <div className="empty-state">{query || category !== '전체' ? <Search size={30}/> : <BookOpen size={30} />}<h3>{query || category !== '전체' ? '일치하는 용어가 없어요' : '아직 담아 둔 용어가 없어요'}</h3><p>{query || category !== '전체' ? '다른 이름이나 동의어로 검색해 보세요.' : '사전에서 북마크를 누르거나 나만의 용어를 추가해 보세요.'}</p>{query || category !== '전체' ? <button className="compact-button" onClick={clear}>검색과 필터 초기화</button> : <a className="compact-button" href="#dictionary">사전 둘러보기</a>}</div>}
+          : <div className="empty-state">{hasFilters ? <Search size={30}/> : <BookOpen size={30} />}<h3>{hasFilters ? '일치하는 용어가 없어요' : '아직 담아 둔 용어가 없어요'}</h3><p>{hasFilters ? '다른 이름이나 동의어로 검색해 보세요.' : '사전에서 북마크를 누르거나 나만의 용어를 추가해 보세요.'}</p>{hasFilters ? <button className="compact-button" onClick={clear}>검색과 필터 초기화</button> : <a className="compact-button" href="#dictionary">사전 둘러보기</a>}</div>}
         {filtered.length > limit && <div className="more-row"><button className="more-button" onClick={() => setLimit(limit + 12)}>용어 더 보기 <span>{Math.min(limit,filtered.length)} / {filtered.length}</span><ChevronDown size={15} /></button></div>}
       </section>
     </main>

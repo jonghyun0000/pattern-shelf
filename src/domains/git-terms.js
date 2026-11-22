@@ -1,0 +1,68 @@
+const entries = [
+  {
+    id: 'git-commit', name: '커밋', en: 'Commit',
+    description: '스테이징 영역에 담은 파일 상태를 설명과 함께 Git 이력에 기록하는 작업.',
+    usage: '검색 버튼을 완성한 시점처럼 나중에 되짚을 변경 묶음을 남길 때 씁니다. 예시에서는 파일을 담고 커밋하면 이력에 새 점이 생겨요.',
+    prompt: '지금 변경한 파일을 기능별로 묶어 줘. 검색 버튼에 필요한 변경만 스테이징하고, 이유가 드러나는 커밋 메시지를 제안해 줘.',
+    keywords: ['깃', '깃 커밋', '스테이징', '스냅샷', '기록', 'git add', 'commit', 'snapshot'],
+    source: { label: 'Pro Git · 변경 사항 기록하기', url: 'https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository' },
+  },
+  {
+    id: 'git-branch', name: '브랜치', en: 'Branch',
+    description: '한 작업 흐름의 끝 커밋을 가리키는 이름. 그 브랜치에서 커밋하면 이름이 새 커밋으로 이동해요.',
+    usage: '운영 코드에서 새 검색 기능을 따로 개발할 때 씁니다. 같은 커밋에서 시작한 두 브랜치가 작업 뒤 어떻게 달라지는지 살펴보세요.',
+    prompt: '검색 기능을 별도 브랜치에서 작업하는 흐름을 보여 줘. 브랜치를 만든 직후와 변경을 한 번 커밋한 뒤에 main과 검색 브랜치가 각각 어디를 가리키는지 그려 줘.',
+    keywords: ['분기', '작업 분리', '브랜칭', '가지', 'feature', 'main', 'checkout', 'switch'],
+    source: { label: 'Pro Git · 브랜치 기초', url: 'https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell' },
+  },
+  {
+    id: 'git-merge', name: '병합', en: 'Merge',
+    description: '다른 작업 흐름의 변경 내용을 현재 브랜치에 합치는 작업.',
+    usage: '검색 기능을 main에 반영할 때 씁니다. 예시는 두 브랜치에 각각 새 작업이 생겨, 두 갈래를 잇는 병합 커밋이 만들어지는 경우예요.',
+    prompt: 'main과 검색 브랜치가 공통 커밋에서 갈라져 각각 변경됐어. main에서 검색 브랜치를 병합할 때 생기는 커밋과 부모 두 개를 간단한 그림으로 설명해 줘.',
+    keywords: ['머지', '합치기', '통합', '머지 커밋', 'merge commit', 'git merge'],
+    source: { label: 'Pro Git · 브랜치와 병합', url: 'https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging' },
+  },
+  {
+    id: 'git-pull-request', name: '풀 리퀘스트', en: 'Pull Request',
+    description: '한 브랜치의 변경을 다른 브랜치에 반영하자고 제안하고, 코드 차이를 검토하는 공간.',
+    usage: '팀원에게 바뀐 화면과 코드를 보여 주고 의견을 받고 싶을 때 열어요. 예시에서 변경을 승인한 뒤 병합하면 요청 상태가 바뀝니다.',
+    prompt: '검색 버튼 문구를 바꾼 풀 리퀘스트 설명을 써 줘. 변경 이유, 전후 문구, 리뷰어가 확인할 점을 각각 한 줄로 적어 줘.',
+    keywords: ['풀리퀘', 'PR', '피알', '리뷰', '코드 리뷰', '변경 제안', 'merge request'],
+    source: { label: 'GitHub Docs · 풀 리퀘스트', url: 'https://docs.github.com/en/pull-requests/reference/pull-requests' },
+  },
+  {
+    id: 'dev-build', name: '빌드', en: 'Build',
+    description: '작성한 소스와 리소스를 배포 환경에서 실행할 수 있는 파일로 만드는 과정.',
+    usage: 'Vite로 만든 React 화면을 정적 호스팅에 올리기 전에 실행해요. 기본 설정에서는 변환된 HTML과 자바스크립트 등이 dist 폴더에 모여요.',
+    prompt: '이 React 프로젝트의 빌드 스크립트와 출력 폴더를 확인해 줘. 빌드한 뒤 새로 생긴 HTML과 자바스크립트 파일이 각각 어디에 쓰이는지 알려 줘.',
+    keywords: ['번들', '컴파일', '번들링', '빌드 파일', '배포 파일', 'dist', 'vite build'],
+    source: { label: 'Vite · 정적 사이트 배포', url: 'https://vite.dev/guide/static-deploy.html' },
+  },
+  {
+    id: 'dev-preview', name: '미리보기 배포', en: 'Preview Deployment',
+    description: '변경한 버전을 별도의 주소에 올려 운영 반영 전에 확인하는 배포.',
+    usage: '새 검색 화면을 휴대폰으로 확인하거나 팀원에게 공유할 때 유용해요. 예시에서는 같은 서비스의 운영 화면과 미리보기 화면을 오가며 비교할 수 있어요.',
+    prompt: '검색 화면이 달라진 브랜치를 미리보기 환경에 배포하도록 설정해 줘. 미리보기 주소와 운영 주소를 구분해서 보여 주고, 각각 어느 브랜치에서 만들어졌는지 표시해 줘.',
+    keywords: ['프리뷰', '미리보기', '배포 환경', '테스트 주소', 'preview url', 'production'],
+    source: { label: 'Vercel Docs · 배포 환경', url: 'https://vercel.com/docs/deployments/environments' },
+  },
+  {
+    id: 'dev-ci', name: '지속적 통합', en: 'Continuous Integration',
+    description: '작은 변경을 자주 통합하고, 빌드와 테스트를 자동으로 실행해 문제가 생긴 시점을 찾는 개발 방식.',
+    usage: '코드를 올릴 때마다 팀이 같은 검사를 실행하도록 구성해요. 예시에서는 테스트 실패를 확인하고 수정본을 검사해 전체 단계가 통과하는 모습을 비교해요.',
+    prompt: '풀 리퀘스트를 올리면 의존성 설치, 테스트, 빌드를 차례로 실행하는 CI를 구성해 줘. 테스트가 실패하면 그 단계의 로그를 확인할 수 있게 해 줘.',
+    keywords: ['CI', '씨아이', '자동 테스트', '검사', '파이프라인', '워크플로', 'github actions'],
+    source: { label: 'GitHub Actions · 지속적 통합', url: 'https://docs.github.com/en/actions/get-started/continuous-integration' },
+  },
+  {
+    id: 'dev-rollback', name: '배포 롤백', en: 'Deployment Rollback',
+    description: '현재 운영 중인 앱에 문제가 생겼을 때 이전에 배포한 버전으로 서비스를 돌리는 작업.',
+    usage: '새 버전의 검색 화면이 열리지 않을 때 정상 동작하던 배포를 다시 운영 주소에 연결할 수 있어요. 데이터와 스키마 복구는 별도 계획이 필요합니다.',
+    prompt: '새 웹앱 배포 뒤 검색이 실패하는 상황이야. 이전 정상 배포를 식별하고 운영 주소를 되돌리는 절차와, 되돌린 뒤 직접 확인할 사용자 흐름을 정리해 줘.',
+    keywords: ['롤백', '배포 되돌리기', '이전 버전', '복구', 'rollback', 'release'],
+    source: { label: 'Vercel Docs · 운영 배포 롤백', url: 'https://vercel.com/docs/deployments/rollback-production-deployment' },
+  },
+]
+
+export const gitTerms = entries.map(entry => ({ ...entry, kind: entry.id, category: 'Git·배포' }))

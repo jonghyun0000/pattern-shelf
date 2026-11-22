@@ -1,4 +1,12 @@
-export const categories = ['입력 요소', '내비게이션', '피드백', '레이아웃·콘텐츠']
+import { reactTerms } from './domains/react-terms.js'
+import { apiTerms } from './domains/api-terms.js'
+import { gitTerms } from './domains/git-terms.js'
+import { productTerms } from './domains/product-terms.js'
+
+export const uiCategories = ['입력 요소', '내비게이션', '피드백', '레이아웃·콘텐츠']
+export const fields = ['UI 디자인', 'React', 'API·데이터', 'Git·배포', '기획·분석']
+export const categories = [...uiCategories, ...fields.slice(1)]
+export const fieldOf = term => uiCategories.includes(term.category) ? 'UI 디자인' : term.category
 
 const entries = [
   {
@@ -243,4 +251,8 @@ const entries = [
   },
 ]
 
-export const terms = entries.map((entry) => ({ ...entry, kind: entry.id }))
+const uiTerms = entries.map(entry => ({ ...entry, kind: entry.id }))
+const shelves = [uiTerms, reactTerms, apiTerms, gitTerms, productTerms]
+// Alternate fields in the main catalog so that each one has a visible example.
+export const terms = Array.from({ length: Math.max(...shelves.map(shelf => shelf.length)) },
+  (_, index) => shelves.flatMap(shelf => shelf[index] ? [shelf[index]] : [])).flat()

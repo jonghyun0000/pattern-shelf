@@ -1,0 +1,68 @@
+const entries = [
+  {
+    id: 'api-endpoint', name: 'API 엔드포인트', en: 'API Endpoint',
+    description: '클라이언트가 서버의 특정 기능이나 데이터에 접근할 때 요청을 보내는 주소.',
+    usage: '목록을 가져올 때 어느 경로로 요청해야 하는지 API 문서에서 확인합니다. 같은 주소에서도 HTTP 메서드에 따라 동작이 달라질 수 있어요.',
+    prompt: '용어 목록과 작성자 목록을 조회할 GET 엔드포인트를 각각 설계해 줘. 두 경로와 각 경로의 JSON 응답 예시를 함께 보여 줘.',
+    keywords: ['주소', '경로', '엔드포인트', '라우트', '요청 주소', 'route', 'URL'],
+    source: { label: 'Swagger · Paths and Operations', url: 'https://swagger.io/docs/specification/v3_0/paths-and-operations/' },
+  },
+  {
+    id: 'api-method', name: 'HTTP 메서드', en: 'HTTP Method',
+    description: '요청한 자원에 어떤 처리를 원하는지 GET이나 POST 같은 이름으로 나타내는 방식.',
+    usage: '이 예시 API에서 GET은 메모 목록을 조회하고 POST는 새 메모를 추가합니다. 데이터를 바꾸는 기능을 만들 때 서버가 지원하는 메서드를 먼저 정해요.',
+    prompt: '메모 목록 API를 만들어 줘. GET /notes는 현재 목록을 반환하고, POST /notes는 메모를 한 개 저장한 뒤 201과 새 메모를 반환하게 해 줘.',
+    keywords: ['메소드', '요청 방식', '조회', '생성', 'GET', 'POST', 'HTTP verb'],
+    source: { label: 'MDN · HTTP request methods', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods' },
+  },
+  {
+    id: 'api-status', name: 'HTTP 상태 코드', en: 'HTTP Status Code',
+    description: '서버가 요청을 처리한 결과를 세 자리 숫자로 알려 주는 응답 정보.',
+    usage: '조회에 성공하면 200, 찾는 항목이 없으면 404처럼 결과에 맞는 화면을 보여 줍니다. 일시적으로 서비스가 요청을 처리할 수 없으면 503으로 알릴 수 있어요.',
+    prompt: '용어 상세 조회 화면에서 HTTP 상태 코드에 따라 안내를 바꿔 줘. 200이면 내용을 보여 주고, 404이면 목록으로 돌아가는 버튼, 503이면 잠시 후 다시 시도하는 버튼을 보여 줘.',
+    keywords: ['상태코드', '성공', '오류', '에러코드', '200', '404', '503', '응답'],
+    source: { label: 'MDN · HTTP response status codes', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status' },
+  },
+  {
+    id: 'api-json', name: 'JSON', en: 'JavaScript Object Notation',
+    description: '객체, 배열, 문자열, 숫자, 참·거짓, null로 데이터를 표현하는 텍스트 형식.',
+    usage: '서버로 보낼 폼 값이나 내려받은 백업 파일을 읽을 때 씁니다. 객체의 키와 문자열은 큰따옴표로 감싸고, true와 false는 따옴표 없이 적어요.',
+    prompt: '용어 이름과 북마크 여부를 입력하면 JSON 미리보기를 갱신해 줘. 이름은 문자열, 북마크는 불리언으로 저장하고 JSON.stringify로 직렬화해 줘.',
+    keywords: ['제이슨', '제이손', '객체', '배열', '데이터 형식', '직렬화', '문자열'],
+    source: { label: 'MDN · JSON', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON' },
+  },
+  {
+    id: 'api-params', name: '쿼리 파라미터', en: 'Query Parameter',
+    description: 'URL의 물음표 뒤에 붙여 검색어, 필터, 페이지 같은 조건을 전달하는 값.',
+    usage: '목록에서 분야를 고르면 주소에 선택값을 넣어 같은 결과를 다시 열 수 있게 합니다. URLSearchParams를 쓰면 특수문자가 포함된 값도 올바르게 인코딩할 수 있어요.',
+    prompt: '용어 목록의 분야 필터를 URL의 topic 파라미터와 연결해 줘. 분야를 바꾸면 결과와 주소가 함께 바뀌고, 전체를 고르면 topic을 지워 줘.',
+    keywords: ['쿼리 스트링', '쿼리스트링', '매개변수', '파라미터', '필터', 'query string', 'URLSearchParams'],
+    source: { label: 'MDN · URLSearchParams', url: 'https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams' },
+  },
+  {
+    id: 'api-cache', name: 'HTTP 캐시', en: 'HTTP Cache',
+    description: '이전에 받은 HTTP 응답을 보관했다가 재사용해 같은 데이터를 다시 받아 오는 비용을 줄이는 방식.',
+    usage: '자주 조회하고 가끔 바뀌는 공개 목록에 쓸 수 있어요. max-age로 정한 시간이 지나면 캐시는 응답을 다시 확인하거나 새로 받습니다.',
+    prompt: '공개 용어 목록의 응답에 Cache-Control: max-age=60을 넣어 줘. 첫 조회, 60초 이내 재조회, 만료 후 조회에서 브라우저가 어떻게 처리하는지도 설명해 줘.',
+    keywords: ['캐싱', '브라우저 캐시', '재사용', '유효시간', 'max-age', 'TTL', 'cache-control'],
+    source: { label: 'MDN · HTTP caching', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching' },
+  },
+  {
+    id: 'db-primary-key', name: '기본 키', en: 'Primary Key',
+    description: '테이블에서 행 하나를 고유하게 식별하는 열 또는 열의 조합. 키 값은 중복될 수 없고 NULL도 허용되지 않습니다.',
+    usage: '이름이 같은 용어가 있어도 각 항목을 정확히 편집하거나 삭제할 수 있도록 고유한 ID를 기본 키로 둡니다.',
+    prompt: '용어 테이블의 id 열을 기본 키로 지정해 줘. 같은 id를 다시 넣을 때 기존 행을 덮어쓰지 않고 중복 오류가 나는 예시를 보여 줘.',
+    keywords: ['기본키', '주키', '식별자', '고유 번호', '중복 방지', 'PK', 'primary key'],
+    source: { label: 'PostgreSQL · Primary Keys', url: 'https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-PRIMARY-KEYS' },
+  },
+  {
+    id: 'db-join', name: '조인', en: 'SQL Join',
+    description: '두 테이블에서 조건에 맞는 행을 짝지어 하나의 조회 결과로 가져오는 연산.',
+    usage: '용어 테이블의 작성자 ID와 작성자 테이블의 ID를 맞춰 이름을 표시합니다. 작성자가 없는 용어까지 남기려면 용어를 기준으로 LEFT JOIN을 사용해요.',
+    prompt: 'terms.author_id와 authors.id를 기준으로 용어명과 작성자명을 조회하는 SQL을 작성해 줘. INNER JOIN과 LEFT JOIN에서 작성자가 미지정된 용어가 어떻게 보이는지 예시로 비교해 줘.',
+    keywords: ['테이블 연결', '관계', '결합', '내부 조인', '외부 조인', 'INNER JOIN', 'LEFT JOIN', 'SQL'],
+    source: { label: 'PostgreSQL · Joins Between Tables', url: 'https://www.postgresql.org/docs/current/tutorial-join.html' },
+  },
+]
+
+export const apiTerms = entries.map(entry => ({ ...entry, kind: entry.id, category: 'API·데이터' }))
