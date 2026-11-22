@@ -1,0 +1,80 @@
+.sf-editor, .sf-backup {
+  --sf-ink: #292721;
+  --sf-muted: #6c685d;
+  --sf-line: #dedbd3;
+  --sf-accent: #ffcf52;
+  color: var(--sf-ink);
+  font-size: 1rem;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.sf-editor { display: grid; gap: 16px; }
+.sf-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sf-field { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.sf-field > label, .sf-label { font-size: .9rem; font-weight: 650; }
+.sf-required { color: #955f00; }
+.sf-field input:not([type="file"]), .sf-field textarea, .sf-select select {
+  width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 9px;
+  border: 1px solid var(--sf-line); background: #fff; color: var(--sf-ink);
+  font: inherit; line-height: 1.4;
+}
+.sf-field input::placeholder, .sf-field textarea::placeholder { color: #868174; }
+.sf-field textarea { resize: vertical; min-height: 67px; }
+.sf-editor :is(input, textarea, select):focus-visible, .sf-more summary:focus-visible,
+.sf-button:focus-visible {
+  outline: 2px solid #916210; outline-offset: 2px;
+}
+.sf-field :is(input, textarea)[aria-invalid="true"] { border-color: #b83f3b; }
+.sf-error { margin: 0; color: #a13126; font-size: .875rem; }
+.sf-select { position: relative; display: grid; align-items: center; }
+.sf-select select { appearance: none; cursor: pointer; padding-right: 36px; }
+.sf-select svg { position: absolute; right: 12px; color: var(--sf-muted); pointer-events: none; }
+.sf-image-box {
+  display: flex; align-items: center; gap: 12px; border: 1px dashed #d6d0c2;
+  border-radius: 11px; padding: 10px; background: #fcfbf8;
+}
+.sf-image-icon, .sf-thumbnail {
+  width: 64px; height: 52px; flex: none; border-radius: 6px;
+}
+.sf-image-icon { display: grid; place-items: center; color: #97835d; background: #f2eddf; }
+.sf-thumbnail { object-fit: contain; background: white; }
+.sf-image-actions { display: flex; gap: 5px 7px; align-items: center; flex-wrap: wrap; }
+.sf-image-hint { width: 100%; font-size: .79rem; color: var(--sf-muted); }
+.sf-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 41px;
+  padding: 8px 15px; border-radius: 9px; border: 1px solid var(--sf-line); background: #fff;
+  color: var(--sf-ink); cursor: pointer; font: inherit; font-size: .9rem; font-weight: 650;
+}
+.sf-button:hover { border-color: #a39b89; background: #f7f5ef; }
+.sf-button.sf-primary { border-color: #2e2c27; background: #2e2c27; color: #fff; }
+.sf-button.sf-primary:hover { border-color: #141310; background: #141310; }
+.sf-button:disabled { opacity: .55; cursor: wait; }
+.sf-button.sf-small { font-size: .82rem; padding: 5px 9px; min-height: 33px; border-radius: 7px; }
+.sf-more { border-top: 1px solid var(--sf-line); border-bottom: 1px solid var(--sf-line); }
+.sf-more summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer;
+  list-style: none; padding: 12px 1px; font-size: .875rem; font-weight: 650;
+}
+.sf-more summary::-webkit-details-marker { display: none; }
+.sf-more[open] summary svg { transform: rotate(180deg); }
+.sf-more-body { display: grid; gap: 13px; padding: 2px 0 15px; }
+.sf-footer { display: flex; justify-content: flex-end; gap: 8px; }
+.sf-backup { display: grid; gap: 14px; }
+.sf-intro { margin: 0; color: var(--sf-muted); }
+.sf-backup-section { border: 1px solid var(--sf-line); border-radius: 13px; padding: 17px; }
+.sf-backup-section h3 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
+.sf-backup-section h3 svg { color: #766440; }
+.sf-backup-section p { margin: 7px 0 13px; font-size: .92rem; color: var(--sf-muted); }
+.sf-backup-section p.sf-feedback { border-radius: 8px; padding: 9px 11px; margin: 13px 0 0; }
+.sf-feedback.sf-success { color: #266749; background: #edf7ef; }
+.sf-feedback.sf-failure { color: #a13126; background: #fdf1ef; }
+@media (max-width: 560px) {
+  .sf-editor { gap: 13px; }
+  .sf-pair { gap: 9px; }
+  .sf-field input:not([type="file"]), .sf-field textarea, .sf-select select { font-size: 16px; }
+  .sf-footer .sf-button { min-height: 44px; }
+}
+@media (max-width: 390px) {
+  .sf-pair { grid-template-columns: minmax(0, 1fr); }
+}
