@@ -1,0 +1,68 @@
+const entries = [
+  {
+    id: 'deck-matrix', name: '2×2 매트릭스 장표', en: 'Two-by-Two Matrix',
+    description: '두 개의 기준을 가로·세로축으로 놓고, 교차하는 네 칸에 후보를 분류하는 장표.',
+    usage: '개선 과제의 효과와 투입 노력을 함께 볼 때 써요. PowerPoint에서 2행 2열 표를 넣고 가로축에 노력, 세로축에 효과를 표시하세요. 각 과제 이름을 별도 텍스트 상자로 만들어 판단이 바뀌면 해당 칸으로 옮깁니다.',
+    prompt: '검색 개선과 홈 개편을 예상 효과와 투입 노력으로 비교하는 2×2 매트릭스를 만들어 줘. 두 축의 높고 낮은 방향을 표시하고 우선할 과제에 근거 한 줄을 붙여 줘.',
+    keywords: ['PPT', '파워포인트', '우선순위', '효과 노력', '사분면', '2x2', '2 by 2', '임팩트 매트릭스'],
+    source: { label: 'Sarah Gibbons · Using Prioritization Matrices', url: 'https://www.nngroup.com/articles/prioritization-matrices/' },
+  },
+  {
+    id: 'deck-timeline', name: '가로 타임라인 장표', en: 'Horizontal Timeline',
+    description: '주요 사건을 하나의 가로선 위에 날짜순으로 배치해 진행 흐름을 보여 주는 장표.',
+    usage: '프로젝트 착수부터 공개까지의 주요 날짜를 보고할 때 써요. PowerPoint의 삽입 → SmartArt → 프로세스에서 기본 시간 표시 막대형을 고르고 날짜와 사건을 입력하세요. 실제 경과 시간을 나타내려면 눈금 간격도 기간에 맞춰 배치합니다.',
+    prompt: '3월 리서치, 4월 시범 운영, 5월 공개를 가로 타임라인으로 만들어 줘. 세 지점에 월과 사건명을 함께 적고, 현재 설명할 지점 하나만 강조해 줘.',
+    keywords: ['PPT', '파워포인트', '로드맵', '일정 타임라인', '마일스톤', '연혁', '시점'],
+    source: { label: 'Microsoft · PowerPoint에서 타임라인 만들기', url: 'https://support.microsoft.com/en-us/powerpoint/create-a-timeline-in-powerpoint' },
+  },
+  {
+    id: 'deck-gantt', name: '간트 차트 장표', en: 'Gantt Chart',
+    description: '시간축을 따라 업무마다 막대를 그려 시작 시점, 소요 기간, 서로 겹치는 구간을 보여 주는 장표.',
+    usage: '업무가 동시에 진행되는 주간을 볼 때 써요. Excel에서 업무별 시작일과 기간을 누적 가로 막대형으로 그린 뒤 시작일 계열을 채우기 없음으로 바꾸세요. 업무 순서와 날짜 축을 맞추고 PowerPoint에 차트를 붙여 넣습니다.',
+    prompt: '리서치 1~2주, 디자인 2~4주, 검수 4~5주 일정을 간트 차트로 만들어 줘. 모든 행에 같은 주차 눈금을 적용하고 디자인이 한 주 늦어질 때 검수와 겹치는 구간을 표시해 줘.',
+    keywords: ['PPT', '파워포인트', '일정표', '프로젝트 일정', '작업 기간', '일정 겹침', '갠트 차트', 'Gantt'],
+    source: { label: 'Microsoft · Excel에서 간트 차트 만들기', url: 'https://support.microsoft.com/en-us/excel/present-your-data-in-a-gantt-chart-in-excel' },
+  },
+  {
+    id: 'deck-waterfall', name: '워터폴 차트 장표', en: 'Waterfall Chart',
+    description: '시작값에 각 항목의 증가와 감소가 더해져 최종값이 되는 과정을 떠 있는 막대로 표현한 장표.',
+    usage: '지난달 고객 수에서 신규와 이탈이 각각 얼마를 바꿨는지 설명할 때 써요. PowerPoint에서 삽입 → 차트 → 폭포를 고르고 시작값·변동값·최종값을 순서대로 입력하세요. 첫 막대와 마지막 막대는 데이터 요소 서식에서 합계로 설정합니다.',
+    prompt: '기존 고객 100명, 신규 30명, 이탈 10명을 워터폴로 만들어 줘. 시작과 끝은 0에서 세우고 신규와 이탈에는 각각 +30과 −10을 표시해 줘.',
+    keywords: ['PPT', '파워포인트', '폭포 차트', '브리지 차트', '증감', '기여도', '변동 요인'],
+    source: { label: 'Microsoft · 워터폴 차트와 합계 설정', url: 'https://support.microsoft.com/en-us/excel/create-a-waterfall-chart' },
+  },
+  {
+    id: 'deck-stacked', name: '100% 누적 가로 막대', en: '100% Stacked Bar Chart',
+    description: '집단별 합계를 각각 100%로 맞춘 뒤, 세부 항목의 구성비를 같은 길이의 막대 안에서 비교하는 장표.',
+    usage: '분기마다 응답자 수가 달라도 응답 비율을 비교할 수 있어요. PowerPoint에서 삽입 → 차트 → 가로 막대형 → 100% 기준 누적 가로 막대형을 선택하세요. 원자료에 집단별 항목 수를 넣고, 표본 수와 백분율을 함께 표기합니다.',
+    prompt: '1분기 온라인 60명·오프라인 40명, 2분기 온라인 140명·오프라인 60명을 100% 누적 가로 막대로 비교해 줘. 각 분기의 표본 수와 채널별 비율을 함께 표시해 줘.',
+    keywords: ['PPT', '파워포인트', '백분율 누적 막대', '비중', '구성비', '점유율', '부분과 전체'],
+    source: { label: 'Microsoft · Office 차트 유형', url: 'https://support.microsoft.com/en-us/excel/available-chart-types-in-office' },
+  },
+  {
+    id: 'deck-slope', name: '슬로프 차트 장표', en: 'Slopegraph',
+    description: '여러 항목의 두 시점 값을 선으로 연결해 변화의 방향과 순위 역전을 읽는 장표.',
+    usage: '두 팀의 완료율이 반기 사이에 얼마나 달라졌는지 보여 줄 때 써요. PowerPoint에서 표식이 있는 꺾은선형 차트를 넣고, 가로축에 두 시점, 계열에 팀을 입력하세요. 양 끝의 값과 팀 이름을 직접 표기하고 같은 세로축을 적용합니다.',
+    prompt: '상반기와 하반기의 완료율을 슬로프 차트로 보여 줘. 디자인팀 40%→70%, 운영팀 60%→50%를 같은 축으로 연결하고 변화를 퍼센트포인트로 표기해 줘.',
+    keywords: ['PPT', '파워포인트', '슬로프그래프', '기울기 차트', '전후 비교', '순위 역전', 'slope graph'],
+    source: { label: 'Datawrapper · How to create a slope chart', url: 'https://www.datawrapper.de/docs/how-to-create-a-slope-chart' },
+  },
+  {
+    id: 'deck-comparison', name: '대안 비교표 장표', en: 'Side-by-Side Comparison Table',
+    description: '같은 기준을 행에 두고 여러 대안을 열에 배치해 판단에 필요한 차이를 한 표에서 읽는 장표.',
+    usage: '요금제의 금액과 제공 인원을 동시에 검토할 때 써요. PowerPoint의 삽입 → 표에서 기준 열과 대안 열을 만들고 각 행에는 같은 단위의 값을 넣으세요. 지금 결정할 기준 한 행에만 옅은 배경색을 넣습니다.',
+    prompt: '두 요금제의 월 요금, 포함 인원, 지원 시간을 비교표 한 장으로 만들어 줘. 금액의 기준 기간과 통화를 표시하고 예산을 검토할 때는 요금 행을 강조해 줘.',
+    keywords: ['PPT', '파워포인트', '요금제 비교', '대안 평가', '제품 비교 표', '옵션 비교', '기능 비교표'],
+    source: { label: 'Microsoft · 슬라이드에 표 추가하기', url: 'https://support.microsoft.com/en-us/powerpoint/training/add-a-table-to-a-slide' },
+  },
+  {
+    id: 'deck-process', name: '업무 과정도 장표', en: 'Process Diagram',
+    description: '한 업무가 다음 단계로 어떻게 넘어가는지 단계명과 연결 화살표로 보여 주는 장표.',
+    usage: '문의 접수 후 누가 언제 처리하는지 소개할 때 써요. PowerPoint에서 삽입 → SmartArt → 프로세스를 고르고 접수·검토·회신을 입력하세요. 단계마다 담당자나 산출물을 한 줄씩 넣으면 인계 지점을 설명할 수 있어요.',
+    prompt: '고객 문의의 접수, 검토, 회신을 왼쪽에서 오른쪽으로 읽는 과정도로 그려 줘. 각 단계에 담당자와 산출물을 한 줄로 표시하고 검토 단계에서 다음 사람에게 넘길 자료를 짚어 줘.',
+    keywords: ['PPT', '파워포인트', '프로세스 다이어그램', '프로세스맵', '흐름도', '업무 절차', '인계', 'flowchart'],
+    source: { label: 'Microsoft · 슬라이드에 흐름도 추가하기', url: 'https://support.microsoft.com/en-us/powerpoint/add-a-flow-chart-to-a-slide-in-powerpoint' },
+  },
+]
+
+export const slideLayoutTerms = entries.map(entry => ({ ...entry, kind: entry.id, category: 'PPT 디자인', group: '장표 유형' }))

@@ -1,3 +1,8 @@
+import { credentialTerms } from './domains/credential-terms.js'
+import { integrationTerms } from './domains/integration-terms.js'
+import { automationTerms } from './domains/automation-terms.js'
+import { slideLayoutTerms } from './domains/slide-layout-terms.js'
+import { slideTerms } from './domains/slide-terms.js'
 import { reactTerms } from './domains/react-terms.js'
 import { apiTerms } from './domains/api-terms.js'
 import { gitTerms } from './domains/git-terms.js'
@@ -13,8 +18,9 @@ import { filmTerms } from './domains/film-terms.js'
 import { postTerms } from './domains/post-terms.js'
 import { blogTerms, typographyTerms } from './domains/publishing-terms.js'
 
+export const slideGroups = ['메시지·구성', '배치·간격', '색·서식', '데이터 표현', '장표 유형']
 export const uiCategories = ['입력 요소', '내비게이션', '피드백', '레이아웃·콘텐츠']
-export const fields = ['UI 디자인', '인터랙션', '모션·포인터', '영상 촬영', '영상 편집', '색보정', '오디오', '블로그·출판', '타이포그래피', '경영·마케팅', '사업계획서·문서', 'React', 'API·데이터', 'Git·배포', '기획·분석', '웹 접근성']
+export const fields = ['UI 디자인', 'PPT 디자인', 'API 키·인증', 'API 연동', '업무 자동화', '인터랙션', '모션·포인터', '영상 촬영', '영상 편집', '색보정', '오디오', '블로그·출판', '타이포그래피', '경영·마케팅', '사업계획서·문서', 'React', 'API·데이터', 'Git·배포', '기획·분석', '웹 접근성']
 export const categories = [...uiCategories, ...fields.slice(1)]
 export const fieldOf = term => uiCategories.includes(term.category) ? 'UI 디자인' : term.category
 
@@ -263,6 +269,7 @@ const entries = [
 
 const uiTerms = entries.map(entry => ({ ...entry, kind: entry.id }))
 const shelves = [
+  [...slideTerms, ...slideLayoutTerms], credentialTerms, integrationTerms, automationTerms,
   motionTerms, filmTerms.filter(t => t.category === '영상 촬영'), filmTerms.filter(t => t.category === '영상 편집'),
   postTerms.filter(t => t.category === '색보정'), postTerms.filter(t => t.category === '오디오'),
   blogTerms, typographyTerms, interactionTerms, businessTerms, writingTerms, uiTerms,

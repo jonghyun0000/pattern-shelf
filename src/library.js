@@ -1,4 +1,4 @@
-import { categories, terms } from './terms.js'
+import { categories, slideGroups, terms } from './terms.js'
 
 export const personalCategories = [...categories, '개발 개념']
 const storageKey = 'pattern-shelf.library.v1'
@@ -21,7 +21,8 @@ export function parseLibrary(text) {
       throw new Error('백업 안에 읽을 수 없는 용어가 있어요. 파일을 확인해 주세요.')
     }
     ids.add(item.id)
-    return { id: item.id, kind: item.kind, name: item.name.trim(), en: item.en.trim(), category: item.category,
+    const group = item.category === 'PPT 디자인' && slideGroups.includes(item.group) ? {group: item.group} : {}
+    return { ...group, id: item.id, kind: item.kind, name: item.name.trim(), en: item.en.trim(), category: item.category,
       description: item.description.trim(), usage: item.usage.trim(), prompt: item.prompt.trim(), keywords: [], image: item.image || '' }
   })
   const saved = [...new Set(value.saved)].filter(id => builtInIds.has(id) || ids.has(id))

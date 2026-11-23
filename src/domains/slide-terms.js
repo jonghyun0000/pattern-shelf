@@ -1,0 +1,136 @@
+const sources = {
+  hierarchy: ['Duarte · Delivering dynamic virtual presentations', 'https://www.duarte.com/blog/dynamic-virtual-presentations/'],
+  message: ['Michael Alley · Assertion-Evidence Approach', 'https://www.assertion-evidence.com/'],
+  idea: ['Duarte · 7 ways to make your best PowerPoint presentations', 'https://www.duarte.com/blog/7-ways-to-make-your-best-powerpoint-presentations/'],
+  design: ['Duarte · Perfect your slide design', 'https://www.duarte.com/blog/perfect-your-slide-design/'],
+  align: ['Microsoft · Guides for arranging things on a slide', 'https://support.microsoft.com/en-us/powerpoint/training/guides-for-arranging-things-on-a-slide'],
+  group: ['Nielsen Norman Group · Proximity Principle in Visual Design', 'https://www.nngroup.com/articles/gestalt-proximity/'],
+  theme: ['Microsoft · Create a custom theme color', 'https://support.microsoft.com/en-us/powerpoint/create-or-delete-a-custom-theme-color'],
+  master: ['Microsoft · What is a slide master?', 'https://support.microsoft.com/en-us/powerpoint/training/what-is-a-slide-master-in-powerpoint'],
+  layout: ['Microsoft · What is a slide layout?', 'https://support.microsoft.com/en-us/powerpoint/what-is-a-slide-layout'],
+  scale: ['Datawrapper · What to consider when creating small multiple line charts', 'https://www.datawrapper.de/blog/what-to-consider-when-creating-small-multiple-line-charts'],
+  label: ['Storytelling with Data · How to improve a line chart', 'https://www.storytellingwithdata.com/blog/how-to-improve-a-line-chart-in-excel'],
+  color: ['Storytelling with Data · Apply color thoughtfully in your graphs', 'https://www.storytellingwithdata.com/blog/apply-color-thoughtfully-in-your-graphs'],
+  multiples: ['Datawrapper · Small multiple column charts', 'https://www.datawrapper.de/blog/small-multiple-column-charts'],
+  zero: ['Storytelling with Data · Bar charts must have a zero baseline', 'https://www.storytellingwithdata.com/blog/2012/09/bar-charts-must-have-zero-baseline'],
+}
+
+const entries = [
+  {
+    id: 'slide-hierarchy', name: '슬라이드의 시각적 위계', en: 'Slide Visual Hierarchy', group: '메시지·구성', ref: 'hierarchy',
+    description: '크기·굵기·위치를 조절해 청중이 슬라이드의 정보를 읽을 순서를 정하는 방식.',
+    usage: '성과를 보고할 때 핵심 수치 24%를 크게, 무엇을 측정했는지는 그 옆에, 조사 기간은 작게 아래에 둬요. 수치와 단위는 떨어뜨리지 않습니다.',
+    prompt: '반복 구매율 24%, 집계 기간 4~6월이라는 내용으로 성과 슬라이드를 만들어 줘. 숫자, 지표 이름, 집계 기간 순서로 눈에 들어오게 해 줘.',
+    keywords: ['비주얼 위계', '시각적 계층', '읽기 순서', '정보 위계', '숫자 강조'],
+  },
+  {
+    id: 'slide-action-title', name: '메시지형 제목', en: 'Action Title', group: '메시지·구성', ref: 'message',
+    description: '장표가 다루는 주제에서 한 걸음 더 나아가, 자료에서 읽어야 할 결론을 한 문장으로 담은 제목.',
+    usage: '“가입 추이”라는 제목을 “월 가입자가 120명에서 180명으로 늘었다”로 바꿔요. 그 아래에는 같은 기간과 단위를 쓴 근거를 놓습니다.',
+    prompt: '4월 120명, 6월 180명인 가입자 자료에 메시지형 제목을 붙여 줘. 확인되지 않은 증가 원인은 추정하지 말고 차트로 뒷받침되는 결론만 담아 줘.',
+    keywords: ['액션 타이틀', '거버닝 메시지', '결론형 제목', '문장형 제목', '헤드 메시지', '장표 제목'],
+  },
+  {
+    id: 'slide-single-message', name: '한 장 한 메시지', en: 'One Idea per Slide', group: '메시지·구성', ref: 'idea',
+    description: '슬라이드 한 장에서 설명할 결론을 하나 고르고, 그 결론을 이해하는 데 필요한 근거를 묶는 구성 원칙.',
+    usage: '재구매 성과와 신규 채용 계획이 한 장에 있다면 둘을 나눕니다. 한 장에는 재구매율의 변화와 그 기준만 남겨요.',
+    prompt: '재구매율과 채용 계획이 섞여 있는 보고 슬라이드를 두 장으로 나눠 줘. 각 장 제목을 결론 문장으로 쓰고 관련된 근거만 그 아래 배치해 줘.',
+    keywords: ['원 슬라이드 원 메시지', '한 슬라이드 한 메시지', '원 메시지', '메시지 분리', '한 장 한 주제'],
+  },
+  {
+    id: 'slide-white-space', name: '슬라이드 여백', en: 'Slide Whitespace', group: '배치·간격', ref: 'design',
+    description: '텍스트나 도형을 채우지 않고 남기는 공간. 장표 가장자리와 내용 사이에 거리를 두어 읽을 대상을 또렷하게 합니다.',
+    usage: '인용문과 출처가 장표 테두리에 붙으면 둘을 안쪽으로 옮기고 주변을 비워요. 글자가 지나치게 작아지면 문장을 줄이거나 장을 나눕니다.',
+    prompt: '고객 인용문 한 줄과 출처가 있는 16:9 장표를 만들어 줘. 인용문과 출처는 한 묶음으로 두고 네 가장자리에는 발표 화면에서 보이는 여백을 남겨 줘.',
+    keywords: ['공백', '화이트 스페이스', '네거티브 스페이스', '안쪽 여백', '패딩', '마진'],
+  },
+  {
+    id: 'slide-align', name: '개체 정렬', en: 'Object Alignment', group: '배치·간격', ref: 'align',
+    description: '여러 텍스트 상자나 도형의 왼쪽 끝, 가운데, 위쪽 등 같은 기준점을 한 선에 맞추는 기능.',
+    usage: '목표·실행·검토를 담은 상자 세 개를 선택하고 선택한 개체 기준으로 왼쪽 맞춤을 적용해요. 각 행의 시작점이 같아집니다.',
+    prompt: '보고 슬라이드의 목표·실행·검토 상자 세 개를 같은 왼쪽 기준선에 맞춰 줘. 상자 안의 문구와 세로 순서는 유지해 줘.',
+    keywords: ['맞춤', '왼쪽 정렬', '가운데 맞춤', '안내선', '도형 정렬', 'Align Left'],
+  },
+  {
+    id: 'slide-distribute', name: '개체 균등 분배', en: 'Distribute Objects', group: '배치·간격', ref: 'align',
+    description: '여러 개체 사이의 빈 간격이 일정해지도록 가로나 세로 위치를 나누는 기능.',
+    usage: '기획·제작·공개 카드의 첫 위치와 끝 위치를 먼저 잡고 카드 세 개를 선택해 가로 간격을 동일하게 맞춰요.',
+    prompt: '동일한 폭의 기획·제작·공개 카드를 한 줄로 배치해 줘. 첫 카드와 끝 카드의 자리를 유지하고 가운데 카드를 옮겨 양쪽 간격을 같게 해 줘.',
+    keywords: ['간격 동일하게', '동일 간격', '균등 간격', '가로 간격', 'Distribute Horizontally'],
+  },
+  {
+    id: 'slide-proximity', name: '근접성에 따른 그룹화', en: 'Grouping by Proximity', group: '배치·간격', ref: 'group',
+    description: '가까운 시각 요소들이 서로 관련된 것으로 읽히는 특성을 이용해 정보를 묶는 배치 방식.',
+    usage: '날짜를 해당 일정 이름 바로 아래에 붙이고, 다음 일정까지는 간격을 더 둬요. 테두리를 추가하지 않아도 어떤 날짜가 어느 일정인지 읽힙니다.',
+    prompt: '인터뷰와 발표 날짜를 슬라이드에 배치해 줘. 각 일정명과 날짜 사이는 좁게, 두 일정 묶음 사이는 넓게 만들어 줘.',
+    keywords: ['근접성', '게슈탈트', '그룹핑', '그룹 짓기', '그룹 간격', '묶어 보이기'],
+  },
+  {
+    id: 'slide-repetition', name: '슬라이드 간 시각적 반복', en: 'Visual Consistency', group: '색·서식', ref: 'design',
+    description: '같은 역할의 제목·수치·단계 표시가 장표가 바뀌어도 같은 위치와 서식을 쓰게 하는 원칙.',
+    usage: '각 분기를 같은 순서로 보고한다면 분기명과 핵심 수치를 놓는 위치를 고정해요. 청중이 다음 장에서 정보 위치를 다시 찾을 필요가 줄어요.',
+    prompt: '1분기와 2분기 성과 장표의 제목 위치, 수치 크기, 정렬을 통일해 줘. 각 분기의 실제 수치와 문구는 유지해 줘.',
+    keywords: ['일관성', '디자인 반복', '반복 원리', '템플릿 일관성', '시각적 리듬'],
+  },
+  {
+    id: 'slide-theme', name: '테마 색과 강조색', en: 'Theme and Accent Colors', group: '색·서식', ref: 'theme',
+    description: 'PowerPoint의 테마에 배경·텍스트·강조색을 지정해, 같은 색 역할을 쓰는 여러 개체를 일관되게 바꾸는 방식.',
+    usage: '강조할 숫자와 막대에 모두 테마의 강조색 1을 적용해요. 색 조합을 변경하면 그 슬롯에 연결된 개체들이 함께 새 색을 따릅니다.',
+    prompt: '분기 보고서에서 중요 수치와 핵심 막대를 같은 테마 강조색에 연결해 줘. 초록과 보라 테마를 각각 적용했을 때 두 요소가 함께 변하는 예를 보여 줘.',
+    keywords: ['테마 컬러', '팔레트', '브랜드 컬러', '액센트 컬러', '강조색 1', 'theme color'],
+  },
+  {
+    id: 'slide-master', name: '슬라이드 마스터', en: 'Slide Master', group: '색·서식', ref: 'master',
+    description: '관련 레이아웃과 슬라이드가 공통으로 물려받는 글꼴·배경·로고 등을 관리하는 PowerPoint의 상위 서식.',
+    usage: '분기 보고서에 같은 브랜드명을 넣을 때 마스터에서 공통 표식을 정합니다. 장별로 붙여 넣은 개별 텍스트는 별도로 관리해야 해요.',
+    prompt: '같은 마스터를 쓰는 보고서 장표 두 장에 공통 브랜드명을 적용하는 절차를 알려 줘. 마스터 표식을 바꿨을 때 어느 부분이 함께 갱신되는지 표시해 줘.',
+    keywords: ['PPT 마스터', '마스터 보기', '공통 서식', '로고 일괄 변경', '모판', '슬라이드마스터'],
+  },
+  {
+    id: 'slide-layout', name: '슬라이드 레이아웃', en: 'Slide Layout', group: '배치·간격', ref: 'layout',
+    description: '슬라이드 마스터 아래에서 제목·본문·그림 등 자리 표시자의 종류와 위치를 정의하는 서식.',
+    usage: '비교 장표에는 제목 아래에 두 개의 내용 영역이 있는 레이아웃을 골라요. 제목과 내용이 한 칸인 장표와 같은 마스터를 공유할 수 있습니다.',
+    prompt: '하나의 마스터에 제목과 본문 레이아웃, 두 항목 비교 레이아웃을 만들어 줘. 자리 표시자의 역할을 이름으로 구분해 줘.',
+    keywords: ['자리표시자', '자리 표시자', '두 개의 콘텐츠', '콘텐츠 레이아웃', 'placeholder', '슬라이드 틀'],
+  },
+  {
+    id: 'slide-common-scale', name: '차트 축 범위 통일', en: 'Common Chart Scale', group: '데이터 표현', ref: 'scale',
+    description: '서로 비교할 차트에 같은 단위와 축 범위를 적용하여 같은 길이가 같은 수량을 나타내게 하는 설정.',
+    usage: '두 매장의 주문 수를 비교할 때 각각 100건, 50건까지인 축을 모두 100건까지로 맞춰요. 80건과 40건의 차이가 길이에도 드러납니다.',
+    prompt: 'A점 80건, B점 40건을 같은 크기의 차트 두 개로 보여 줘. 양쪽 수평축을 0~100건으로 고정하고 축의 끝값도 표시해 줘.',
+    keywords: ['공통 축', '동일 축', '스케일 통일', '축 최댓값', '공유 축', '같은 척도'],
+  },
+  {
+    id: 'slide-direct-label', name: '직접 레이블', en: 'Direct Labeling', group: '데이터 표현', ref: 'label',
+    description: '계열 이름이나 값을 차트 바깥의 별도 범례에서 찾지 않아도 되도록 해당 선·막대 가까이에 직접 붙이는 방식.',
+    usage: '온라인·매장 주문을 비교할 때 막대 바로 옆에 채널명과 건수를 붙여요. 색의 차이를 구분하기 어려워도 어떤 값인지 읽을 수 있습니다.',
+    prompt: '온라인 주문 80건과 매장 주문 50건을 그린 차트에서 각 막대에 채널명과 값을 직접 표시해 줘. 겹치는 레이블이 있는지도 확인해 줘.',
+    keywords: ['다이렉트 레이블', '데이터 라벨', '직접 라벨', '범례 제거', '차트 이름표'],
+  },
+  {
+    id: 'slide-chart-focus', name: '차트의 선택적 강조', en: 'Selective Chart Highlighting', group: '데이터 표현', ref: 'color',
+    description: '자료의 전체 맥락을 유지하면서 설명할 계열이나 지점만 색·굵기·텍스트 표식으로 드러내는 방식.',
+    usage: '월별 신청 수에서 5월을 설명하려면 나머지 막대는 중립색으로 두고 5월에 색과 표식을 함께 써요.',
+    prompt: '4월 40건, 5월 75건, 6월 55건의 신청 수를 보여 줘. 세 달의 수치를 유지하고 5월에만 강조색과 최고 표시를 붙여 줘.',
+    keywords: ['차트 하이라이트', '강조점', '데이터 강조', '초점', '초점 색', '포컬 포인트'],
+  },
+  {
+    id: 'slide-small-multiples', name: '스몰 멀티플', en: 'Small Multiples', group: '데이터 표현', ref: 'multiples',
+    description: '같은 모양의 작은 차트를 항목별로 반복해서 각 항목의 패턴을 나란히 비교하는 표현.',
+    usage: '매장 두 곳의 요일별 주문을 따로 그리되 요일 순서와 세로축을 맞춰요. 그러면 지역별 증가와 감소가 동시에 읽힙니다.',
+    prompt: '성수와 연남의 월·화·수 주문 수를 스몰 멀티플로 분리해 줘. 두 차트의 세로축은 0~100건으로 맞추고 같은 순서로 요일을 붙여 줘.',
+    keywords: ['소형 다중 차트', '스몰 멀티플스', '반복 차트', '소형 다면 차트', '패싯 차트', '트렐리스'],
+  },
+  {
+    id: 'slide-zero-baseline', name: '막대차트의 영점 기준선', en: 'Zero Baseline', group: '데이터 표현', ref: 'zero',
+    description: '양수 막대의 길이가 값에 비례하도록 막대의 시작점을 0에 두는 기준선.',
+    usage: '만족도 72점과 80점을 비교할 때 막대를 70점부터 그리면 길이 차이가 과장돼요. 0~100점 전체 눈금에서 실제 차이인 8점을 표시합니다.',
+    prompt: '만족도 72점과 80점을 막대차트로 비교해 줘. 시작점은 0, 끝점은 100으로 고정하고 두 값 차이가 8점이라는 설명을 붙여 줘.',
+    keywords: ['0 기준선', '제로 베이스라인', '축 잘림', '절단 축', '막대그래프', '영점'],
+  },
+]
+
+export const slideTerms = entries.map(({ ref, ...entry }) => {
+  const [label, url] = sources[ref]
+  return { ...entry, kind: entry.id, category: 'PPT 디자인', source: { label, url } }
+})

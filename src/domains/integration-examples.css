@@ -1,0 +1,57 @@
+.intg-stage {
+  --intg-ink: #293d4a;
+  --intg-accent: #176566;
+  --intg-pale: #e2f1ec;
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  color: var(--intg-ink);
+  background-color: #e0ede8;
+  background-image: linear-gradient(90deg, #7b96931c 1px, transparent 1px), linear-gradient(#7b96931c 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.intg-stage *, .intg-stage *::before, .intg-stage *::after { box-sizing: border-box; }
+.intg-stage .intg-wrap { width: min(84%, 224px); min-width: 0; margin: 5% 0; font-size: clamp(7.5px, 4.45cqi, 13px); line-height: 1.42; }
+.intg-live { min-height: 220px; }
+.intg-live .intg-wrap { width: min(90%, 350px); margin: 18px 0; font-size: .91rem; }
+.intg-sheet { overflow: hidden; border: 1px solid #a6bdb3; border-radius: .68em; background: #fffcf7; box-shadow: 0 .3em 0 #9eb4aa70; text-align: left; }
+.intg-head { display: flex; align-items: center; gap: .4em; padding: .48em .65em; background: #285651; color: #fffcf7; }
+.intg-head svg { width: 1.15em; height: 1.15em; flex: none; }
+.intg-head b { flex: 1; font-size: .92em; line-height: 1.2; overflow-wrap: anywhere; }
+.intg-head code { font-size: .68em; border: 1px solid #a6cdc2; border-radius: .27em; padding: .04em .3em; overflow-wrap: anywhere; }
+.intg-content { padding: .7em .75em .6em; min-width: 0; }
+.intg-content p { margin: .5em 0 0; font-size: .83em; color: #4a6059; line-height: 1.4; }
+.intg-stage pre, .intg-stage code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+.intg-stage .intg-code { white-space: pre-wrap; overflow-wrap: anywhere; margin: .15em 0; padding: .55em; border-radius: .3em; background: #e9efea; font-size: .83em; line-height: 1.4; color: #294c42; }
+.intg-result { margin-top: .55em; padding-top: .4em; border-top: 1px dashed #b5c7bc; font-size: .83em; font-weight: 650; color: var(--intg-accent); overflow-wrap: anywhere; }
+.intg-path, .intg-tokens, .intg-parts { display: flex; align-items: center; gap: .22em; flex-wrap: wrap; }
+.intg-path { justify-content: center; }
+.intg-path > span, .intg-tokens > span { border: 1px solid #c2d6ca; padding: .23em .39em; border-radius: .34em; font-weight: 620; font-size: .85em; }
+.intg-path > svg { width: .85em; height: .85em; flex: none; color: var(--intg-accent); }
+.intg-path .intg-current, .intg-tokens > span { background: var(--intg-pale); color: var(--intg-accent); }
+.intg-path + .intg-code { margin-top: .5em; }
+.intg-parts { flex-direction: column; align-items: stretch; }
+.intg-parts code { background: var(--intg-pale); border-left: .3em solid #568e7e; padding: .25em .5em; font-size: .82em; }
+.intg-meter, .intg-slots { display: flex; height: 1em; border-radius: .3em; gap: .25em; }
+.intg-meter { background: #d8e4dc; overflow: hidden; }
+.intg-meter i, .intg-slots .intg-filled { background: #5d927c; }
+.intg-slots i { flex: 1; background: #deebe0; border: 1px solid #b8c9bc; border-radius: .2em; }
+.intg-bars { display: flex; align-items: flex-end; justify-content: space-evenly; }
+.intg-bars > span { display: grid; justify-items: center; gap: .15em; flex: 1; font-size: .85em; color: var(--intg-ink); font-weight: 650; }
+.intg-bars i { width: 52%; background: #d4e2d8; border-radius: .2em .2em 0 0; }
+.intg-bars .intg-on i { background: #5d927c; }
+.intg-actions, .intg-choices { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; }
+.intg-actions { margin-top: 12px; }
+.intg-live button { border: 1px solid #a8bcb0; border-radius: 7px; background: #fffcf7; color: #30504a; font: inherit; font-weight: 640; font-size: .86rem; line-height: 1.3; padding: 7px 11px; cursor: pointer; }
+.intg-live button:not(:disabled):hover, .intg-live button[aria-pressed=true] { background: var(--intg-accent); border-color: var(--intg-accent); color: #fff; }
+.intg-live button:disabled { opacity: .5; cursor: default; }
+.intg-live :is(button,input):focus-visible { outline: 2px solid var(--intg-accent); outline-offset: 2px; }
+.intg-actions label { display: inline-flex; align-items: center; gap: .42em; font-size: .85rem; font-weight: 650; }
+.intg-actions input[type=text] { width: 8em; min-width: 0; padding: .45em; border: 1px solid #a8bcb0; border-radius: 5px; font: inherit; color: inherit; background: #fff; }
+.intg-actions input[type=checkbox] { accent-color: var(--intg-accent); }
+@container (max-width: 135px) {
+  .intg-thumb .intg-wrap { width: 92%; }
+  .intg-thumb .intg-head { gap: .25em; }
+}

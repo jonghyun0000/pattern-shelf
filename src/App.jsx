@@ -2,22 +2,29 @@ import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'rea
 import {
   Archive, Bookmark, BookOpen, Check, ChevronDown, Copy, Download,
   Grid2X2, Layers3, LayoutGrid, List, MessageSquare,
-  Plus, Route, Search, SlidersHorizontal, Sparkles, SquareCode, X, Atom, Database, GitBranch, ChartNoAxesColumnIncreasing, ExternalLink, MousePointer2, BriefcaseBusiness, FileText, Accessibility, Link2, Film, Camera, PenLine, AudioLines, Type, Palette, Orbit, Library
+  Plus, Route, Search, SlidersHorizontal, Sparkles, SquareCode, X, Atom, Database, GitBranch, ChartNoAxesColumnIncreasing, ExternalLink, MousePointer2, BriefcaseBusiness, FileText, Accessibility, Link2, Film, Camera, PenLine, AudioLines, Type, Palette, Orbit, Library, KeyRound, Cable, Workflow, Presentation, ArrowUpRight
 } from 'lucide-react'
-import { fields, fieldOf, uiCategories, terms } from './terms.js'
+import { fields, fieldOf, slideGroups, uiCategories, terms } from './terms.js'
 import { changeLibrary, initialLibrary, mergeLibrary, subscribeLibrary } from './library.js'
-import Preview from './Preview.jsx'
-import ReactExamples from './domains/ReactExamples.jsx'
-import ApiExamples from './domains/ApiExamples.jsx'
-import ProductExamples from './domains/ProductExamples.jsx'
-import InteractionExamples from './domains/InteractionExamples.jsx'
-import AccessibilityExamples from './domains/AccessibilityExamples.jsx'
-import BlogExamples from './domains/BlogExamples.jsx'
-import TypographyExamples from './domains/TypographyExamples.jsx'
 import SourceIndex from './SourceIndex.jsx'
+import { guides } from './practice-guides.js'
 import Editor from './Editor.jsx'
 import Backup from './Backup.jsx'
 
+const Preview = lazy(() => import('./Preview.jsx'))
+const ReactExamples = lazy(() => import('./domains/ReactExamples.jsx'))
+const ApiExamples = lazy(() => import('./domains/ApiExamples.jsx'))
+const ProductExamples = lazy(() => import('./domains/ProductExamples.jsx'))
+const InteractionExamples = lazy(() => import('./domains/InteractionExamples.jsx'))
+const AccessibilityExamples = lazy(() => import('./domains/AccessibilityExamples.jsx'))
+const BlogExamples = lazy(() => import('./domains/BlogExamples.jsx'))
+const TypographyExamples = lazy(() => import('./domains/TypographyExamples.jsx'))
+const PracticeGuide = lazy(() => import('./PracticeGuide.jsx'))
+const CredentialExamples = lazy(() => import('./domains/CredentialExamples.jsx'))
+const IntegrationExamples = lazy(() => import('./domains/IntegrationExamples.jsx'))
+const AutomationExamples = lazy(() => import('./domains/AutomationExamples.jsx'))
+const SlideLayoutExamples = lazy(() => import('./domains/SlideLayoutExamples.jsx'))
+const SlideExamples = lazy(() => import('./domains/SlideExamples.jsx'))
 const MotionExamples = lazy(() => import('./domains/MotionExamples.jsx'))
 const FilmExamples = lazy(() => import('./domains/FilmExamples.jsx'))
 const PostExamples = lazy(() => import('./domains/PostExamples.jsx'))
@@ -25,17 +32,23 @@ const GitExamples = lazy(() => import('./domains/GitExamples.jsx'))
 const BusinessExamples = lazy(() => import('./domains/BusinessExamples.jsx'))
 const WritingExamples = lazy(() => import('./domains/WritingExamples.jsx'))
 const categoryIcons = { '전체': LayoutGrid, '입력 요소': SlidersHorizontal, '내비게이션': Route, '피드백': MessageSquare, '레이아웃·콘텐츠': Layers3, '개발 개념': SquareCode }
-const fieldIcons = { '모션·포인터':Orbit, '영상 촬영':Camera, '영상 편집':Film, '색보정':Palette, '오디오':AudioLines, '블로그·출판':PenLine, '타이포그래피':Type, '인터랙션':MousePointer2, '경영·마케팅':BriefcaseBusiness, '사업계획서·문서':FileText, '웹 접근성':Accessibility, '전체': LayoutGrid, 'UI 디자인': Layers3, React: Atom, 'API·데이터': Database, 'Git·배포': GitBranch, '기획·분석': ChartNoAxesColumnIncreasing, '개발 개념': SquareCode }
-const demosByField = { '모션·포인터':MotionExamples, '영상 촬영':FilmExamples, '영상 편집':FilmExamples, '색보정':PostExamples, '오디오':PostExamples, '블로그·출판':BlogExamples, '타이포그래피':TypographyExamples, '인터랙션':InteractionExamples, '경영·마케팅':BusinessExamples, '사업계획서·문서':WritingExamples, '웹 접근성':AccessibilityExamples, React: ReactExamples, 'API·데이터': ApiExamples, 'Git·배포': GitExamples, '기획·분석': ProductExamples }
-const fieldByKind = new Map(terms.map(term => [term.kind, fieldOf(term)]))
-const fieldKeywords = { '모션·포인터':'애니메이션 마우스 효과 커서', '영상 촬영':'영화 카메라 촬영감독 filmmaking', '영상 편집':'영화 컷 타임라인 편집', '색보정':'영상 컬러 그레이딩 color colour', '오디오':'영상 소리 믹싱 음향 사운드', '블로그·출판':'블로그 콘텐츠 글 발행', '타이포그래피':'폰트 글꼴 서체 활자', '인터랙션':'상호작용 마우스 터치 제스처', '경영·마케팅':'경영학 마케팅전략 비즈니스', '사업계획서·문서':'사업기획 창업 문서작성 보고서 글쓰기', '웹 접근성':'접근성 a11y' }
-const builtinIds = new Set(terms.map(term => term.id))
+const fieldIcons = { 'PPT 디자인':Presentation, 'API 키·인증':KeyRound, 'API 연동':Cable, '업무 자동화':Workflow, '모션·포인터':Orbit, '영상 촬영':Camera, '영상 편집':Film, '색보정':Palette, '오디오':AudioLines, '블로그·출판':PenLine, '타이포그래피':Type, '인터랙션':MousePointer2, '경영·마케팅':BriefcaseBusiness, '사업계획서·문서':FileText, '웹 접근성':Accessibility, '전체': LayoutGrid, 'UI 디자인': Layers3, React: Atom, 'API·데이터': Database, 'Git·배포': GitBranch, '기획·분석': ChartNoAxesColumnIncreasing, '개발 개념': SquareCode }
+const demosByField = { 'PPT 디자인':SlideExamples, 'API 키·인증':CredentialExamples, 'API 연동':IntegrationExamples, '업무 자동화':AutomationExamples, '모션·포인터':MotionExamples, '영상 촬영':FilmExamples, '영상 편집':FilmExamples, '색보정':PostExamples, '오디오':PostExamples, '블로그·출판':BlogExamples, '타이포그래피':TypographyExamples, '인터랙션':InteractionExamples, '경영·마케팅':BusinessExamples, '사업계획서·문서':WritingExamples, '웹 접근성':AccessibilityExamples, React: ReactExamples, 'API·데이터': ApiExamples, 'Git·배포': GitExamples, '기획·분석': ProductExamples }
+const exampleByKind = new Map(terms.map(term => [term.kind,
+  term.category === 'PPT 디자인' && term.group === '장표 유형' ? SlideLayoutExamples : demosByField[fieldOf(term)]
+]))
+const fieldKeywords = { 'PPT 디자인':'슬라이드 파워포인트 피피티 발표자료 프레젠테이션 presentation powerpoint', 'API 키·인증':'api키 인증 자격증명 credentials', 'API 연동':'api연동 서비스 연결 통합', '업무 자동화':'자동화 워크플로우 노코드 workflow automation', '모션·포인터':'애니메이션 마우스 효과 커서', '영상 촬영':'영화 카메라 촬영감독 filmmaking', '영상 편집':'영화 컷 타임라인 편집', '색보정':'영상 컬러 그레이딩 color colour', '오디오':'영상 소리 믹싱 음향 사운드', '블로그·출판':'블로그 콘텐츠 글 발행', '타이포그래피':'폰트 글꼴 서체 활자', '인터랙션':'상호작용 마우스 터치 제스처', '경영·마케팅':'경영학 마케팅전략 비즈니스', '사업계획서·문서':'사업기획 창업 문서작성 보고서 글쓰기', '웹 접근성':'접근성 a11y' }
+const builtinTerms = new Map(terms.map(term => [term.id, term]))
+const fieldLinks = new Map([...fields, '개발 개념'].map(field => ['#field/' + encodeURIComponent(field), field]))
+const linkedField = () => fieldLinks.get(location.hash) || '전체'
 function linkedDetail() {
   const id = location.hash.startsWith('#term/') ? location.hash.slice(6) : ''
-  return builtinIds.has(id) ? {type:'detail',id} : null
+  const guide = guides.find(item => location.hash === '#guide/' + item.slug)
+  if (guide) return {type:'guide', slug:guide.slug}
+  return builtinTerms.has(id) ? {type:'detail',id} : null
 }
 const norm = value => value.normalize('NFKC').toLocaleLowerCase().replace(/[\s·_-]+/g, '')
-const tagStyles = { '모션·포인터':'violet', '영상 촬영':'green', '영상 편집':'blue', '색보정':'pink', '오디오':'violet', '블로그·출판':'amber', '타이포그래피':'rose', '인터랙션':'blue', '경영·마케팅':'green', '사업계획서·문서':'amber', '웹 접근성':'green', '입력 요소':'blue', '내비게이션':'amber', '피드백':'green', '레이아웃·콘텐츠':'violet', '개발 개념':'pink', React:'blue', 'API·데이터':'green', 'Git·배포':'violet', '기획·분석':'rose' }
+const tagStyles = { 'PPT 디자인':'amber', 'API 키·인증':'green', 'API 연동':'blue', '업무 자동화':'violet', '모션·포인터':'violet', '영상 촬영':'green', '영상 편집':'blue', '색보정':'pink', '오디오':'violet', '블로그·출판':'amber', '타이포그래피':'rose', '인터랙션':'blue', '경영·마케팅':'green', '사업계획서·문서':'amber', '웹 접근성':'green', '입력 요소':'blue', '내비게이션':'amber', '피드백':'green', '레이아웃·콘텐츠':'violet', '개발 개념':'pink', React:'blue', 'API·데이터':'green', 'Git·배포':'violet', '기획·분석':'rose' }
 const categoryStyle = value => tagStyles[value] || 'blue'
 
 function CategoryTag({ category }) {
@@ -45,7 +58,7 @@ function CategoryTag({ category }) {
 function Illustration({ term, live = false }) {
   if (term.image) return <div className="user-image-stage"><img src={term.image} alt={term.name + ' 예시 이미지'} /></div>
   if (term.kind === 'note') return <div className="note-stage"><div className="note-page"><BookOpen size={19} /><strong>{term.name}</strong><span /><span /></div></div>
-  const Example = demosByField[fieldByKind.get(term.kind)] || Preview
+  const Example = exampleByKind.get(term.kind) || Preview
   return <Suspense fallback={<div className="example-loading">{live ? '예시 준비 중…' : null}</div>}><Example kind={term.kind} live={live} /></Suspense>
 }
 
@@ -109,6 +122,7 @@ function Detail({ term, saved, bookmark, edit, remove, notify }) {
     <div className="detail-example"><Illustration term={term} live /></div>
     {term.usage && <section className="detail-section"><h3><BookOpen size={17} />이럴 때 써요</h3><p>{term.usage}</p></section>}
     {term.prompt && <section className="prompt-block"><div><h3><Sparkles size={17} />AI 요청 예시</h3><button className="copy-button" onClick={copy}>{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? '복사됨' : '복사'}</button></div><p>{term.prompt}</p></section>}
+    {guides.filter(guide => guide.terms.includes(term.id)).map(guide => <a className="detail-guide" key={guide.slug} href={'#guide/'+guide.slug}><BookOpen size={15}/>실습 · {guide.title}<ArrowUpRight size={14}/></a>)}
     {term.source && <a className="detail-source" href={term.source.url} target="_blank" rel="noreferrer"><BookOpen size={15} />{term.source.label}<ExternalLink size={13}/></a>}
     {custom && <div className="custom-tools">
       {confirm ? <><span>이 용어를 삭제할까요?</span><button className="text-action" onClick={() => setConfirm(false)}>취소</button><button className="text-action danger" onClick={remove}>삭제하기</button></> :
@@ -121,7 +135,8 @@ function Hero() {
   return <section className="hero" aria-labelledby="hero-title">
     <div className="hero-copy"><div className="eyebrow"><BookOpen size={15} strokeWidth={2.2} /> VISUAL DICTIONARY</div>
       <h1 id="hero-title">눈으로 보는 <br /><span>실무 용어 사전</span></h1>
-      <p>포인터를 따라오는 버튼부터 영화의 컷과 소리까지. 예시를 직접 바꿔 보세요.</p>
+      <p>발표 슬라이드, API 키, 업무 자동화까지. 예시를 직접 바꿔 보세요.</p>
+      <a className="guide-entry" href="#guide/ppt">실습 가이드 열기 <ArrowUpRight size={15}/></a>
     </div><img className="hero-art" src="/hero-art.webp" width="1325" height="715" alt="" fetchPriority="high" />
   </section>
 }
@@ -130,7 +145,7 @@ export default function App() {
   const [library, setLibrary] = useState(initialLibrary)
   const [page, setPage] = useState(() => location.hash === '#shelf' ? 'shelf' : 'all')
   const [shelfFilter, setShelfFilter] = useState('전체')
-  const [field, setField] = useState('전체')
+  const [field, setField] = useState(linkedField)
   const [category, setCategory] = useState('전체')
   const [query, setQuery] = useState('')
   const [layout, setLayout] = useState('grid')
@@ -148,7 +163,7 @@ export default function App() {
   useEffect(() => {
     const route = () => {
       setPage(location.hash === '#shelf' ? 'shelf' : 'all')
-      setField('전체'); setCategory('전체'); setShelfFilter('전체'); setQuery(''); setLimit(12); setModal(linkedDetail())
+      setField(linkedField()); setCategory('전체'); setShelfFilter('전체'); setQuery(''); setLimit(12); setModal(linkedDetail())
       window.scrollTo({top: 0, behavior: 'instant'})
     }
     window.addEventListener('hashchange', route)
@@ -182,8 +197,8 @@ export default function App() {
   const parts = query.trim().split(/\s+/).filter(Boolean).map(norm)
   const filtered = collection.filter(t => {
     if (field !== '전체' && field !== fieldOf(t)) return false
-    if (category !== '전체' && category !== t.category) return false
-    const haystack = norm([t.name, t.en, fieldOf(t), fieldKeywords[fieldOf(t)] || '', t.category, t.description, t.source?.label || '', ...t.keywords].join(' '))
+    if (category !== '전체' && category !== (field === 'PPT 디자인' ? t.group : t.category)) return false
+    const haystack = norm([t.name, t.en, fieldOf(t), fieldKeywords[fieldOf(t)] || '', t.category, t.group || '', t.description, t.source?.label || '', ...t.keywords].join(' '))
     return parts.every(part => haystack.includes(part))
   })
   function notify(message) {
@@ -208,7 +223,13 @@ export default function App() {
     }
   }
   function setFilter(value) { setCategory(value); setLimit(12) }
-  function chooseField(value) { setField(value); setFilter('전체') }
+  function chooseField(value) {
+    setField(value); setFilter('전체')
+    if (!shelf) {
+      const hash = value === '전체' ? '#dictionary' : '#field/' + encodeURIComponent(value)
+      history.replaceState(null, '', location.pathname + location.search + hash)
+    }
+  }
   function setScope(value) { setShelfFilter(value); chooseField('전체') }
   function openModal(next) { setNotice(''); setModal(next) }
   function closeDetail() {
@@ -249,6 +270,8 @@ export default function App() {
           const Icon=categoryIcons[f]
           return <button key={f} className="filter" aria-pressed={f === category} onClick={() => setFilter(f)}><Icon size={13}/>{f === '전체' ? '모든 UI' : f}</button>
         })}</div>}
+        {field === 'PPT 디자인' && <div className="subfilters slide-filters" role="group" aria-label="PPT 디자인 분류">{['전체', ...slideGroups].map(group =>
+          <button key={group} className="filter" aria-pressed={category === group} onClick={() => setFilter(group)}>{group === '전체' ? '모든 PPT 디자인' : group}</button>)}</div>}
         {filtered.length ? <div className={'terms ' + layout}>{filtered.slice(0,limit).map(term => <TermCard key={term.id} term={term} saved={saved.has(term.id)} open={() => openModal({type:'detail',id:term.id})} bookmark={() => toggleSave(term.id)} />)}</div>
           : <div className="empty-state">{hasFilters ? <Search size={30}/> : <BookOpen size={30} />}<h3>{hasFilters ? '일치하는 용어가 없어요' : '아직 담아 둔 용어가 없어요'}</h3><p>{hasFilters ? '다른 이름이나 동의어로 검색해 보세요.' : '사전에서 북마크를 누르거나 나만의 용어를 추가해 보세요.'}</p>{hasFilters ? <button className="compact-button" onClick={clear}>검색과 필터 초기화</button> : <a className="compact-button" href="#dictionary">사전 둘러보기</a>}</div>}
         {filtered.length > limit && <div className="more-row"><button className="more-button" onClick={() => setLimit(limit + 12)}>용어 더 보기 <span>{Math.min(limit,filtered.length)} / {filtered.length}</span><ChevronDown size={15} /></button></div>}
@@ -257,6 +280,7 @@ export default function App() {
     <footer className="site-footer container"><div><img src="/brand.svg" alt="" width="21" height="21" /><strong>패턴서가</strong><span>Pattern Shelf</span></div><button onClick={() => openModal({type:'backup'})}>내 데이터 관리</button></footer>
     {modal?.type === 'detail' && active && <Dialog key={'detail'+active.id} title={active.name} detail feedback={notice} onClose={closeDetail}><Detail term={active} saved={saved.has(active.id)} bookmark={() => toggleSave(active.id)} edit={() => openModal({type:'edit',id:active.id})} remove={() => removeTerm(active.id)} notify={notify} /></Dialog>}
     {modal?.type === 'edit' && <Dialog key={'edit'+(active?.id || '')} title={active ? '용어 수정' : '새 용어 추가'} feedback={notice} onClose={() => setModal(active ? {type:'detail',id:active.id} : null)}><Editor term={active || undefined} onSave={saveTerm} onCancel={() => setModal(active ? {type:'detail',id:active.id} : null)} /></Dialog>}
+    {modal?.type === 'guide' && <Dialog key="guide" title="실습 가이드" onClose={closeDetail} feedback={notice}><Suspense fallback={<p>실습 준비 중…</p>}><PracticeGuide guide={guides.find(item => item.slug === modal.slug)} terms={builtinTerms} notify={notify}/></Suspense></Dialog>}
     {modal?.type === 'sources' && <Dialog key="sources" title="참고 자료" onClose={() => setModal(null)}><SourceIndex initialField={field}/></Dialog>}
     {modal?.type === 'backup' && <Dialog key="backup" title="내 데이터 관리" feedback={notice} onClose={() => setModal(null)}><Backup library={library} onMerge={data => mutate(current => mergeLibrary(current,data))} notify={notify} /></Dialog>}
     {notice && !modal && <div className="app-notice" role="status">{notice}</div>}

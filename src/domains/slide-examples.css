@@ -1,0 +1,96 @@
+.sld-stage {
+  --sld-ink: #283c3b; --sld-accent: #19695b; --sld-light: #e8f1e7; --sld-second: #ac7042;
+  display: grid; place-items: center; min-width: 0; width: 100%;
+  background: repeating-linear-gradient(135deg, transparent 0 8px, rgb(76 100 78 / 4%) 8px 9px), #e7ebe1;
+  color: var(--sld-ink); font-family: inherit;
+}
+.sld-stage *, .sld-stage *::after, .sld-stage *::before { box-sizing: border-box; }
+.sld-canvas { width: min(79%, 222px); margin: 4% 0; min-width: 0; }
+.sld-live .sld-canvas { width: min(92%, 480px); margin: 18px 0; }
+.sld-page {
+  overflow: hidden; width: 100%; aspect-ratio: 16 / 9; container-type: inline-size;
+  background: #fffefa; border: 1px solid #ccd3c7; border-radius: 3px;
+  box-shadow: 0 3px 8px -3px rgb(46 54 46 / 25%); text-align: left;
+}
+.sld-paper { display: flex; flex-direction: column; gap: .46em; width: 100%; height: 100%; padding: 7% 8%; font-size: 4.05cqi; line-height: 1.26; letter-spacing: -.02em; font-weight: 550; }
+.sld-paper h4 { margin: 0; font-size: 1.25em; line-height: 1.18; color: var(--sld-ink); font-weight: 780; overflow-wrap: anywhere; }
+.sld-paper h4 small { margin-left: .45em; font-size: .57em; color: #536b61; font-weight: 580; white-space: nowrap; }
+.sld-stage .sld-note { margin: .7em 0 0; color: #33443b; font-size: .89rem; line-height: 1.58; overflow-wrap: anywhere; }
+.sld-switch { display: flex; flex-wrap: wrap; gap: .4em; margin-top: .75em; }
+.sld-stage .sld-switch button { min-height: 36px; padding: .4em .75em; background: #fffefa; color: #345547; border: 1px solid #becdbf; font-family: inherit; font-weight: 650; font-size: .87rem; line-height: 1.35; border-radius: .52em; cursor: pointer; }
+.sld-stage .sld-switch button[aria-pressed="true"] { color: white; background: #35654e; border-color: #35654e; }
+.sld-stage .sld-switch button:focus-visible { outline: 2px solid #1c5341; outline-offset: 2px; }
+.sld-stat .sld-paper { justify-content: center; gap: .35em; }
+.sld-stat .sld-paper > * { font-size: 1.13em; font-weight: 580; }
+.sld-hier .sld-paper > span { font-size: 1.1em; }
+.sld-hier .sld-paper > strong { font-size: 4em; color: var(--sld-accent); line-height: .95; font-weight: 800; letter-spacing: -.08em; }
+.sld-hier strong span { font-size: .54em; margin-left: .09em; }
+.sld-hier .sld-paper > small { font-size: .77em; color: #63716a; margin-top: .38em; }
+.sld-levels, .sld-labels { display: grid; gap: .75em; margin-block: auto; }
+.sld-levels > div, .sld-labels > div { display: flex; gap: .45em; align-items: center; font-size: .91em; }
+.sld-levels i, .sld-labels i { display: block; flex: none; height: 1em; background: var(--sld-accent); border-radius: 0 .12em .12em 0; }
+.sld-single { margin: auto 0; display: flex; gap: 1em; }
+.sld-single > div { display: grid; gap: .22em; flex: 1; }
+.sld-single b { font-size: .87em; }
+.sld-single strong { font-size: 1.6em; color: var(--sld-accent); letter-spacing: -.055em; white-space: nowrap; }
+.sld-single small { font-size: .7em; color: #5e6a63; }
+.sld-quote .sld-paper { justify-content: center; gap: .2em; }
+.sld-room .sld-paper { padding: 11% 16%; }
+.sld-edge .sld-paper { justify-content: start; padding: 1.5%; }
+.sld-quote-mark { color: var(--sld-accent); height: .6em; font-size: 2.15em; line-height: 1; }
+.sld-quote strong { font-size: 1.55em; line-height: 1.2; letter-spacing: -.04em; }
+.sld-quote small { font-size: .74em; margin-top: .4em; }
+.sld-outline { position: relative; display: grid; gap: .24em; margin: auto 0; }
+.sld-outline div { padding: .17em .5em; width: 62%; font-size: .88em; background: var(--sld-light); }
+.sld-aligned { border-left: .12em dashed var(--sld-accent); }
+.sld-dist { position: relative; margin: auto 0; min-height: 3em; }
+.sld-dist b { position: absolute; top: 0; display: grid; place-items: center; width: 22%; height: 3em; background: var(--sld-light); color: var(--sld-accent); border-radius: .27em; }
+.sld-pairs { margin: auto 0; display: grid; gap: .24em; font-size: .98em; }
+.sld-pairs b { font-weight: 760; }
+.sld-pairs span { font-size: .8em; color: #4d6058; }
+.sld-grouped { gap: 0; }
+.sld-grouped span + b { margin-top: .63em; }
+.sld-pair-pages, .sld-boxes { margin: auto 0; display: flex; gap: .57em; width: 100%; }
+.sld-mini { flex: 1; min-width: 0; aspect-ratio: 16/9; position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: .48em .6em; background: #eff4ec; border: .08em solid #d5dfd1; }
+.sld-mini > span { font-size: .65em; }
+.sld-mini > b { font-size: 1.38em; color: var(--sld-accent); }
+.sld-mini > small { margin-top: .28em; font-size: .52em; letter-spacing: .08em; color: #4a5c52; }
+.sld-alt-mini { align-items: flex-end; justify-content: flex-end; }
+.sld-alt-mini b { color: var(--sld-second); font-size: 1.02em; }
+.sld-theme { margin: auto 0; display: grid; gap: .4em; }
+.sld-theme strong { font-size: 2.8em; color: var(--sld-accent); line-height: 1; }
+.sld-theme div, .sld-track { background: #e5eae5; width: 100%; height: .6em; }
+.sld-theme i, .sld-track i { display: block; height: 100%; background: var(--sld-accent); }
+.sld-theme i { width: 75%; }
+.sld-violet { --sld-accent: #7854a0; }
+.sld-wire-title, .sld-boxes span { background: #f1f5ee; border: .115em dashed #8aa292; color: #476352; }
+.sld-wire-title { padding: .35em .6em; font-size: 1.1em; font-weight: 750; }
+.sld-boxes { flex: 1; margin-top: .25em; }
+.sld-boxes span { flex: 1; display: grid; place-items: center; font-size: .84em; }
+.sld-scales { display: grid; gap: .62em; margin: auto 0; }
+.sld-axis > div:first-child { display: flex; align-items: center; gap: .6em; font-size: .8em; }
+.sld-track { height: .53em; margin: .14em 0 .07em; }
+.sld-ticks { display: flex; justify-content: space-between; font-size: .59em; color: #54645c; }
+.sld-paper .sld-series-0, .sld-legend span:first-child::before { background-color: var(--sld-accent); }
+.sld-paper .sld-series-1, .sld-legend span:nth-child(2)::before { background: repeating-linear-gradient(135deg, transparent 0 .24em, rgb(255 255 255 / 28%) .24em .32em), var(--sld-second); }
+.sld-legend { display: flex; gap: .9em; font-size: .7em; }
+.sld-legend span { display: flex; gap: .28em; align-items: center; }
+.sld-legend span::before { display: inline-block; content: ''; width: .85em; height: .85em; }
+.sld-bars { flex: 1; min-height: 0; display: flex; gap: 2%; padding-top: .25em; }
+.sld-bars > div { flex: 1; min-width: 0; display: flex; align-items: center; flex-direction: column; }
+.sld-bar-holder { display: flex; width: 100%; flex: 1; min-height: 0; align-items: flex-end; justify-content: center; border-bottom: 1px solid #bac5bd; }
+.sld-bar-holder i { display: flex; width: 50%; justify-content: center; align-items: flex-end; background: var(--sld-accent); min-height: .86em; }
+.sld-bar-holder b { color: white; font-size: .72em; font-style: normal; }
+.sld-bar-holder .sld-muted { background: #707f79; }
+.sld-bars small { font-size: .66em; margin-top: .22em; white-space: nowrap; }
+.sld-multiples, .sld-cluster { display: flex; flex: 1; min-height: 0; gap: .75em; }
+.sld-multiples { padding: .18em 0 .9em; }
+.sld-multiples > div { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.sld-multiples > div > b { font-size: .78em; }
+.sld-days, .sld-cluster > div { display: flex; align-items: flex-end; flex: 1; min-height: 0; border-bottom: 1px solid #bfc9c1; }
+.sld-days > span { height: 100%; flex: 1; position: relative; display: flex; align-items: flex-end; justify-content: center; }
+.sld-days i { display: block; width: 50%; }
+.sld-days small, .sld-cluster small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: .08em; font-size: .62em; }
+.sld-cluster { margin-bottom: .8em; }
+.sld-cluster > div { gap: .16em; justify-content: center; position: relative; }
+.sld-cluster i { display: block; width: 27%; }

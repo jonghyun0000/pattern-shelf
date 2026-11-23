@@ -1,11 +1,11 @@
 import React, { useId, useRef, useState } from 'react'
 import { ChevronDown, ImagePlus, Image as ImageIcon, Save, Trash2 } from 'lucide-react'
 import { makeThumbnail, personalCategories } from './library.js'
-import { fieldOf, fields as dictionaryFields, terms } from './terms.js'
+import { fieldOf, fields as dictionaryFields, slideGroups, terms } from './terms.js'
 import './forms.css'
 
 const initialFields = {
-  name: '', en: '', category: '개발 개념', kind: 'note',
+  name: '', en: '', category: '개발 개념', group: '', kind: 'note',
   description: '', usage: '', prompt: '', image: '',
 }
 
@@ -61,6 +61,7 @@ export default function Editor({ term, onSave, onCancel }) {
       en: fields.en.trim(), category: fields.category, description: fields.description.trim(),
       usage: fields.usage.trim(), prompt: fields.prompt.trim(), keywords: [], image: fields.image,
     }
+    if (fields.category === 'PPT 디자인' && slideGroups.includes(fields.group)) item.group = fields.group
     if (onSave(item) === false) setSaveError('저장하지 못했어요. 브라우저 저장 공간을 확인한 뒤 다시 시도해 주세요.')
   }
 
@@ -103,6 +104,13 @@ export default function Editor({ term, onSave, onCancel }) {
         </select><ChevronDown size={16} aria-hidden="true"/></div>
       </div>
     </div>
+    {fields.category === 'PPT 디자인' && <div className="sf-field">
+      <label htmlFor={formId + 'group'}>PPT 디자인 분류</label>
+      <div className="sf-select"><select id={formId + 'group'} value={fields.group} onChange={e => update('group', e.target.value)}>
+        <option value="">분류 선택 (선택 사항)</option>
+        {slideGroups.map(group => <option key={group}>{group}</option>)}
+      </select><ChevronDown size={16} aria-hidden="true"/></div>
+    </div>}
     <div className="sf-field">
       <span className="sf-label">예시 이미지</span>
       <div className="sf-image-box">

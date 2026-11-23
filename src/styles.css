@@ -188,3 +188,10 @@ button svg,a svg{flex:none}
 @media(max-width:540px){.catalog-tools{width:100%;gap:8px;flex-direction:row-reverse}.catalog-tools .searchbox{min-width:0;flex:1}.sources-open{padding:8px 0;font-size:.81rem}.sources-open svg{width:14px}.source-controls{grid-template-columns:minmax(0,1fr) minmax(96px,.76fr)}}
 
 .example-loading{display:grid;place-items:center;background:#f4efe4;color:#6b665c;min-height:95px}.detail-example .example-loading{min-height:210px}
+
+.guide-entry{margin-top:13px;display:inline-flex;align-items:center;gap:6px;color:#503a0b;border-bottom:1px solid #998358;padding-bottom:2px;font-weight:700;font-size:.88rem}
+.guide-entry:hover{color:#1a170f;border-color:currentColor}
+.detail-guide{display:flex;align-items:center;gap:6px;margin-top:16px;font-size:.9rem;font-weight:650;color:#70551f}
+.detail-guide:hover{text-decoration:underline}
+.slide-filters{flex-wrap:wrap}
+@media(max-width:540px){.guide-entry{margin-top:9px;font-size:.79rem}}
