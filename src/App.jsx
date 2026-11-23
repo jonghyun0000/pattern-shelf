@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   Archive, Bookmark, BookOpen, Check, ChevronDown, Copy, Download,
   Grid2X2, Layers3, LayoutGrid, List, MessageSquare,
-  Plus, Route, Search, SlidersHorizontal, Sparkles, SquareCode, X, Atom, Database, GitBranch, ChartNoAxesColumnIncreasing, ExternalLink
+  Plus, Route, Search, SlidersHorizontal, Sparkles, SquareCode, X, Atom, Database, GitBranch, ChartNoAxesColumnIncreasing, ExternalLink, MousePointer2, BriefcaseBusiness, FileText, Accessibility, Link2
 } from 'lucide-react'
 import { fields, fieldOf, uiCategories, terms } from './terms.js'
 import { changeLibrary, initialLibrary, mergeLibrary, subscribeLibrary } from './library.js'
@@ -11,15 +11,25 @@ import ReactExamples from './domains/ReactExamples.jsx'
 import ApiExamples from './domains/ApiExamples.jsx'
 import GitExamples from './domains/GitExamples.jsx'
 import ProductExamples from './domains/ProductExamples.jsx'
+import InteractionExamples from './domains/InteractionExamples.jsx'
+import BusinessExamples from './domains/BusinessExamples.jsx'
+import WritingExamples from './domains/WritingExamples.jsx'
+import AccessibilityExamples from './domains/AccessibilityExamples.jsx'
 import Editor from './Editor.jsx'
 import Backup from './Backup.jsx'
 
 const categoryIcons = { '전체': LayoutGrid, '입력 요소': SlidersHorizontal, '내비게이션': Route, '피드백': MessageSquare, '레이아웃·콘텐츠': Layers3, '개발 개념': SquareCode }
-const fieldIcons = { '전체': LayoutGrid, 'UI 디자인': Layers3, React: Atom, 'API·데이터': Database, 'Git·배포': GitBranch, '기획·분석': ChartNoAxesColumnIncreasing, '개발 개념': SquareCode }
-const demosByField = { React: ReactExamples, 'API·데이터': ApiExamples, 'Git·배포': GitExamples, '기획·분석': ProductExamples }
+const fieldIcons = { '인터랙션':MousePointer2, '경영·마케팅':BriefcaseBusiness, '사업계획서·문서':FileText, '웹 접근성':Accessibility, '전체': LayoutGrid, 'UI 디자인': Layers3, React: Atom, 'API·데이터': Database, 'Git·배포': GitBranch, '기획·분석': ChartNoAxesColumnIncreasing, '개발 개념': SquareCode }
+const demosByField = { '인터랙션':InteractionExamples, '경영·마케팅':BusinessExamples, '사업계획서·문서':WritingExamples, '웹 접근성':AccessibilityExamples, React: ReactExamples, 'API·데이터': ApiExamples, 'Git·배포': GitExamples, '기획·분석': ProductExamples }
 const fieldByKind = new Map(terms.map(term => [term.kind, fieldOf(term)]))
+const fieldKeywords = { '인터랙션':'상호작용 마우스 터치 제스처', '경영·마케팅':'경영학 마케팅전략 비즈니스', '사업계획서·문서':'사업기획 창업 문서작성 보고서 글쓰기', '웹 접근성':'접근성 a11y' }
+const builtinIds = new Set(terms.map(term => term.id))
+function linkedDetail() {
+  const id = location.hash.startsWith('#term/') ? location.hash.slice(6) : ''
+  return builtinIds.has(id) ? {type:'detail',id} : null
+}
 const norm = value => value.normalize('NFKC').toLocaleLowerCase().replace(/[\s·_-]+/g, '')
-const tagStyles = { '입력 요소':'blue', '내비게이션':'amber', '피드백':'green', '레이아웃·콘텐츠':'violet', '개발 개념':'pink', React:'blue', 'API·데이터':'green', 'Git·배포':'violet', '기획·분석':'rose' }
+const tagStyles = { '인터랙션':'blue', '경영·마케팅':'green', '사업계획서·문서':'amber', '웹 접근성':'green', '입력 요소':'blue', '내비게이션':'amber', '피드백':'green', '레이아웃·콘텐츠':'violet', '개발 개념':'pink', React:'blue', 'API·데이터':'green', 'Git·배포':'violet', '기획·분석':'rose' }
 const categoryStyle = value => tagStyles[value] || 'blue'
 
 function CategoryTag({ category }) {
@@ -78,9 +88,17 @@ function Detail({ term, saved, bookmark, edit, remove, notify }) {
       setCopied(true)
     } catch { notify('복사 권한을 확인하거나 예문을 길게 눌러 복사해 주세요.') }
   }
+  async function copyLink() {
+    const link = new URL(location.href)
+    link.hash = 'term/' + term.id
+    try {
+      await navigator.clipboard.writeText(link.href)
+      notify('이 용어의 링크를 복사했어요.')
+    } catch { notify('링크를 복사하지 못했어요. 브라우저의 클립보드 권한을 확인해 주세요.') }
+  }
   return <>
     <div className="detail-intro"><div>{term.en && <span className="detail-en" lang="en">{term.en}</span>}<CategoryTag category={term.category} /></div>
-      <button className={'compact-button' + (saved ? ' is-saved' : '')} aria-pressed={saved} onClick={bookmark}><Bookmark size={16} />{saved ? '북마크됨' : '북마크'}</button></div>
+      <span className="detail-actions">{!custom && <button className="compact-button" aria-label="용어 링크 복사" title="용어 링크 복사" onClick={copyLink}><Link2 size={16}/></button>}<button className={'compact-button' + (saved ? ' is-saved' : '')} aria-pressed={saved} onClick={bookmark}><Bookmark size={16} />{saved ? '북마크됨' : '북마크'}</button></span></div>
     <p className="definition">{term.description}</p>
     <div className="detail-example"><Illustration term={term} live /></div>
     {term.usage && <section className="detail-section"><h3><BookOpen size={17} />이럴 때 써요</h3><p>{term.usage}</p></section>}
@@ -96,8 +114,8 @@ function Detail({ term, saved, bookmark, edit, remove, notify }) {
 function Hero() {
   return <section className="hero" aria-labelledby="hero-title">
     <div className="hero-copy"><div className="eyebrow"><BookOpen size={15} strokeWidth={2.2} /> VISUAL DICTIONARY</div>
-      <h1 id="hero-title">눈으로 보는 <br /><span>개발 용어 사전</span></h1>
-      <p>화면 설계부터 배포와 분석까지, 예시로 익히고 내 서가에 담아 두세요.</p>
+      <h1 id="hero-title">눈으로 보는 <br /><span>실무 용어 사전</span></h1>
+      <p>호버부터 4P, 사업계획서까지. 예시를 직접 바꾸며 익혀 보세요.</p>
     </div><img className="hero-art" src="/hero-art.webp" width="1325" height="715" alt="" fetchPriority="high" />
   </section>
 }
@@ -111,7 +129,7 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [layout, setLayout] = useState('grid')
   const [limit, setLimit] = useState(12)
-  const [modal, setModal] = useState(null)
+  const [modal, setModal] = useState(linkedDetail)
   const [notice, setNotice] = useState('')
   const timer = useRef(null)
   const search = useRef(null)
@@ -124,7 +142,7 @@ export default function App() {
   useEffect(() => {
     const route = () => {
       setPage(location.hash === '#shelf' ? 'shelf' : 'all')
-      setField('전체'); setCategory('전체'); setShelfFilter('전체'); setQuery(''); setLimit(12); setModal(null)
+      setField('전체'); setCategory('전체'); setShelfFilter('전체'); setQuery(''); setLimit(12); setModal(linkedDetail())
       window.scrollTo({top: 0, behavior: 'instant'})
     }
     window.addEventListener('hashchange', route)
@@ -159,7 +177,7 @@ export default function App() {
   const filtered = collection.filter(t => {
     if (field !== '전체' && field !== fieldOf(t)) return false
     if (category !== '전체' && category !== t.category) return false
-    const haystack = norm([t.name, t.en, fieldOf(t), t.category, t.description, ...t.keywords].join(' '))
+    const haystack = norm([t.name, t.en, fieldOf(t), fieldKeywords[fieldOf(t)] || '', t.category, t.description, ...t.keywords].join(' '))
     return parts.every(part => haystack.includes(part))
   })
   function notify(message) {
@@ -187,6 +205,10 @@ export default function App() {
   function chooseField(value) { setField(value); setFilter('전체') }
   function setScope(value) { setShelfFilter(value); chooseField('전체') }
   function openModal(next) { setNotice(''); setModal(next) }
+  function closeDetail() {
+    if (linkedDetail()) history.replaceState(null, '', location.pathname + location.search + '#dictionary')
+    setModal(null)
+  }
   const clear = () => { chooseField('전체'); setQuery(''); setShelfFilter('전체') }
   return <>
     <header className="mast"><div className="container mast-inner">
@@ -206,6 +228,9 @@ export default function App() {
         </div>
         {shelf && <div className="shelf-scopes" role="group" aria-label="내 서가 종류">{['전체','북마크','직접 추가'].map(s => <button key={s} aria-pressed={s === shelfFilter} onClick={() => setScope(s)}>{s}</button>)}</div>}
         <div className="toolbar field-toolbar">
+          <label className="field-select">분야
+            <span><select aria-label="분야 선택" value={field} onChange={e => chooseField(e.target.value)}>{fieldFilters.map(f => <option key={f} value={f}>{f === '전체' ? '전체 분야' : f} · {f === '전체' ? collection.length : (fieldCounts.get(f) || 0)}개</option>)}</select><ChevronDown size={16}/></span>
+          </label>
           <div className="field-strip" role="group" aria-label="분야 선택">{fieldFilters.map(f => {
             const Icon = fieldIcons[f]
             const count = f === '전체' ? collection.length : fieldCounts.get(f) || 0
@@ -223,7 +248,7 @@ export default function App() {
       </section>
     </main>
     <footer className="site-footer container"><div><img src="/brand.svg" alt="" width="21" height="21" /><strong>패턴서가</strong><span>Pattern Shelf</span></div><button onClick={() => openModal({type:'backup'})}>내 데이터 관리</button></footer>
-    {modal?.type === 'detail' && active && <Dialog key={'detail'+active.id} title={active.name} detail feedback={notice} onClose={() => setModal(null)}><Detail term={active} saved={saved.has(active.id)} bookmark={() => toggleSave(active.id)} edit={() => openModal({type:'edit',id:active.id})} remove={() => removeTerm(active.id)} notify={notify} /></Dialog>}
+    {modal?.type === 'detail' && active && <Dialog key={'detail'+active.id} title={active.name} detail feedback={notice} onClose={closeDetail}><Detail term={active} saved={saved.has(active.id)} bookmark={() => toggleSave(active.id)} edit={() => openModal({type:'edit',id:active.id})} remove={() => removeTerm(active.id)} notify={notify} /></Dialog>}
     {modal?.type === 'edit' && <Dialog key={'edit'+(active?.id || '')} title={active ? '용어 수정' : '새 용어 추가'} feedback={notice} onClose={() => setModal(active ? {type:'detail',id:active.id} : null)}><Editor term={active || undefined} onSave={saveTerm} onCancel={() => setModal(active ? {type:'detail',id:active.id} : null)} /></Dialog>}
     {modal?.type === 'backup' && <Dialog key="backup" title="내 데이터 관리" feedback={notice} onClose={() => setModal(null)}><Backup library={library} onMerge={data => mutate(current => mergeLibrary(current,data))} notify={notify} /></Dialog>}
     {notice && !modal && <div className="app-notice" role="status">{notice}</div>}

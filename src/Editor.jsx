@@ -121,10 +121,10 @@ export default function Editor({ term, onSave, onCancel }) {
       {imageError && <small className="sf-error" role="alert">{imageError}</small>}
     </div>
     <details className="sf-more" open={term?.usage || term?.prompt ? true : undefined}>
-      <summary>사용 상황과 개발 요청 예문 <ChevronDown size={16} aria-hidden="true"/></summary>
+      <summary>사용 상황과 AI 요청 예문 <ChevronDown size={16} aria-hidden="true"/></summary>
       <div className="sf-more-body">
         {textField('usage', '사용 상황', '언제 사용하면 좋은가요?', 1500, { rows: 2 })}
-        {textField('prompt', '개발 요청 예문', '이 기능을 만들 때 사용할 요청을 적어 보세요.', 2500, { rows: 3 })}
+        {textField('prompt', 'AI 요청 예문', '이 용어를 활용해 AI에 요청할 내용을 적어 보세요.', 2500, { rows: 3 })}
       </div>
     </details>
     {saveError && <p className="sf-error" role="alert">{saveError}</p>}

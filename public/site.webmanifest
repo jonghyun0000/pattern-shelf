@@ -3,7 +3,7 @@
   "name": "패턴서가 · Pattern Shelf",
   "short_name": "패턴서가",
   "lang": "ko",
-  "description": "작동하는 예시로 찾아보는 나만의 개발 용어 사전",
+  "description": "작동하는 예시로 찾아보는 개발·경영·문서 작성 실무 용어 사전",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

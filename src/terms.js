@@ -3,8 +3,13 @@ import { apiTerms } from './domains/api-terms.js'
 import { gitTerms } from './domains/git-terms.js'
 import { productTerms } from './domains/product-terms.js'
 
+import { interactionTerms } from './domains/interaction-terms.js'
+import { businessTerms } from './domains/business-terms.js'
+import { writingTerms } from './domains/writing-terms.js'
+import { accessibilityTerms } from './domains/accessibility-terms.js'
+
 export const uiCategories = ['입력 요소', '내비게이션', '피드백', '레이아웃·콘텐츠']
-export const fields = ['UI 디자인', 'React', 'API·데이터', 'Git·배포', '기획·분석']
+export const fields = ['UI 디자인', '인터랙션', '경영·마케팅', '사업계획서·문서', 'React', 'API·데이터', 'Git·배포', '기획·분석', '웹 접근성']
 export const categories = [...uiCategories, ...fields.slice(1)]
 export const fieldOf = term => uiCategories.includes(term.category) ? 'UI 디자인' : term.category
 
@@ -252,7 +257,7 @@ const entries = [
 ]
 
 const uiTerms = entries.map(entry => ({ ...entry, kind: entry.id }))
-const shelves = [uiTerms, reactTerms, apiTerms, gitTerms, productTerms]
+const shelves = [interactionTerms, businessTerms, writingTerms, uiTerms, reactTerms, apiTerms, gitTerms, productTerms, accessibilityTerms]
 // Alternate fields in the main catalog so that each one has a visible example.
 export const terms = Array.from({ length: Math.max(...shelves.map(shelf => shelf.length)) },
   (_, index) => shelves.flatMap(shelf => shelf[index] ? [shelf[index]] : [])).flat()

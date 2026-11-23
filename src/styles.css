@@ -171,3 +171,9 @@ button svg,a svg{flex:none}
 @media(max-width:730px){.field-toolbar{display:grid;grid-template-columns:1fr auto;align-items:start}.field-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.field-button{justify-content:flex-start}.field-button small{margin-left:auto}.field-toolbar .view-switch{margin-top:2px}}
 @media(max-width:540px){.catalog{position:relative}.catalog-title{min-height:32px}.field-toolbar{display:block;margin-bottom:13px}.field-toolbar .view-switch{position:absolute;top:0;right:0}.field-button{min-height:34px;font-size:.81rem;padding-inline:8px}.field-button svg{width:14px}.field-button small{font-size:.7rem}.subfilters .filter{height:29px;font-size:.76rem}.subfilters{gap:4px}}
 @media(max-width:350px){.field-button{gap:3px;padding-inline:5px}}
+
+.field-select{display:none}
+@media(min-width:731px){.field-toolbar{align-items:flex-start}.field-toolbar .view-switch{margin-top:1px}}
+@media(max-width:730px){.field-toolbar .field-strip{display:none}.field-select{display:flex;align-items:center;gap:9px;font-size:.85rem;color:#68675d;font-weight:600}.field-select>span{position:relative;display:inline-flex;align-items:center}.field-select select{appearance:none;border:1px solid #d8d6cb;background:white;border-radius:8px;color:var(--ink);font:inherit;min-height:36px;padding:7px 31px 7px 10px;cursor:pointer}.field-select svg{pointer-events:none;position:absolute;right:9px}}
+.detail-actions{display:inline-flex;flex:none;align-items:center;gap:4px}
+@media(max-width:380px){.detail-intro{flex-wrap:wrap}.detail-actions .compact-button{padding:7px 8px}}

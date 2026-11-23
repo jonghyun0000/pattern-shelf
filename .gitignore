@@ -3,4 +3,6 @@ dist/
 .DS_Store
 .sites-runtime/
 *.local
-
+.vercel/
+.env
+.env.*
