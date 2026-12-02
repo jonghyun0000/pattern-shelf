@@ -195,3 +195,14 @@ button svg,a svg{flex:none}
 .detail-guide:hover{text-decoration:underline}
 .slide-filters{flex-wrap:wrap}
 @media(max-width:540px){.guide-entry{margin-top:9px;font-size:.79rem}}
+
+.slide-filters .filter small{font-size:.72rem;font-weight:500;opacity:.83;font-variant-numeric:tabular-nums}
+.slide-group-picker{display:none}
+@media(max-width:540px){
+  .slide-filters{display:none}
+  .slide-group-picker{display:flex;align-items:center;gap:9px;margin:-1px 0 14px;font-size:.85rem;font-weight:600;color:#68675d}
+  .slide-group-picker select{max-width:80%;min-height:36px;padding:5px 8px;color:var(--ink);background:#fff;border:1px solid #d8d6cb;border-radius:8px}
+}
+
+.source-topic{display:flex;align-items:center;gap:9px;margin:10px 0 12px;font-size:.85rem;color:#565447;font-weight:650}
+.source-topic select{border:1px solid var(--line);border-radius:7px;padding:6px 9px;background:white;min-height:34px}

@@ -55,7 +55,7 @@ function SlidePractice() {
   </section>
 }
 
-export default function PracticeGuide({guide, terms, notify}) {
+export default function PracticeGuide({guide, terms, notify, illustration}) {
   const [copiedSlug, setCopiedSlug] = useState('')
   const copied = copiedSlug === guide.slug
   async function copyCode() {
@@ -67,6 +67,7 @@ export default function PracticeGuide({guide, terms, notify}) {
       {guides.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}</select></label>
     <div className="guide-intro"><span>{guide.platform}</span><h3>{guide.title}</h3><p>{guide.goal}</p></div>
     {guide.slug === 'ppt' && <SlidePractice />}
+    {illustration && <div className="detail-example guide-illustration">{illustration}</div>}
     <div className="guide-needs"><strong>준비물</strong><span>{guide.needs}</span></div>
     <section><h4>따라 하기</h4><ol>{guide.steps.map(step => <li key={step}>{step}</li>)}</ol></section>
     {guide.slug === 'weather' && <WeatherLookup />}

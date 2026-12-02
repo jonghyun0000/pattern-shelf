@@ -1,0 +1,49 @@
+.atlas-example {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+  background: #e5efeb;
+  color: #294758;
+}
+.atlas-sheet {
+  box-sizing: border-box;
+  width: min(88%, 285px);
+  min-width: 0;
+  margin: 8% auto;
+  padding: 5% 3% 3%;
+  background: #fffdf5;
+  border: 1px solid #c9d9cf;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px #28483114;
+  container-type: inline-size;
+}
+.atlas-sheet strong, .atlas-sheet small {
+  display: block;
+  padding-inline: 4%;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.atlas-sheet strong { font-size: clamp(5px, 5.1cqi, 18px); letter-spacing: -.035em; }
+.atlas-sheet small { color: #52655d; font-size: clamp(3px, 3.25cqi, 12px); }
+.atlas-sheet svg { display: block; width: 100%; height: auto; margin: 2% 0; }
+.atlas-sheet svg text {
+  fill: #2b434e;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+}
+.atlas-sheet .atlas-axes text { fill: #53645f; font-size: 9px; }
+.atlas-thumb { height: 100%; overflow: hidden; }
+.atlas-live { padding: 13px 12px 14px; }
+.atlas-live .atlas-sheet { width: min(95%, 405px); margin: 4px auto 13px; padding: 12px 10px 9px; }
+.atlas-options { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.atlas-options button {
+  background: #fff; color: #35504d; border: 1px solid #abbdaf; border-radius: 6px; padding: 5px 9px;
+  font-size: .8rem; line-height: 1.4;
+}
+.atlas-options button[aria-pressed=true] { background: #285953; color: white; border-color: #285953; }
+.atlas-options button:focus-visible { outline: 3px solid #a0741b; outline-offset: 2px; }
+.atlas-insight { box-sizing: border-box; width: min(96%, 405px); padding: 0; margin: 10px auto 0; font-size: .84rem; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }

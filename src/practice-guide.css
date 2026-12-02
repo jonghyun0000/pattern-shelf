@@ -43,3 +43,5 @@
 .focused .report-plot>div:first-child i{background:#bccac9}
 .focused .report-plot>div:last-child i{background:#23726f}
 .focused .report-plot>div:last-child b{color:#125950}
+
+.guide-illustration{margin:16px 0}

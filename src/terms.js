@@ -1,3 +1,10 @@
+import { chartAtlasTerms } from './domains/chart-atlas-terms.js'
+import { storyAtlasTerms } from './domains/story-atlas-terms.js'
+import { graphicTerms } from './domains/graphic-terms.js'
+import { pptToolTerms } from './domains/ppt-tool-terms.js'
+import { strategyLabTerms } from './domains/strategy-lab-terms.js'
+import { connectionLabTerms } from './domains/connection-lab-terms.js'
+import { workflowLabTerms } from './domains/workflow-lab-terms.js'
 import { credentialTerms } from './domains/credential-terms.js'
 import { integrationTerms } from './domains/integration-terms.js'
 import { automationTerms } from './domains/automation-terms.js'
@@ -18,7 +25,7 @@ import { filmTerms } from './domains/film-terms.js'
 import { postTerms } from './domains/post-terms.js'
 import { blogTerms, typographyTerms } from './domains/publishing-terms.js'
 
-export const slideGroups = ['메시지·구성', '배치·간격', '색·서식', '데이터 표현', '장표 유형']
+export const slideGroups = ['메시지·구성', '스토리 구성', '장표 유형', '설명 도식', '차트 선택', '데이터 표현', '배치·간격', '편집·지각', '배색 설계', '색·서식', '제작·편집', '발표·전달']
 export const uiCategories = ['입력 요소', '내비게이션', '피드백', '레이아웃·콘텐츠']
 export const fields = ['UI 디자인', 'PPT 디자인', 'API 키·인증', 'API 연동', '업무 자동화', '인터랙션', '모션·포인터', '영상 촬영', '영상 편집', '색보정', '오디오', '블로그·출판', '타이포그래피', '경영·마케팅', '사업계획서·문서', 'React', 'API·데이터', 'Git·배포', '기획·분석', '웹 접근성']
 export const categories = [...uiCategories, ...fields.slice(1)]
@@ -268,13 +275,19 @@ const entries = [
 ]
 
 const uiTerms = entries.map(entry => ({ ...entry, kind: entry.id }))
+function alternate(collections) {
+  const longest = Math.max(...collections.map(items => items.length))
+  return Array.from({length: longest}, (_, index) =>
+    collections.flatMap(items => items[index] ? [items[index]] : [])
+  ).flat()
+}
+const allSlides = [...slideTerms, ...slideLayoutTerms, ...chartAtlasTerms, ...storyAtlasTerms, ...pptToolTerms, ...graphicTerms]
+const slides = alternate(slideGroups.map(group => allSlides.filter(term => term.group === group)))
 const shelves = [
-  [...slideTerms, ...slideLayoutTerms], credentialTerms, integrationTerms, automationTerms,
+  slides, credentialTerms, alternate([integrationTerms, connectionLabTerms]), alternate([automationTerms, workflowLabTerms]),
   motionTerms, filmTerms.filter(t => t.category === '영상 촬영'), filmTerms.filter(t => t.category === '영상 편집'),
   postTerms.filter(t => t.category === '색보정'), postTerms.filter(t => t.category === '오디오'),
-  blogTerms, typographyTerms, interactionTerms, businessTerms, writingTerms, uiTerms,
+  blogTerms, typographyTerms, interactionTerms, alternate([businessTerms, strategyLabTerms]), writingTerms, uiTerms,
   reactTerms, apiTerms, gitTerms, productTerms, accessibilityTerms
 ]
-// Alternate fields in the main catalog so that each one has a visible example.
-export const terms = Array.from({ length: Math.max(...shelves.map(shelf => shelf.length)) },
-  (_, index) => shelves.flatMap(shelf => shelf[index] ? [shelf[index]] : [])).flat()
+export const terms = alternate(shelves)

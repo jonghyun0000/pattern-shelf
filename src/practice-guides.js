@@ -25,6 +25,67 @@ export const guides = [
     ]
   },
   {
+    "slug": "delivery",
+    "field": "PPT 디자인",
+    "title": "배송 시간 12건을 히스토그램으로 설명하기",
+    "platform": "PowerPoint · Excel",
+    "goal": "같은 배송 기록을 2시간과 4시간씩 묶어 보고, 발표에서 어느 구간까지 설명할 수 있는지 판단합니다.",
+    "needs": "배송 시간 12건의 가상 표본과 빈 슬라이드 한 장.",
+    "demo": "chart-atlas-histogram",
+    "steps": [
+      "아래 예시에서 ‘2시간 단위’와 ‘4시간 단위’를 번갈아 누르세요. 2시간 간격에서는 2시간 이상 4시간 미만 구간의 5건이 눈에 띕니다.",
+      "원고의 표를 Excel에 붙여 넣고 같은 폭의 네 구간을 순서대로 놓으세요. 이미 집계한 건수로 세로 막대형 차트를 만들고 막대 간격을 0으로 지정합니다.",
+      "가로축은 배송 시간(시간), 세로축은 배송 건수(건)로 표시하세요. 표본 12건이라는 조건과 각 구간의 오른쪽 경계를 제외한다는 설명도 남기세요."
+    ],
+    "result": "2시간 간격의 막대는 1·5·2·4건, 4시간 간격의 막대는 6·6건입니다. 어느 쪽이든 합계는 12건입니다.",
+    "file": "Excel에 붙여 넣을 집계표",
+    "code": "배송 시간 구간\t배송 건수\n0시간 이상 2시간 미만\t1\n2시간 이상 4시간 미만\t5\n4시간 이상 6시간 미만\t2\n6시간 이상 8시간 미만\t4",
+    "terms": [
+      "chart-atlas-histogram",
+      "chart-atlas-strip",
+      "slide-common-scale"
+    ],
+    "refs": [
+      [
+        "Vega · Histogram",
+        "https://vega.github.io/vega/examples/histogram/"
+      ]
+    ]
+  },
+  {
+    "slug": "decision",
+    "field": "PPT 디자인",
+    "title": "회의에서 결정받을 제안을 세 장으로 만들기",
+    "platform": "PowerPoint",
+    "goal": "반품 회수가 늦어지는 가상 사례를 배경 설명, 시험 운영안, 승인 요청으로 나눕니다.",
+    "needs": "반품 처리 절차와 변경을 승인할 사람, 시험 결과를 확인할 날짜.",
+    "demo": "story-atlas-scqa",
+    "steps": [
+      "첫 장에는 현재 회수 방식과 지연이 생기는 상황을 한 문장씩 놓으세요. 청중이 결정할 질문을 적고, 그 질문에 답하는 권고를 제목으로 올립니다.",
+      "둘째 장에는 현행 절차와 제안을 나란히 놓으세요. 예시에서는 다음 2주 동안 월요일마다 동부권에 회수 차량 한 대를 추가합니다. 회수까지 걸린 시간과 추가 비용을 함께 기록하도록 적으세요.",
+      "마지막 장에서는 운영팀장이 무엇을 승인하고, 누가 실행하며, 언제 결과를 볼지 적으세요. 예시 수치와 일정은 실제 제약에 맞게 바꿉니다."
+    ],
+    "result": "청중이 승인 범위와 종료 시점을 한 문장으로 말할 수 있고, 시험 이후 어떤 자료로 다음 결정을 할지 알 수 있습니다.",
+    "file": "세 장에 붙여 넣을 발표 원고",
+    "code": "1장 · 동부권 월요일 회수 차량을 2주간 늘리는 안입니다\n현행: 기사 한 명이 하루 한 번 회수합니다.\n변화: 월요일 동부권에 반품 요청이 몰립니다.\n\n2장 · 다음 두 번의 월요일에 동부권 차량을 한 대씩 추가 배정합니다\n기록: 요청부터 회수까지 걸린 시간, 추가 운행 비용\n\n3장 · 운영팀장의 시험 운영 승인을 요청합니다\n담당: 운영 매니저 / 결과 공유: 시험 종료 다음 영업일\n자료 기준 · 가상 사례",
+    "terms": [
+      "story-atlas-scqa",
+      "deck-comparison",
+      "story-atlas-call-to-action",
+      "story-atlas-test-card"
+    ],
+    "refs": [
+      [
+        "OpenPresentation · SCQA",
+        "https://www.openpresentation.org/catalogs/narratives/scqa"
+      ],
+      [
+        "Duarte · 한 장에 한 가지 메시지 담기",
+        "https://www.duarte.com/blog/7-ways-to-make-your-best-powerpoint-presentations/"
+      ]
+    ]
+  },
+  {
     slug: 'weather', field: 'API 연동', title: '키 없이 서울 기온 읽기', platform: 'Open-Meteo',
     goal: '서울 좌표로 날씨를 요청한 뒤 응답에서 기온과 기준 시각을 꺼냅니다.',
     needs: '웹 브라우저. 내 컴퓨터에서 코드를 실행하려면 Node.js 22 이상.',
