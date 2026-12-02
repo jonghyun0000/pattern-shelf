@@ -1,0 +1,34 @@
+.shape-atlas {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 11px;
+  min-width: 0;
+  height: 100%;
+  padding: 6%;
+  background: #e6ece7;
+}
+.shape-atlas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 245px;
+  border: 1px solid #c8d1c6;
+  border-radius: 3px;
+  box-shadow: 0 3px 10px #38513f17;
+}
+.shape-atlas-live { padding: 16px; }
+.shape-atlas-live svg { max-width: 420px; }
+.shape-atlas-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; }
+.shape-atlas-tools button {
+  border: 1px solid #9cae9e;
+  border-radius: 7px;
+  padding: 6px 9px;
+  background: #fff;
+  color: #304232;
+  font: inherit;
+  font-size: .85rem;
+}
+.shape-atlas-tools button[aria-pressed=true] { color: #fff; background: #345649; }
+.shape-atlas-tools label { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: #354a39; }
+.shape-atlas-tools input { width: 85px; accent-color: #345649; }

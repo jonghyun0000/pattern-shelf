@@ -1,3 +1,4 @@
+import SlideGroupOptions from './SlideGroupOptions.jsx'
 import React, {useState} from 'react'
 import { ExternalLink, Search } from 'lucide-react'
 import { terms, fields, fieldOf, slideGroups } from './terms.js'
@@ -30,7 +31,7 @@ export default function SourceIndex({initialField, initialGroup}) {
     <div className="source-controls"><label><span>자료 검색</span><div><Search size={15}/><input type="search" value={query} placeholder="저자, 매체, 용어" onChange={e=>{setQuery(e.target.value);setLimit(18)}}/></div></label>
       <label><span>분야</span><select value={field} onChange={e=>{setField(e.target.value);setGroup('전체');setLimit(18)}}>{['전체',...fields.filter(f=>articles.some(a=>a.terms.some(t=>fieldOf(t)===f)))].map(f=><option key={f}>{f}</option>)}</select></label></div>
     {field === 'PPT 디자인' && <label className="source-topic">PPT 분류<select aria-label="PPT 분류" value={group} onChange={e=>{setGroup(e.target.value);setLimit(18)}}>
-        {['전체',...slideGroups].map(g=><option key={g}>{g}</option>)}</select></label>}
+        <option>전체</option><SlideGroupOptions/></select></label>}
     <p className="source-count" role="status">원문 {list.length}개</p>
     <ul className="source-list">{list.slice(0,limit).map(a=><li key={a.url}><a href={a.url} target="_blank" rel="noreferrer"><small>{a.host}</small><strong>{a.label} <ExternalLink size={13} aria-label="새 창"/></strong><span>{a.terms.filter(matchesScope).map(t=>t.name).join(' · ')}</span></a></li>)}</ul>
     {list.length===0 && <p className="source-none">다른 저자나 용어로 검색해 보세요.</p>}

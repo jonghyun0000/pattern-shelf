@@ -1,3 +1,4 @@
+import SlideGroupOptions from './SlideGroupOptions.jsx'
 import React, { useId, useRef, useState } from 'react'
 import { ChevronDown, ImagePlus, Image as ImageIcon, Save, Trash2 } from 'lucide-react'
 import { makeThumbnail, personalCategories } from './library.js'
@@ -108,7 +109,7 @@ export default function Editor({ term, onSave, onCancel }) {
       <label htmlFor={formId + 'group'}>PPT 디자인 분류</label>
       <div className="sf-select"><select id={formId + 'group'} value={fields.group} onChange={e => update('group', e.target.value)}>
         <option value="">분류 선택 (선택 사항)</option>
-        {slideGroups.map(group => <option key={group}>{group}</option>)}
+        <SlideGroupOptions/>
       </select><ChevronDown size={16} aria-hidden="true"/></div>
     </div>}
     <div className="sf-field">

@@ -7,6 +7,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (!id.includes('/src/domains/') || !id.endsWith('-terms.js')) return
+          if (/\/(artwork|shape|data-viz|notation)-terms\.js$/.test(id)) return id.split('/').pop().replace('-terms.js', '-catalog')
           if (/\/(chart-atlas|story-atlas|ppt-tool|graphic)-terms\.js$/.test(id)) return 'presentation-catalog'
           if (id.endsWith('-lab-terms.js')) return 'practice-catalog'
           return 'core-catalog'

@@ -1,3 +1,4 @@
+import SlideGroupOptions from './SlideGroupOptions.jsx'
 import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Archive, Bookmark, BookOpen, Check, ChevronDown, Copy, Download,
@@ -27,6 +28,10 @@ const SlideLayoutExamples = lazy(() => import('./domains/SlideLayoutExamples.jsx
 const ChartAtlasExamples = lazy(() => import('./domains/ChartAtlasExamples.jsx'))
 const StoryAtlasExamples = lazy(() => import('./domains/StoryAtlasExamples.jsx'))
 const PptToolExamples = lazy(() => import('./domains/PptToolExamples.jsx'))
+const NotationExamples = lazy(() => import('./domains/NotationExamples.jsx'))
+const ShapeExamples = lazy(() => import('./domains/ShapeExamples.jsx'))
+const DataVizExamples = lazy(() => import('./domains/DataVizExamples.jsx'))
+const ArtworkExamples = lazy(() => import('./domains/ArtworkExamples.jsx'))
 const GraphicExamples = lazy(() => import('./domains/GraphicExamples.jsx'))
 const ConnectionLabExamples = lazy(() => import('./domains/ConnectionLabExamples.jsx'))
 const StrategyLabExamples = lazy(() => import('./domains/StrategyLabExamples.jsx'))
@@ -42,6 +47,8 @@ const categoryIcons = { '전체': LayoutGrid, '입력 요소': SlidersHorizontal
 const fieldIcons = { 'PPT 디자인':Presentation, 'API 키·인증':KeyRound, 'API 연동':Cable, '업무 자동화':Workflow, '모션·포인터':Orbit, '영상 촬영':Camera, '영상 편집':Film, '색보정':Palette, '오디오':AudioLines, '블로그·출판':PenLine, '타이포그래피':Type, '인터랙션':MousePointer2, '경영·마케팅':BriefcaseBusiness, '사업계획서·문서':FileText, '웹 접근성':Accessibility, '전체': LayoutGrid, 'UI 디자인': Layers3, React: Atom, 'API·데이터': Database, 'Git·배포': GitBranch, '기획·분석': ChartNoAxesColumnIncreasing, '개발 개념': SquareCode }
 const demosByField = { 'PPT 디자인':SlideExamples, 'API 키·인증':CredentialExamples, 'API 연동':IntegrationExamples, '업무 자동화':AutomationExamples, '모션·포인터':MotionExamples, '영상 촬영':FilmExamples, '영상 편집':FilmExamples, '색보정':PostExamples, '오디오':PostExamples, '블로그·출판':BlogExamples, '타이포그래피':TypographyExamples, '인터랙션':InteractionExamples, '경영·마케팅':BusinessExamples, '사업계획서·문서':WritingExamples, '웹 접근성':AccessibilityExamples, React: ReactExamples, 'API·데이터': ApiExamples, 'Git·배포': GitExamples, '기획·분석': ProductExamples }
 const collectionsWithExamples = [
+  ['notation-', NotationExamples], ['shape-atlas-', ShapeExamples], ['data-viz-', DataVizExamples],
+  ['artwork-', ArtworkExamples],
   ['deck-', SlideLayoutExamples], ['chart-atlas-', ChartAtlasExamples], ['story-atlas-', StoryAtlasExamples],
   ['ppt-tool-', PptToolExamples], ['graphic-', GraphicExamples], ['connect-lab-', ConnectionLabExamples],
   ['strategy-lab-', StrategyLabExamples], ['work-lab-', WorkflowLabExamples],
@@ -318,7 +325,7 @@ export default function App() {
         {field === 'PPT 디자인' && <>
           <label className="slide-group-picker">PPT 분류<select aria-label="PPT 분류" value={category} onChange={event => chooseSlideGroup(event.target.value)}>
             <option value="전체">모든 PPT 디자인 · {fieldCounts.get(field) || 0}개</option>
-            {slideGroups.map(group => <option key={group} value={group}>{group} · {slideCounts.get(group) || 0}개</option>)}
+            <SlideGroupOptions counts={slideCounts}/>
           </select></label>
           <div className="subfilters slide-filters" role="group" aria-label="PPT 디자인 분류">{['전체', ...slideGroups].map(group =>
             <button key={group} className="filter" aria-pressed={category === group} onClick={() => chooseSlideGroup(group)}>{group === '전체' ? '모든 PPT 디자인' : group}<small>{group === '전체' ? fieldCounts.get(field) || 0 : slideCounts.get(group) || 0}</small></button>)}</div>

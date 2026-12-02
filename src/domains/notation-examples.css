@@ -1,0 +1,9 @@
+.notation-example { width: 100%; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #234052; }
+.notation-example svg { display: block; width: 100%; height: 100%; min-height: 0; }
+.notation-live { background: #f4f8f6; border-radius: 12px; padding: 12px; gap: 9px; height: auto; }
+.notation-live svg { max-width: 340px; height: auto; }
+.notation-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.notation-choices button { font: inherit; font-weight: 650; font-size: .82rem; color: #234052; border: 1px solid #b3c6bf; background: white; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+.notation-choices button[aria-pressed=true] { background: #195c57; color: white; border-color: #195c57; }
+.notation-choices button:focus-visible { outline: 2px solid #234052; outline-offset: 2px; }
+.notation-live p { font-size: .87rem; line-height: 1.6; text-align: center; margin: 0; overflow-wrap: anywhere; }
