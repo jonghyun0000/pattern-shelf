@@ -81,12 +81,14 @@ function quantile(values, p) {
   return values[i]+(values[Math.ceil(idx)]-values[i])*(idx-i)
 }
 function summary(key, alt) {
-  const values = [2,4,4,6,7,9,alt?22:12]
+  const ranked = key === 'rank' || key === 'dense'
+  const alternateValue = ranked ? 9 : 22
+  const values = [2,4,4,6,7,9,alt?alternateValue:12]
   const xs = values.map((_,i)=>27+33*i)
   const mean = values.reduce((a,b)=>a+b,0)/values.length
   const variance = values.reduce((sum,v)=>sum+(v-mean)**2,0)/(values.length-1)
   const q1=quantile(values,.25),q3=quantile(values,.75),hi=values.at(-1)
-  const options=['마지막 값 12','마지막 값 22']
+  const options=['마지막 값 12','마지막 값 '+alternateValue]
   const results = {
     mean:[mean,'분','평균'], median:[quantile(values,.5),'분','중앙값'],mode:[4,'분','최빈값'],extent:[hi-values[0],'분','범위'],
     variance:[variance,'분²','표본분산'],deviation:[Math.sqrt(variance),'분','표본 표준편차'],quartile:[q1,'분','하위 25%'],
@@ -110,7 +112,7 @@ function summary(key, alt) {
       </>}
   }
   let outputs, caption
-  if(key==='rank'||key==='dense') {
+  if(ranked) {
     const unique=[...new Set(values)]
     outputs=values.map(v=>1+(key==='rank'?values:unique).indexOf(v))
     caption='오름차순 순위'
