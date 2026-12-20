@@ -1,0 +1,96 @@
+.cb-demo {
+  --cb-color: #ffc950;
+  --cb-highlight: #543f18;
+  --cb-pin: #ffe298;
+  --cb-base: #f7edcf;
+  background: var(--cb-base);
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  color: #253841;
+  container-type: inline-size;
+}
+.cb-python {
+  --cb-color: #89cdff;
+  --cb-highlight: #194b6b;
+  --cb-pin: #b4deff;
+  --cb-base: #e1edf5;
+}
+.cb-terminal {
+  width: 100%;
+  background: #1c3040;
+  border-radius: .8em;
+  color: #f5faf7;
+  overflow: hidden;
+  line-height: 1.5;
+  text-align: left;
+  letter-spacing: 0;
+  box-shadow: 0 3px 8px #122f4514;
+}
+.cb-heading {
+  display: flex;
+  align-items: center;
+  background: #2b4354;
+  padding: .48em 1em;
+  gap: .33em;
+  font-weight: 650;
+  font-size: .88em;
+  line-height: 1.2;
+  color: var(--cb-pin);
+}
+.cb-heading i {width: .54em; height: .54em; border-radius: 50%; background: #bcccd7}
+.cb-heading i:nth-child(2) {opacity: .66}
+.cb-heading i:nth-child(3) {opacity: .36}
+.cb-heading span {margin-left: auto}
+.cb-lines {padding: .8em .95em}
+.cb-terminal code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1em;
+}
+.cb-import {display: block; color: var(--cb-pin)}
+.cb-terminal mark {
+  color: var(--cb-color);
+  background: var(--cb-highlight);
+  border-radius: .24em;
+  font-weight: bold;
+}
+.cb-result {
+  display: flex;
+  align-items: baseline;
+  gap: .5em;
+  padding-top: .52em;
+  color: #7de8ba;
+}
+.cb-result code {min-width: 0}
+.cb-mini {place-items: center; padding: 4% 6%}
+.cb-mini .cb-terminal {font-size: clamp(8px, 5.1cqw, 15px); line-height: 1.3}
+.cb-mini .cb-long {font-size: clamp(7px, 4.1cqw, 13px)}
+@container (max-width: 135px) {
+  .cb-mini .cb-lines {padding: .62em .7em}
+  .cb-mini .cb-heading {font-size: .97em}
+}
+.cb-live {padding: 16px; font-size: .9rem; gap: 12px}
+.cb-live .cb-lines {min-height: 7.5em; padding: 1em}
+.cb-live .cb-result {margin-top: .9em; padding-top: .8em; border-top: 1px solid #ffffff2a}
+.cb-live .cb-terminal {font-size: clamp(12px, 3.6cqw, 15px); user-select: text}
+.cb-toolbar {display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap}
+.cb-toolbar > div {display: flex; gap: 5px}
+.cb-toolbar button {
+  font-size: .8rem;
+  line-height: 1.2;
+  font-weight: 650;
+  color: #203b49;
+  background: #ffffffeb;
+  padding: 9px 11px;
+  min-height: 36px;
+  border: 1px solid #203b4930;
+  border-radius: 8px;
+}
+.cb-toolbar button:hover {border-color: #234150}
+.cb-toolbar button[aria-pressed="true"] {background: #213c4d; color: #fff}
+.cb-live small {font-size: .78rem; color: #405660; line-height: 1.45}
+@container (max-width: 290px) {
+  .cb-toolbar button {padding: 8px; font-size: .76rem}
+}

@@ -7,7 +7,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (!id.includes('/src/domains/') || !id.endsWith('-terms.js')) return
-          if (/\/(formula|stylelab|studio|specimen|palette|shortcut|artwork|shape|data-viz|notation|smart|deck-motion|lettering|playbook)-terms\.js$/.test(id)) return id.split('/').pop().replace('-terms.js', '-catalog')
+          if (/\/(codebook|tablelab|commerce|pict|intelligence|office|musiclab|formula|stylelab|studio|specimen|palette|shortcut|artwork|shape|data-viz|notation|smart|deck-motion|lettering|playbook)-terms\.js$/.test(id)) return id.split('/').pop().replace('-terms.js', '-catalog')
           if (/\/(chart-atlas|story-atlas|ppt-tool|graphic)-terms\.js$/.test(id)) return 'presentation-catalog'
           if (id.endsWith('-lab-terms.js')) return 'practice-catalog'
           return 'core-catalog'

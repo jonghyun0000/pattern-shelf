@@ -1,7 +1,7 @@
 import SlideGroupOptions from './SlideGroupOptions.jsx'
 import React, {useState} from 'react'
 import { ExternalLink, Search } from 'lucide-react'
-import { terms, fields, fieldOf, fieldGroups, latest, slideTopics, matchesFilter } from './terms.js'
+import { terms, fields, fieldOf, fieldGroups, editions, slideTopics, matchesFilter } from './terms.js'
 
 const byUrl = new Map()
 for (const term of terms) {
@@ -14,7 +14,7 @@ for (const term of terms) {
 const articles = [...byUrl.values()]
 const norm = s => s.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
 export default function SourceIndex({initialField, initialGroup}) {
-  const [field,setField] = useState(initialField === latest || fields.includes(initialField) ? initialField : '전체')
+  const [field,setField] = useState(editions.has(initialField) || fields.includes(initialField) ? initialField : '전체')
   const [group,setGroup] = useState(fieldGroups.get(field)?.includes(initialGroup) || slideTopics.some(([topic]) => topic === initialGroup) ? initialGroup : '전체')
   const [query,setQuery] = useState('')
   const [limit,setLimit] = useState(18)
@@ -28,7 +28,7 @@ export default function SourceIndex({initialField, initialGroup}) {
   })
   return <section className="source-index">
     <div className="source-controls"><label><span>자료 검색</span><div><Search size={15}/><input type="search" value={query} placeholder="저자, 매체, 용어" onChange={e=>{setQuery(e.target.value);setLimit(18)}}/></div></label>
-      <label><span>분야</span><select value={field} onChange={e=>{setField(e.target.value);setGroup('전체');setLimit(18)}}>{['전체',latest,...fields.filter(f=>articles.some(a=>a.terms.some(t=>fieldOf(t)===f)))].map(f=><option key={f}>{f}</option>)}</select></label></div>
+      <label><span>분야</span><select value={field} onChange={e=>{setField(e.target.value);setGroup('전체');setLimit(18)}}>{['전체',...editions.keys(),...fields.filter(f=>articles.some(a=>a.terms.some(t=>fieldOf(t)===f)))].map(f=><option key={f}>{f}</option>)}</select></label></div>
     {fieldGroups.has(field) && <label className="source-topic">{field === 'PPT 디자인' ? 'PPT 분류' : '세부 분류'}<select aria-label={field === 'PPT 디자인' ? 'PPT 분류' : '세부 분류'} value={group} onChange={e=>{setGroup(e.target.value);setLimit(18)}}>
         <option>전체</option><SlideGroupOptions field={field} includeTopics/></select></label>}
     <p className="source-count" role="status">원문 {list.length}개</p>

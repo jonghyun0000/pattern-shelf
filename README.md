@@ -2,14 +2,24 @@
 
 발표 디자인·개발·업무 자동화·경영·영상 제작·블로그 운영의 실무 용어를 카드에서 직접 조작해 보는 한국어 사전입니다. 방문자마다 자신의 북마크와 용어를 보관할 수 있습니다. React와 Vite로 만들었습니다.
 
-[사전 열기](https://pattern-shelf-blue.vercel.app/) · [새로 추가한 1,000개](https://pattern-shelf-blue.vercel.app/#new) · [PPT 차트 42종](https://pattern-shelf-blue.vercel.app/#field/PPT%20%EB%94%94%EC%9E%90%EC%9D%B8/%EC%B0%A8%ED%8A%B8%20%EC%84%A0%ED%83%9D) · [실습 가이드](https://pattern-shelf-blue.vercel.app/#guide/ppt) · [마그네틱 버튼](https://pattern-shelf-blue.vercel.app/#term/magnetic-button) · [돌리 줌](https://pattern-shelf-blue.vercel.app/#term/film-dolly-zoom) · [J컷](https://pattern-shelf-blue.vercel.app/#term/film-j-cut)
+[사전 열기](https://pattern-shelf-blue.vercel.app/) · [새로 추가한 1,000개](https://pattern-shelf-blue.vercel.app/#new) · [이전 모음 1,000개](https://pattern-shelf-blue.vercel.app/#previous) · [PPT 차트 42종](https://pattern-shelf-blue.vercel.app/#field/PPT%20%EB%94%94%EC%9E%90%EC%9D%B8/%EC%B0%A8%ED%8A%B8%20%EC%84%A0%ED%83%9D) · [실습 가이드](https://pattern-shelf-blue.vercel.app/#guide/ppt) · [마그네틱 버튼](https://pattern-shelf-blue.vercel.app/#term/magnetic-button) · [돌리 줌](https://pattern-shelf-blue.vercel.app/#term/film-dolly-zoom) · [J컷](https://pattern-shelf-blue.vercel.app/#term/film-j-cut)
 
 ## 기획
 
-정확한 이름을 알면 검색하고, 이름이 생각나지 않으면 예시 화면을 훑어볼 수 있게 두 탐색 경로를 함께 제공합니다. 23개 분야에 2,177개 용어를 담았습니다. 전체 보기에서는 분야를 번갈아 보여 주고, 분야를 고르면 해당 예시만 살펴볼 수 있습니다. 영상은 자체 제작한 장면으로 촬영·편집을 모의 체험하며, 오디오 샘플은 듣기 버튼을 눌러 재생합니다.
+정확한 이름을 알면 검색하고, 이름이 생각나지 않으면 예시 화면을 훑어볼 수 있게 두 탐색 경로를 함께 제공합니다. 33개 분야에 3,177개 용어를 담았습니다. 전체 보기에서는 분야를 번갈아 보여 주고, 분야를 고르면 해당 예시만 살펴볼 수 있습니다. 영상은 자체 제작한 장면으로 촬영·편집을 모의 체험하며, 오디오 샘플은 듣기 버튼을 눌러 재생합니다.
 
 | 분야 | 용어 수 | 체험 예시 |
 | --- | ---: | --- |
+| AI·머신러닝 | 80 | 비슷한 개념을 나란히 비교하고 분류 결과의 정밀도와 재현율을 계산합니다. |
+| 아이콘 디자인 | 100 | 쓰임으로 아이콘을 찾고 크기·두께·색을 바꿔 SVG로 저장합니다. |
+| JavaScript | 125 | 배열, 객체, 문자열 등의 메서드에 들어가는 값을 바꾼 두 예를 비교합니다. |
+| Python | 125 | 내장 함수와 표준 라이브러리 예제의 결과를 가리거나 코드로 복사합니다. |
+| SQL | 100 | SQLite 표에서 조건, 조인, 집계식이 달라질 때 결과를 비교합니다. |
+| 데이터 분석 | 100 | pandas 데이터프레임을 변환하고 입력 표부터 전체 예시 코드를 복사합니다. |
+| 디지털 마케팅 | 100 | 광고와 웹 분석 지표를 계산하고 캠페인 사례를 구별합니다. |
+| 이커머스 | 100 | 상품 등록, 재고, 주문, 배송 사례를 보고 퀴즈를 풉니다. |
+| 업무 영어 | 70 | 실무 일곱 상황에서 영어 빈칸을 채우고 영문 예문을 복사합니다. |
+| 음악 이론 | 100 | 음정, 화음, 음계와 박자 예시를 직접 재생합니다. |
 | PPT 디자인 | 1,206 | 12개 주제와 70개 세부 분류에서 도식, 애니메이션, 서체, 기획 워크숍, 차트와 지도를 비교합니다. |
 | 엑셀·시트 | 250 | Google Sheets 수식 예시 두 가지를 비교하고 표와 수식을 복사합니다. |
 | 디자인 기법 | 200 | 웹 화면에 CSS를 적용하기 전후를 비교합니다. |
@@ -46,7 +56,18 @@
 
 ## 새 항목 활용법
 
-[새로 추가](https://pattern-shelf-blue.vercel.app/#new)에서 아래 여섯 묶음만 골라 탐색할 수 있습니다. 전체 사전과 같은 방식으로 용어 검색과 원문 검색을 지원합니다.
+[새로 추가](https://pattern-shelf-blue.vercel.app/#new)에서 10개 분야 중 하나를 선택하고 세부 분류 보기로 들어가면 더 좁혀 볼 수 있습니다. 각 카드에는 참고 자료가 연결됩니다.
+
+- [분류 정밀도](https://pattern-shelf-blue.vercel.app/#term/intelligence-precision)에서는 감지한 사례 수와 오탐 수를 바꿔 혼동 행렬과 평가 지표를 함께 확인합니다.
+- [책갈피 아이콘](https://pattern-shelf-blue.vercel.app/#term/pict-bookmark)처럼 [Lucide](https://lucide.dev/icons/)의 각 아이콘을 SVG로 내려받을 수 있습니다. 파일 안에 출처와 라이선스가 포함됩니다.
+- JavaScript, Python, SQL, 데이터 분석은 Node.js 22, Python 3.13, SQLite 3.50, pandas 2.3에서 실행해 둔 두 사례씩을 제공합니다. 임의의 코드를 실행하려면 전체 예시를 복사해 해당 도구에서 실행합니다.
+- 마케팅과 이커머스는 학습용 가상 데이터로 만든 계산기 30개와 상황별 퀴즈 170개를 제공합니다.
+- [회의 안건](https://pattern-shelf-blue.vercel.app/#term/office-agenda) 같은 업무 영어 어휘에는 직접 작성한 영문 예문과 한국어 뜻이 있습니다.
+- [장3화음](https://pattern-shelf-blue.vercel.app/#term/musiclab-major-triad) 등 음악 이론 예시의 음은 사용자가 재생 버튼을 눌렀을 때 브라우저에서 합성합니다. 화음은 도를 기준으로 쌓은 한 가지 구성 예시입니다.
+
+## 이전 모음
+
+[이전 모음](https://pattern-shelf-blue.vercel.app/#previous)에는 아래 여섯 묶음이 있습니다. 이전에 공유한 세부 모음 주소도 열 수 있습니다.
 
 - **서체 견본 120개** · [Google Fonts](https://fonts.google.com/)의 한글 38종과 영문 82종을 비교합니다. 같은 문구와 숫자를 글자 윤곽으로 그려 두어 글꼴 설치 없이도 열립니다. 실제 발표 파일에서 편집하려면 원문에서 해당 글꼴과 이용 조건을 확인하세요.
 - **색상 팔레트 110개** · 차트와 격자 보기를 전환하고 원하는 색 또는 전체 HEX 목록을 복사합니다. [CARTOColors](https://carto.com/carto-colors/), [ColorBrewer](https://colorbrewer2.org/), [Matplotlib](https://matplotlib.org/stable/users/explain/colors/colormaps.html), [cmocean](https://matplotlib.org/cmocean/)에서 발췌해 6~8색으로 구성했습니다. 출처별 표기와 이용 조건은 `public/licenses/`에 있습니다.

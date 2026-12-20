@@ -212,3 +212,7 @@ button svg,a svg{flex:none}
 .new-arrivals {display:inline-block; color:#6a4310; font-weight:730; text-decoration:underline; text-underline-offset:3px}
 .new-arrivals:hover {color:#2e2014}
 .slide-group-picker select {min-width:0; flex-shrink:1}
+.field-more {color:#684b15;background:#fff7df;border-color:#e7d6a4}
+.field-more[aria-expanded=true] svg {transform:rotate(180deg)}
+.edition-drill {display:inline-flex; align-items:center; gap:5px; color:#675118; font-size:.84rem; font-weight:650; margin:0 0 16px}
+.edition-drill:hover {text-decoration:underline; text-underline-offset:3px}

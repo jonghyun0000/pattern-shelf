@@ -1,0 +1,66 @@
+.shelf-lab {
+  display:grid; gap:12px; place-items:center; grid-template-columns:minmax(0,1fr);
+  background:#f4f2ea; color:#293c3b; font-size:.86rem; text-align:center;
+  padding:clamp(12px,3vw,23px); line-height:1.5; word-break:keep-all; overflow-wrap:anywhere;
+}
+.shelf-lab small {font-size:.77rem; color:#57645f}
+.shelf-actions {display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:6px}
+.shelf-actions button, .shelf-lab select {
+  padding:8px 12px; background:white; border:1px solid #dcdcd3; border-radius:8px;
+  font:inherit; color:#283f3b; font-weight:650; max-width:100%; min-height:37px;
+}
+.shelf-actions button:hover, .shelf-actions button[aria-pressed=true] {background:#254848; color:white}
+.shelf-actions button.is-answer {background:#d8efe1; color:#145336; border-color:#7caf94}
+.shelf-lab input[type=range] {min-width:0; width:100%; accent-color:#236557}
+.pict-mini, .pict-display {
+  background:radial-gradient(#628a851f 1px, transparent 1px) center / 12px 12px,#eef4f1;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.pict-mini {container-type:inline-size; flex-direction:column; gap:5%}
+.pict-mini div {display:flex; align-items:center; justify-content:center; height:46%; aspect-ratio:1}
+.pict-mini strong {font-size:clamp(9px,5cqw,16px); letter-spacing:-.03em}
+.pict-display {background-color:white; width:100%; min-height:124px; border-radius:9px; flex-wrap:wrap; padding:10px; gap:18px}
+.pict-display span {display:flex; align-items:center; gap:6px; background:#fff; border:1px solid #ced4ce; border-radius:8px; padding:9px; font-size:13px; font-weight:670}
+.pict-swatches {display:flex; gap:6px; align-items:center; justify-content:center; flex-wrap:wrap}
+.pict-swatches button {width:28px; height:28px; border-radius:50%; border:2px solid #f4f2ea}
+.pict-swatches button[aria-pressed=true] {outline:1.5px solid #223633}
+.pict-swatches input {width:33px; height:27px; padding:0; cursor:pointer}
+.pict-lab label, .metric-model label, .music-lab label {display:grid; grid-template-columns:auto minmax(0,1fr) 3.4em; align-items:center; gap:10px; width:min(100%,370px)}
+.office-mini {display:grid; place-items:center; container-type:inline-size; background:#e8eff7; padding:5% 7%}
+.office-mini>div, .office-line {
+  width:100%; text-align:left; background:white; border-radius:9px; padding:.8em 1em;
+  box-shadow:0 3px 7px #1933550b; color:#233a54; overflow-wrap:anywhere; word-break:normal; line-height:1.55;
+}
+.office-mini>div {font-size:clamp(9px,5.8cqw,16px); padding:.7em; font-weight:600}
+.office-mini mark, .office-line mark {background:#fbe395; color:#643b0b; padding:0 .08em; font-weight:700}
+.office-line {font-size:1.05rem}
+.office-line small {display:block; margin-top:5px; word-break:keep-all}
+.ai-thumb {display:grid; align-content:center; container-type:inline-size; gap:8%; padding:5%; color:#41385c; background:#efedf6}
+.ai-thumb small {display:flex; align-items:center; justify-content:center; gap:4px; font-size:clamp(9px,5cqw,14px)}
+.ai-flow {display:grid; width:100%; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:.45em; text-align:center; line-height:1.37; word-break:keep-all; overflow-wrap:anywhere}
+.ai-thumb .ai-flow {font-size:clamp(9px,5.3cqw,15px); font-weight:600}
+.ai-flow span, .ai-flow strong {background:#fff; border-radius:8px; padding:.7em .45em; align-self:stretch; display:grid; place-items:center}
+.ai-flow strong {background:#54486e; color:white}
+.ai-thumb .ai-flow svg {width:1.3em}
+.metric-model {display:grid; justify-items:center; gap:10px; width:min(100%,355px); font-size:13px}
+.metric-model table {background:white; width:100%; border-spacing:2px}
+.metric-model :is(th,td) {padding:5px 1px}
+.metric-model td {background:#f7eede}
+.metric-model tr:first-child td:first-of-type, .metric-model tr:last-child td:last-of-type {background:#d7efe2}
+.metric-model div {display:grid; width:100%; grid-template-columns:1fr 1fr; gap:4px}
+.metric-model span {background:#fff; border-radius:6px; padding:6px; font-size:12px}
+.metric-model b {display:block; font-size:16px; color:#30584c}
+.list .card-illustration .ai-flow {grid-template-columns:1fr; gap:2px}
+.list .ai-flow svg, .list .ai-thumb small {display:none}
+.list .office-mini>div {font-size:10px}
+
+.music-thumb, .music-lab {background:#e8eef4; color:#244156}
+.music-thumb {display:flex; flex-direction:column; gap:8%; align-items:center; justify-content:center; container-type:inline-size}
+.music-thumb strong {font-size:clamp(9px,6cqw,18px); text-align:center}
+.music-keys {width:85%; height:55%; max-width:410px}
+.music-lab .music-keys {height:113px; width:100%}
+.beat-row {display:flex; gap:1.3%; width:90%; height:40%; justify-content:center}
+.music-lab .beat-row {width:100%; height:76px}
+.beat-row span {width:100%; max-width:39px; background:#fff; border-radius:4px; display:grid; place-items:center}
+.beat-row span.active {background:#ffbf49}
+.beat-row i {display:block; aspect-ratio:1; background:#146e68; border-radius:50%}
