@@ -1,3 +1,9 @@
+import { formulaTerms } from './domains/formula-terms.js'
+import { studioTerms } from './domains/studio-terms.js'
+import { styleLabTerms } from './domains/stylelab-terms.js'
+import { specimenTerms } from './domains/specimen-terms.js'
+import { paletteTerms } from './domains/palette-terms.js'
+import { shortcutTerms } from './domains/shortcut-terms.js'
 import { playbookTerms } from './domains/playbook-terms.js'
 import { letteringTerms } from './domains/lettering-terms.js'
 import { smartTerms } from './domains/smart-terms.js'
@@ -33,7 +39,13 @@ import { filmTerms } from './domains/film-terms.js'
 import { postTerms } from './domains/post-terms.js'
 import { blogTerms, typographyTerms } from './domains/publishing-terms.js'
 
+const groupsOf = list => [...new Set(list.map(t => t.group))]
+const grouped = list => alternate(groupsOf(list).map(group => list.filter(t => t.group === group)))
+
 export const slideTopics = [
+  ['서체 견본', groupsOf(specimenTerms)],
+  ['색상 팔레트', groupsOf(paletteTerms)],
+  ['PPT 단축키', groupsOf(shortcutTerms)],
   ['기획과 구성', ['메시지·구성', '스토리 구성', '장표 유형', '설명 도식']],
   ['SmartArt 도식', ['목록 배치', '단계와 흐름', '순환과 방사', '계층과 조직', '관계와 비교']],
   ['발표 애니메이션', ['슬라이드 전환', '개체 애니메이션', '강조 효과', '이동 경로', '재생 타이밍']],
@@ -52,9 +64,34 @@ export function matchesSlideGroup(term, selected) {
   return selected === '전체' || term.group === selected || slideTopicByGroup.get(term.group) === selected
 }
 export const uiCategories = ['입력 요소', '내비게이션', '피드백', '레이아웃·콘텐츠']
-export const fields = ['UI 디자인', 'PPT 디자인', 'API 키·인증', 'API 연동', '업무 자동화', '인터랙션', '모션·포인터', '영상 촬영', '영상 편집', '색보정', '오디오', '블로그·출판', '타이포그래피', '경영·마케팅', '사업계획서·문서', 'React', 'API·데이터', 'Git·배포', '기획·분석', '웹 접근성']
+export const fields = ['UI 디자인', 'PPT 디자인', '엑셀·시트', '디자인 기법', '영상·음향 효과', 'API 키·인증', 'API 연동', '업무 자동화', '인터랙션', '모션·포인터', '영상 촬영', '영상 편집', '색보정', '오디오', '블로그·출판', '타이포그래피', '경영·마케팅', '사업계획서·문서', 'React', 'API·데이터', 'Git·배포', '기획·분석', '웹 접근성']
 export const categories = [...uiCategories, ...fields.slice(1)]
 export const fieldOf = term => uiCategories.includes(term.category) ? 'UI 디자인' : term.category
+
+export const latest = '새로 추가'
+const collections = [
+  ['서체 견본', specimenTerms], ['색상 팔레트', paletteTerms], ['PPT 단축키', shortcutTerms],
+  ['엑셀·시트', formulaTerms], ['디자인 기법', styleLabTerms], ['영상·음향 효과', studioTerms],
+]
+const newGroupById = new Map(collections.flatMap(([group, items]) => items.map(t => [t.id, group])))
+export const latestTerms = alternate(collections.map(([, list]) => grouped(list)))
+export const fieldGroups = new Map([
+  [latest, collections.map(([group]) => group)],
+  ['PPT 디자인', slideGroups],
+  ['엑셀·시트', groupsOf(formulaTerms)],
+  ['디자인 기법', groupsOf(styleLabTerms)],
+  ['영상·음향 효과', groupsOf(studioTerms)],
+])
+export const groupOf = (field, term) => field === latest ? newGroupById.get(term.id) : term.group
+export function matchesFilter(term, field, group) {
+  if (field === latest) {
+    const label = groupOf(field, term)
+    return Boolean(label) && (group === '전체' || group === label)
+  }
+  if (field !== '전체' && field !== fieldOf(term)) return false
+  if (field === 'PPT 디자인') return matchesSlideGroup(term, group)
+  return group === '전체' || group === (field === 'UI 디자인' ? term.category : term.group)
+}
 
 const entries = [
   {
@@ -306,10 +343,11 @@ function alternate(collections) {
     collections.flatMap(items => items[index] ? [items[index]] : [])
   ).flat()
 }
-const allSlides = [...slideTerms, ...slideLayoutTerms, ...chartAtlasTerms, ...storyAtlasTerms, ...pptToolTerms, ...graphicTerms, ...artworkTerms, ...notationTerms, ...shapeTerms, ...dataVizTerms, ...smartTerms, ...deckMotionTerms, ...letteringTerms, ...playbookTerms]
+const allSlides = [...slideTerms, ...slideLayoutTerms, ...chartAtlasTerms, ...storyAtlasTerms, ...pptToolTerms, ...graphicTerms, ...artworkTerms, ...notationTerms, ...shapeTerms, ...dataVizTerms, ...smartTerms, ...deckMotionTerms, ...letteringTerms, ...playbookTerms, ...specimenTerms, ...paletteTerms, ...shortcutTerms]
 const slides = alternate(slideGroups.map(group => allSlides.filter(term => term.group === group)))
 const shelves = [
-  slides, credentialTerms, alternate([integrationTerms, connectionLabTerms]), alternate([automationTerms, workflowLabTerms]),
+  slides, grouped(formulaTerms), grouped(styleLabTerms), grouped(studioTerms),
+  credentialTerms, alternate([integrationTerms, connectionLabTerms]), alternate([automationTerms, workflowLabTerms]),
   motionTerms, filmTerms.filter(t => t.category === '영상 촬영'), filmTerms.filter(t => t.category === '영상 편집'),
   postTerms.filter(t => t.category === '색보정'), postTerms.filter(t => t.category === '오디오'),
   blogTerms, typographyTerms, interactionTerms, alternate([businessTerms, strategyLabTerms]), writingTerms, uiTerms,

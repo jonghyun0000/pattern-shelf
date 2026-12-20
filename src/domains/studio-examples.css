@@ -1,0 +1,68 @@
+.studio-demo {
+  --studio-bg: #193a41;
+  --studio-ink: #214c4a;
+  display: grid;
+  min-width: 0;
+  align-items: center;
+  justify-items: center;
+  overflow: hidden;
+  background: var(--studio-bg);
+}
+.studio-live {
+  background: #eaf1eb;
+  color: var(--studio-ink);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 14px;
+  font-size: .83rem;
+}
+.studio-player, .studio-screen {
+  background: var(--studio-bg);
+  display: grid;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  overflow: hidden;
+}
+.studio-live :is(.studio-player, .studio-screen) { height: auto; border-radius: 10px; }
+.studio-player svg { display: block; width: 100%; height: auto; }
+.studio-player text { fill: #edffed; font-size: 11px; font-variant-numeric: tabular-nums; }
+.studio-frame { width: 100%; aspect-ratio: 16 / 9; position: relative; }
+.studio-layer { position: absolute; inset: 0; background-repeat: no-repeat; }
+.studio-split { position: absolute; inset-block: 0; width: 1px; background: white; box-shadow: 0 0 2px #242829; }
+.studio-badge { color: white; position: absolute; left: 8px; bottom: 8px; padding: 5px; border-radius: 7px; background: #173a41bd; }
+.studio-row, .studio-choice, .studio-live .studio-play { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.studio-row { width: 100%; flex-wrap: wrap; }
+.studio-live button {
+  background: #fff;
+  border: 1px solid #cedbd5;
+  border-radius: 8px;
+  padding: 5px 10px;
+  min-height: 34px;
+  font-weight: 630;
+  color: var(--studio-ink);
+}
+.studio-live button:hover { border-color: #44827d; }
+.studio-live [aria-pressed=true] { background: #285e59; border-color: #285e59; color: white; }
+.studio-live .studio-play { background: #ffd59c; color: #4a341b; border-color: #dfbc86; }
+.studio-control { flex-wrap: nowrap; gap: 10px; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.studio-control input[type=range] { min-width: 0; width: 1px; flex: 1; accent-color: #286a5c; margin: 0; cursor: pointer; min-height: 26px; }
+.studio-info { color: #496260; text-align: center; font-size: .8rem; line-height: 1.5; word-break: keep-all; }
+.studio-settings { width: 100%; min-width: 0; color: #455f5f; font-size: .8rem; }
+.studio-settings summary { cursor: pointer; width: max-content; margin: 0 auto; }
+.studio-settings svg { vertical-align: middle; }
+.studio-settings code {
+  display: block;
+  border-radius: 8px;
+  padding: 10px;
+  background: #fffcf5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+@media (max-width: 480px) {
+  .studio-live { padding: 10px; font-size: .78rem; }
+  .studio-live button { padding: 6px 8px; min-height: 38px; }
+}

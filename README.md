@@ -2,15 +2,18 @@
 
 발표 디자인·개발·업무 자동화·경영·영상 제작·블로그 운영의 실무 용어를 카드에서 직접 조작해 보는 한국어 사전입니다. 방문자마다 자신의 북마크와 용어를 보관할 수 있습니다. React와 Vite로 만들었습니다.
 
-[사전 열기](https://pattern-shelf-blue.vercel.app/) · [PPT 차트 42종](https://pattern-shelf-blue.vercel.app/#field/PPT%20%EB%94%94%EC%9E%90%EC%9D%B8/%EC%B0%A8%ED%8A%B8%20%EC%84%A0%ED%83%9D) · [실습 가이드](https://pattern-shelf-blue.vercel.app/#guide/ppt) · [마그네틱 버튼](https://pattern-shelf-blue.vercel.app/#term/magnetic-button) · [돌리 줌](https://pattern-shelf-blue.vercel.app/#term/film-dolly-zoom) · [J컷](https://pattern-shelf-blue.vercel.app/#term/film-j-cut)
+[사전 열기](https://pattern-shelf-blue.vercel.app/) · [새로 추가한 1,000개](https://pattern-shelf-blue.vercel.app/#new) · [PPT 차트 42종](https://pattern-shelf-blue.vercel.app/#field/PPT%20%EB%94%94%EC%9E%90%EC%9D%B8/%EC%B0%A8%ED%8A%B8%20%EC%84%A0%ED%83%9D) · [실습 가이드](https://pattern-shelf-blue.vercel.app/#guide/ppt) · [마그네틱 버튼](https://pattern-shelf-blue.vercel.app/#term/magnetic-button) · [돌리 줌](https://pattern-shelf-blue.vercel.app/#term/film-dolly-zoom) · [J컷](https://pattern-shelf-blue.vercel.app/#term/film-j-cut)
 
 ## 기획
 
-정확한 이름을 알면 검색하고, 이름이 생각나지 않으면 예시 화면을 훑어볼 수 있게 두 탐색 경로를 함께 제공합니다. 20개 분야에 1,177개 용어를 담았습니다. 전체 보기에서는 분야를 번갈아 보여 주고, 분야를 고르면 해당 예시만 살펴볼 수 있습니다. 영상은 자체 제작한 장면으로 촬영·편집을 모의 체험하며, 오디오 샘플은 듣기 버튼을 눌러 재생합니다.
+정확한 이름을 알면 검색하고, 이름이 생각나지 않으면 예시 화면을 훑어볼 수 있게 두 탐색 경로를 함께 제공합니다. 23개 분야에 2,177개 용어를 담았습니다. 전체 보기에서는 분야를 번갈아 보여 주고, 분야를 고르면 해당 예시만 살펴볼 수 있습니다. 영상은 자체 제작한 장면으로 촬영·편집을 모의 체험하며, 오디오 샘플은 듣기 버튼을 눌러 재생합니다.
 
 | 분야 | 용어 수 | 체험 예시 |
 | --- | ---: | --- |
-| PPT 디자인 | 856 | 9개 주제와 45개 세부 분류에서 도식, 애니메이션, 서체, 기획 워크숍, 차트와 지도를 비교합니다. |
+| PPT 디자인 | 1,206 | 12개 주제와 70개 세부 분류에서 도식, 애니메이션, 서체, 기획 워크숍, 차트와 지도를 비교합니다. |
+| 엑셀·시트 | 250 | Google Sheets 수식 예시 두 가지를 비교하고 표와 수식을 복사합니다. |
+| 디자인 기법 | 200 | 웹 화면에 CSS를 적용하기 전후를 비교합니다. |
+| 영상·음향 효과 | 200 | FFmpeg로 만든 음원과 이미지, 프레임, 분석 그래프로 차이를 확인합니다. |
 | API 키·인증 | 16 | 자격 증명 종류와 권한을 바꿔 어떤 요청이 허용되는지 확인합니다. |
 | API 연동 | 36 | 페이지를 이어 읽고, ETag 조건부 조회와 SSE·NDJSON 스트리밍을 체험합니다. |
 | 업무 자동화 | 37 | 셀 편집·폼 제출부터 문서 병합, 증분 동기화, 영업일 계산과 모의 실행까지 확인합니다. |
@@ -41,6 +44,17 @@
 | 개인 서가 만들기 | 다시 볼 용어에 북마크를 남기고, 프로젝트에서 새로 배운 용어는 직접 추가합니다. |
 | 브라우저 옮기기 | 기존 브라우저에서 개인 데이터를 JSON으로 내보낸 뒤 새 브라우저에서 가져옵니다. |
 
+## 새 항목 활용법
+
+[새로 추가](https://pattern-shelf-blue.vercel.app/#new)에서 아래 여섯 묶음만 골라 탐색할 수 있습니다. 전체 사전과 같은 방식으로 용어 검색과 원문 검색을 지원합니다.
+
+- **서체 견본 120개** · [Google Fonts](https://fonts.google.com/)의 한글 38종과 영문 82종을 비교합니다. 같은 문구와 숫자를 글자 윤곽으로 그려 두어 글꼴 설치 없이도 열립니다. 실제 발표 파일에서 편집하려면 원문에서 해당 글꼴과 이용 조건을 확인하세요.
+- **색상 팔레트 110개** · 차트와 격자 보기를 전환하고 원하는 색 또는 전체 HEX 목록을 복사합니다. [CARTOColors](https://carto.com/carto-colors/), [ColorBrewer](https://colorbrewer2.org/), [Matplotlib](https://matplotlib.org/stable/users/explain/colors/colormaps.html), [cmocean](https://matplotlib.org/cmocean/)에서 발췌해 6~8색으로 구성했습니다. 출처별 표기와 이용 조건은 `public/licenses/`에 있습니다.
+- **PPT 단축키 120개** · Windows용 PowerPoint의 [편집](https://support.microsoft.com/ko-kr/accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations)과 [발표](https://support.microsoft.com/ko-kr/accessibility/powerpoint/use-keyboard-shortcuts-to-deliver-powerpoint-presentations) 동작을 3지선다 퀴즈로 연습합니다.
+- **엑셀·시트 250개** · [Google Sheets 함수](https://support.google.com/docs/table/25273?hl=ko)마다 두 가지 사전 계산 예시가 있습니다. 표는 빈 시트의 A1, 수식은 E1에 붙여 넣어 직접 실행합니다. Excel에서 지원하는 함수와 구문, 지역 설정에 따른 인수 구분자는 다를 수 있습니다.
+- **디자인 기법 200개** · [MDN CSS 문서](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties)와 함께 효과를 살펴보세요. 브라우저 버전에 따라 일부 최신 속성의 지원 범위가 다릅니다.
+- **영상·음향 효과 200개** · [FFmpeg 필터](https://ffmpeg.org/ffmpeg-filters.html)로 미리 처리한 로컬 샘플입니다. 음원은 재생을 누를 때만 재생합니다.
+
 ## 데이터 보관
 
 직접 등록한 용어와 북마크는 해당 사이트를 연 브라우저의 로컬 저장소(localStorage)에 보관됩니다. 다른 사이트 주소나 기기로 옮길 때는 기존 사이트의 내 서가에서 백업을 내려받고 새 사이트에서 가져오세요.
@@ -51,6 +65,7 @@
 
 ```sh
 npm ci
+npm test
 npm run dev
 ```
 

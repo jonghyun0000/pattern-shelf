@@ -209,3 +209,6 @@ button svg,a svg{flex:none}
 
 .source-topic{display:flex;align-items:center;gap:9px;margin:10px 0 12px;font-size:.85rem;color:#565447;font-weight:650}
 .source-topic select{border:1px solid var(--line);border-radius:7px;padding:6px 9px;background:white;min-height:34px}
+.new-arrivals {display:inline-block; color:#6a4310; font-weight:730; text-decoration:underline; text-underline-offset:3px}
+.new-arrivals:hover {color:#2e2014}
+.slide-group-picker select {min-width:0; flex-shrink:1}

@@ -1,0 +1,4 @@
+CARTOColors by CARTO · https://carto.com/carto-colors/
+Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/
+The Safe scheme is based on work by Paul Tol. https://personal.sron.nl/~pault/data/colourschemes.pdf
+Seven steps or the six-class version excluding the extra unclassified swatch. Hex case normalized.

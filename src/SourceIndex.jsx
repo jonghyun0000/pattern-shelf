@@ -1,7 +1,7 @@
 import SlideGroupOptions from './SlideGroupOptions.jsx'
 import React, {useState} from 'react'
 import { ExternalLink, Search } from 'lucide-react'
-import { terms, fields, fieldOf, slideGroups, slideTopics, matchesSlideGroup } from './terms.js'
+import { terms, fields, fieldOf, fieldGroups, latest, slideTopics, matchesFilter } from './terms.js'
 
 const byUrl = new Map()
 for (const term of terms) {
@@ -14,13 +14,12 @@ for (const term of terms) {
 const articles = [...byUrl.values()]
 const norm = s => s.normalize('NFKC').toLowerCase().replace(/\s+/g,'')
 export default function SourceIndex({initialField, initialGroup}) {
-  const [field,setField] = useState(fields.includes(initialField) ? initialField : '전체')
-  const [group,setGroup] = useState(slideGroups.includes(initialGroup) || slideTopics.some(([topic]) => topic === initialGroup) ? initialGroup : '전체')
+  const [field,setField] = useState(initialField === latest || fields.includes(initialField) ? initialField : '전체')
+  const [group,setGroup] = useState(fieldGroups.get(field)?.includes(initialGroup) || slideTopics.some(([topic]) => topic === initialGroup) ? initialGroup : '전체')
   const [query,setQuery] = useState('')
   const [limit,setLimit] = useState(18)
   const words = query.trim().split(/\s+/).filter(Boolean).map(norm)
-  const matchesScope = term => (field === '전체' || fieldOf(term) === field) &&
-    (field !== 'PPT 디자인' || matchesSlideGroup(term, group))
+  const matchesScope = term => matchesFilter(term, field, group)
   const list = articles.filter(a => {
     const relevant = a.terms.filter(matchesScope)
     if (!relevant.length) return false
@@ -29,9 +28,9 @@ export default function SourceIndex({initialField, initialGroup}) {
   })
   return <section className="source-index">
     <div className="source-controls"><label><span>자료 검색</span><div><Search size={15}/><input type="search" value={query} placeholder="저자, 매체, 용어" onChange={e=>{setQuery(e.target.value);setLimit(18)}}/></div></label>
-      <label><span>분야</span><select value={field} onChange={e=>{setField(e.target.value);setGroup('전체');setLimit(18)}}>{['전체',...fields.filter(f=>articles.some(a=>a.terms.some(t=>fieldOf(t)===f)))].map(f=><option key={f}>{f}</option>)}</select></label></div>
-    {field === 'PPT 디자인' && <label className="source-topic">PPT 분류<select aria-label="PPT 분류" value={group} onChange={e=>{setGroup(e.target.value);setLimit(18)}}>
-        <option>전체</option><SlideGroupOptions includeTopics/></select></label>}
+      <label><span>분야</span><select value={field} onChange={e=>{setField(e.target.value);setGroup('전체');setLimit(18)}}>{['전체',latest,...fields.filter(f=>articles.some(a=>a.terms.some(t=>fieldOf(t)===f)))].map(f=><option key={f}>{f}</option>)}</select></label></div>
+    {fieldGroups.has(field) && <label className="source-topic">{field === 'PPT 디자인' ? 'PPT 분류' : '세부 분류'}<select aria-label={field === 'PPT 디자인' ? 'PPT 분류' : '세부 분류'} value={group} onChange={e=>{setGroup(e.target.value);setLimit(18)}}>
+        <option>전체</option><SlideGroupOptions field={field} includeTopics/></select></label>}
     <p className="source-count" role="status">원문 {list.length}개</p>
     <ul className="source-list">{list.slice(0,limit).map(a=><li key={a.url}><a href={a.url} target="_blank" rel="noreferrer"><small>{a.host}</small><strong>{a.label} <ExternalLink size={13} aria-label="새 창"/></strong><span>{a.terms.filter(matchesScope).map(t=>t.name).join(' · ')}</span></a></li>)}</ul>
     {list.length===0 && <p className="source-none">다른 저자나 용어로 검색해 보세요.</p>}

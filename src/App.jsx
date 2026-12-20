@@ -3,9 +3,9 @@ import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'rea
 import {
   Archive, Bookmark, BookOpen, Check, ChevronDown, Copy, Download,
   Grid2X2, Layers3, LayoutGrid, List, MessageSquare,
-  Plus, Route, Search, SlidersHorizontal, Sparkles, SquareCode, X, Atom, Database, GitBranch, ChartNoAxesColumnIncreasing, ExternalLink, MousePointer2, BriefcaseBusiness, FileText, Accessibility, Link2, Film, Camera, PenLine, AudioLines, Type, Palette, Orbit, Library, KeyRound, Cable, Workflow, Presentation, ArrowUpRight
+  Sheet, SwatchBook, Clapperboard, Plus, Route, Search, SlidersHorizontal, Sparkles, SquareCode, X, Atom, Database, GitBranch, ChartNoAxesColumnIncreasing, ExternalLink, MousePointer2, BriefcaseBusiness, FileText, Accessibility, Link2, Film, Camera, PenLine, AudioLines, Type, Palette, Orbit, Library, KeyRound, Cable, Workflow, Presentation, ArrowUpRight
 } from 'lucide-react'
-import { fields, fieldOf, slideGroups, slideTopics, slideTopicByGroup, matchesSlideGroup, uiCategories, terms } from './terms.js'
+import { fields, fieldOf, fieldGroups, latest, latestTerms, groupOf, matchesFilter, slideTopics, slideTopicByGroup, uiCategories, terms } from './terms.js'
 import { changeLibrary, initialLibrary, mergeLibrary, subscribeLibrary } from './library.js'
 import SourceIndex from './SourceIndex.jsx'
 import { guides } from './practice-guides.js'
@@ -13,6 +13,12 @@ import Editor from './Editor.jsx'
 import Backup from './Backup.jsx'
 
 const Preview = lazy(() => import('./Preview.jsx'))
+const FormulaExamples = lazy(() => import('./domains/FormulaExamples.jsx'))
+const StyleLabExamples = lazy(() => import('./domains/StyleLabExamples.jsx'))
+const StudioExamples = lazy(() => import('./domains/StudioExamples.jsx'))
+const SpecimenExamples = lazy(() => import('./domains/SpecimenExamples.jsx'))
+const PaletteExamples = lazy(() => import('./domains/PaletteExamples.jsx'))
+const ShortcutExamples = lazy(() => import('./domains/ShortcutExamples.jsx'))
 const ReactExamples = lazy(() => import('./domains/ReactExamples.jsx'))
 const ApiExamples = lazy(() => import('./domains/ApiExamples.jsx'))
 const ProductExamples = lazy(() => import('./domains/ProductExamples.jsx'))
@@ -48,9 +54,10 @@ const GitExamples = lazy(() => import('./domains/GitExamples.jsx'))
 const BusinessExamples = lazy(() => import('./domains/BusinessExamples.jsx'))
 const WritingExamples = lazy(() => import('./domains/WritingExamples.jsx'))
 const categoryIcons = { '전체': LayoutGrid, '입력 요소': SlidersHorizontal, '내비게이션': Route, '피드백': MessageSquare, '레이아웃·콘텐츠': Layers3, '개발 개념': SquareCode }
-const fieldIcons = { 'PPT 디자인':Presentation, 'API 키·인증':KeyRound, 'API 연동':Cable, '업무 자동화':Workflow, '모션·포인터':Orbit, '영상 촬영':Camera, '영상 편집':Film, '색보정':Palette, '오디오':AudioLines, '블로그·출판':PenLine, '타이포그래피':Type, '인터랙션':MousePointer2, '경영·마케팅':BriefcaseBusiness, '사업계획서·문서':FileText, '웹 접근성':Accessibility, '전체': LayoutGrid, 'UI 디자인': Layers3, React: Atom, 'API·데이터': Database, 'Git·배포': GitBranch, '기획·분석': ChartNoAxesColumnIncreasing, '개발 개념': SquareCode }
-const demosByField = { 'PPT 디자인':SlideExamples, 'API 키·인증':CredentialExamples, 'API 연동':IntegrationExamples, '업무 자동화':AutomationExamples, '모션·포인터':MotionExamples, '영상 촬영':FilmExamples, '영상 편집':FilmExamples, '색보정':PostExamples, '오디오':PostExamples, '블로그·출판':BlogExamples, '타이포그래피':TypographyExamples, '인터랙션':InteractionExamples, '경영·마케팅':BusinessExamples, '사업계획서·문서':WritingExamples, '웹 접근성':AccessibilityExamples, React: ReactExamples, 'API·데이터': ApiExamples, 'Git·배포': GitExamples, '기획·분석': ProductExamples }
+const fieldIcons = { [latest]:Sparkles, '엑셀·시트':Sheet, '디자인 기법':SwatchBook, '영상·음향 효과':Clapperboard, 'PPT 디자인':Presentation, 'API 키·인증':KeyRound, 'API 연동':Cable, '업무 자동화':Workflow, '모션·포인터':Orbit, '영상 촬영':Camera, '영상 편집':Film, '색보정':Palette, '오디오':AudioLines, '블로그·출판':PenLine, '타이포그래피':Type, '인터랙션':MousePointer2, '경영·마케팅':BriefcaseBusiness, '사업계획서·문서':FileText, '웹 접근성':Accessibility, '전체': LayoutGrid, 'UI 디자인': Layers3, React: Atom, 'API·데이터': Database, 'Git·배포': GitBranch, '기획·분석': ChartNoAxesColumnIncreasing, '개발 개념': SquareCode }
+const demosByField = { '엑셀·시트':FormulaExamples, '디자인 기법':StyleLabExamples, '영상·음향 효과':StudioExamples, 'PPT 디자인':SlideExamples, 'API 키·인증':CredentialExamples, 'API 연동':IntegrationExamples, '업무 자동화':AutomationExamples, '모션·포인터':MotionExamples, '영상 촬영':FilmExamples, '영상 편집':FilmExamples, '색보정':PostExamples, '오디오':PostExamples, '블로그·출판':BlogExamples, '타이포그래피':TypographyExamples, '인터랙션':InteractionExamples, '경영·마케팅':BusinessExamples, '사업계획서·문서':WritingExamples, '웹 접근성':AccessibilityExamples, React: ReactExamples, 'API·데이터': ApiExamples, 'Git·배포': GitExamples, '기획·분석': ProductExamples }
 const collectionsWithExamples = [
+  ['specimen-', SpecimenExamples], ['palette-', PaletteExamples], ['ppt-keys-', ShortcutExamples],
   ['notation-', NotationExamples], ['shape-atlas-', ShapeExamples], ['data-viz-', DataVizExamples],
   ['playbook-', PlaybookExamples],
   ['lettering-', LetteringExamples], ['smart-', SmartExamples], ['deck-motion-', DeckMotionExamples],
@@ -62,17 +69,20 @@ const collectionsWithExamples = [
 const exampleByKind = new Map(terms.map(term => [
   term.kind, collectionsWithExamples.find(([prefix]) => term.kind.startsWith(prefix))?.[1] || demosByField[fieldOf(term)]
 ]))
-const fieldKeywords = { 'PPT 디자인':'슬라이드 파워포인트 피피티 발표자료 프레젠테이션 presentation powerpoint', 'API 키·인증':'api키 인증 자격증명 credentials', 'API 연동':'api연동 서비스 연결 통합', '업무 자동화':'자동화 워크플로우 노코드 workflow automation', '모션·포인터':'애니메이션 마우스 효과 커서', '영상 촬영':'영화 카메라 촬영감독 filmmaking', '영상 편집':'영화 컷 타임라인 편집', '색보정':'영상 컬러 그레이딩 color colour', '오디오':'영상 소리 믹싱 음향 사운드', '블로그·출판':'블로그 콘텐츠 글 발행', '타이포그래피':'폰트 글꼴 서체 활자', '인터랙션':'상호작용 마우스 터치 제스처', '경영·마케팅':'경영학 마케팅전략 비즈니스', '사업계획서·문서':'사업기획 창업 문서작성 보고서 글쓰기', '웹 접근성':'접근성 a11y' }
+const fieldKeywords = { '엑셀·시트':'구글 시트 스프레드시트 Google Sheets 함수 수식 Excel', '디자인 기법':'CSS 웹 스타일', '영상·음향 효과':'오디오 비디오 필터 FFmpeg', 'PPT 디자인':'슬라이드 파워포인트 피피티 발표자료 프레젠테이션 presentation powerpoint', 'API 키·인증':'api키 인증 자격증명 credentials', 'API 연동':'api연동 서비스 연결 통합', '업무 자동화':'자동화 워크플로우 노코드 workflow automation', '모션·포인터':'애니메이션 마우스 효과 커서', '영상 촬영':'영화 카메라 촬영감독 filmmaking', '영상 편집':'영화 컷 타임라인 편집', '색보정':'영상 컬러 그레이딩 color colour', '오디오':'영상 소리 믹싱 음향 사운드', '블로그·출판':'블로그 콘텐츠 글 발행', '타이포그래피':'폰트 글꼴 서체 활자', '인터랙션':'상호작용 마우스 터치 제스처', '경영·마케팅':'경영학 마케팅전략 비즈니스', '사업계획서·문서':'사업기획 창업 문서작성 보고서 글쓰기', '웹 접근성':'접근성 a11y' }
 const builtinTerms = new Map(terms.map(term => [term.id, term]))
 function fieldHash(field, group = '전체') {
   if (field === '전체') return '#dictionary'
-  const base = '#field/' + encodeURIComponent(field)
-  return field === 'PPT 디자인' && group !== '전체' ? base + '/' + encodeURIComponent(group) : base
+  const base = field === latest ? '#new' : '#field/' + encodeURIComponent(field)
+  return fieldGroups.has(field) && group !== '전체' ? base + '/' + encodeURIComponent(group) : base
 }
-const fieldLinks = new Map([...fields, '개발 개념'].map(field => [fieldHash(field), field]))
-const groupLinks = new Map([...slideGroups, ...slideTopics.map(([topic]) => topic)].map(group => [fieldHash('PPT 디자인', group), group]))
-const linkedField = () => groupLinks.has(location.hash) ? 'PPT 디자인' : fieldLinks.get(location.hash) || '전체'
-const linkedGroup = () => groupLinks.get(location.hash) || '전체'
+const routes = new Map([...fields, latest, '개발 개념'].map(field => [fieldHash(field), {field}]))
+for (const [field, groups] of fieldGroups) {
+  const topics = field === 'PPT 디자인' ? slideTopics.map(([topic]) => topic) : []
+  for (const group of [...groups, ...topics]) routes.set(fieldHash(field, group), {field, group})
+}
+const linkedField = () => routes.get(location.hash)?.field || '전체'
+const linkedGroup = () => routes.get(location.hash)?.group || '전체'
 function linkedDetail() {
   const id = location.hash.startsWith('#term/') ? location.hash.slice(6) : ''
   const guide = guides.find(item => location.hash === '#guide/' + item.slug)
@@ -80,7 +90,7 @@ function linkedDetail() {
   return builtinTerms.has(id) ? {type:'detail',id} : null
 }
 const norm = value => value.normalize('NFKC').toLocaleLowerCase().replace(/[\s·_-]+/g, '')
-const tagStyles = { 'PPT 디자인':'amber', 'API 키·인증':'green', 'API 연동':'blue', '업무 자동화':'violet', '모션·포인터':'violet', '영상 촬영':'green', '영상 편집':'blue', '색보정':'pink', '오디오':'violet', '블로그·출판':'amber', '타이포그래피':'rose', '인터랙션':'blue', '경영·마케팅':'green', '사업계획서·문서':'amber', '웹 접근성':'green', '입력 요소':'blue', '내비게이션':'amber', '피드백':'green', '레이아웃·콘텐츠':'violet', '개발 개념':'pink', React:'blue', 'API·데이터':'green', 'Git·배포':'violet', '기획·분석':'rose' }
+const tagStyles = { '엑셀·시트':'green', '디자인 기법':'rose', '영상·음향 효과':'violet', 'PPT 디자인':'amber', 'API 키·인증':'green', 'API 연동':'blue', '업무 자동화':'violet', '모션·포인터':'violet', '영상 촬영':'green', '영상 편집':'blue', '색보정':'pink', '오디오':'violet', '블로그·출판':'amber', '타이포그래피':'rose', '인터랙션':'blue', '경영·마케팅':'green', '사업계획서·문서':'amber', '웹 접근성':'green', '입력 요소':'blue', '내비게이션':'amber', '피드백':'green', '레이아웃·콘텐츠':'violet', '개발 개념':'pink', React:'blue', 'API·데이터':'green', 'Git·배포':'violet', '기획·분석':'rose' }
 const categoryStyle = value => tagStyles[value] || 'blue'
 
 function CategoryTag({ category }) {
@@ -167,7 +177,7 @@ function Hero() {
   return <section className="hero" aria-labelledby="hero-title">
     <div className="hero-copy"><div className="eyebrow"><BookOpen size={15} strokeWidth={2.2} /> VISUAL DICTIONARY</div>
       <h1 id="hero-title">눈으로 보는 <br /><span>실무 용어 사전</span></h1>
-      <p>발표 슬라이드, API 키, 업무 자동화까지. 예시를 직접 바꿔 보세요.</p>
+      <p>PPT부터 시트 함수와 영상 효과까지. <a href="#new" className="new-arrivals">신규 {latestTerms.length.toLocaleString('ko-KR')}개 보기</a></p>
       <a className="guide-entry" href="#guide/ppt">실습 가이드 열기 <ArrowUpRight size={15}/></a>
     </div><img className="hero-art" src="/hero-art.webp" width="1325" height="715" alt="" fetchPriority="high" />
   </section>
@@ -228,25 +238,28 @@ export default function App() {
     return saved.has(t.id) || t.id.startsWith('user-')
   })
   const fieldCounts = new Map()
-  const slideCounts = new Map()
+  const groupCounts = new Map()
   for (const term of collection) {
     const label = fieldOf(term)
-    if (label === 'PPT 디자인' && term.group) slideCounts.set(term.group, (slideCounts.get(term.group) || 0) + 1)
+    const group = groupOf(field, term)
+    if (group && (field === latest || field === label)) groupCounts.set(group, (groupCounts.get(group) || 0) + 1)
     fieldCounts.set(label, (fieldCounts.get(label) || 0) + 1)
   }
-  for (const [topic, groups] of slideTopics) {
-    slideCounts.set(topic, groups.reduce((sum, group) => sum + (slideCounts.get(group) || 0), 0))
+  if (!shelf) fieldCounts.set(latest, latestTerms.length)
+  if (field === 'PPT 디자인') {
+    for (const [topic, groups] of slideTopics) {
+      groupCounts.set(topic, groups.reduce((sum, group) => sum + (groupCounts.get(group) || 0), 0))
+    }
   }
-  const activeTopic = slideTopicByGroup.get(category) || category
-  const topicGroups = slideTopics.find(([topic]) => topic === activeTopic)?.[1]
-  const fieldFilters = ['전체', ...fields, ...(fieldCounts.has('개발 개념') || field === '개발 개념' ? ['개발 개념'] : [])]
+  const activeTopic = field === 'PPT 디자인' ? (slideTopicByGroup.get(category) || category) : category
+  const topicGroups = field === 'PPT 디자인' && slideTopics.find(([topic]) => topic === activeTopic)?.[1]
+  const filterGroups = field === 'PPT 디자인' ? slideTopics.map(([topic]) => topic) : fieldGroups.get(field)
+  const filterName = field === 'PPT 디자인' ? 'PPT 분류' : '세부 분류'
+  const fieldFilters = ['전체', ...(!shelf ? [latest] : []), ...fields, ...(fieldCounts.has('개발 개념') || field === '개발 개념' ? ['개발 개념'] : [])]
   const hasFilters = Boolean(query) || category !== '전체' || field !== '전체'
   const parts = query.trim().split(/\s+/).filter(Boolean).map(norm)
-  const filtered = collection.filter(t => {
-    if (field !== '전체' && field !== fieldOf(t)) return false
-    if (field === 'PPT 디자인') {
-      if (!matchesSlideGroup(t, category)) return false
-    } else if (category !== '전체' && category !== t.category) return false
+  const filtered = (field === latest ? latestTerms : collection).filter(t => {
+    if (!matchesFilter(t, field, category)) return false
     if (!parts.length) return true
     const entry = searchIndex.get(t.id)
     return parts.every(part => entry.text.includes(part))
@@ -284,9 +297,9 @@ export default function App() {
     }
   }
   function setFilter(value) { setCategory(value); setLimit(12) }
-  function chooseSlideGroup(value) {
+  function chooseGroup(value) {
     setFilter(value)
-    if (!shelf) history.replaceState(null, '', fieldHash('PPT 디자인', value))
+    if (!shelf) history.replaceState(null, '', fieldHash(field, value))
   }
   function chooseField(value) {
     setField(value); setFilter('전체')
@@ -335,21 +348,21 @@ export default function App() {
           const Icon=categoryIcons[f]
           return <button key={f} className="filter" aria-pressed={f === category} onClick={() => setFilter(f)}><Icon size={13}/>{f === '전체' ? '모든 UI' : f}</button>
         })}</div>}
-        {field === 'PPT 디자인' && <>
-          <label className="slide-group-picker">PPT 분류<select aria-label="PPT 분류" value={category} onChange={event => chooseSlideGroup(event.target.value)}>
-            <option value="전체">모든 PPT 디자인 · {fieldCounts.get(field) || 0}개</option>
-            <SlideGroupOptions counts={slideCounts} includeTopics/>
+        {filterGroups && <>
+          <label className="slide-group-picker">{filterName}<select aria-label={filterName} value={category} onChange={event => chooseGroup(event.target.value)}>
+            <option value="전체">{field === latest ? '신규 전체' : '모든 ' + field} · {fieldCounts.get(field) || 0}개</option>
+            <SlideGroupOptions field={field} counts={groupCounts} includeTopics/>
           </select></label>
-          <div className="slide-filters" role="group" aria-label="PPT 디자인 분류">
+          <div className="slide-filters" role="group" aria-label={field + ' 분류'}>
             <div className="subfilters">
-              <button className="filter" aria-pressed={category === '전체'} onClick={() => chooseSlideGroup('전체')}>모든 PPT 디자인<small>{fieldCounts.get(field) || 0}</small></button>
-              {slideTopics.map(([topic]) => <button key={topic} className="filter" aria-pressed={activeTopic === topic}
-                onClick={() => chooseSlideGroup(topic)}>{topic}<small>{slideCounts.get(topic)}</small></button>)}
+              <button className="filter" aria-pressed={category === '전체'} onClick={() => chooseGroup('전체')}>{field === latest ? '신규 전체' : '모든 ' + field}<small>{fieldCounts.get(field) || 0}</small></button>
+              {filterGroups.map(topic => <button key={topic} className="filter" aria-pressed={activeTopic === topic}
+                onClick={() => chooseGroup(topic)}>{topic}<small>{groupCounts.get(topic) || 0}</small></button>)}
             </div>
             {topicGroups && <div className="subfilters slide-subgroups" role="group" aria-label={activeTopic + ' 세부 분류'}>
-              <button className="filter" aria-pressed={category === activeTopic} onClick={() => chooseSlideGroup(activeTopic)}>전체</button>
+              <button className="filter" aria-pressed={category === activeTopic} onClick={() => chooseGroup(activeTopic)}>전체</button>
               {topicGroups.map(group => <button key={group} className="filter" aria-pressed={category === group}
-                onClick={() => chooseSlideGroup(group)}>{group}<small>{slideCounts.get(group) || 0}</small></button>)}
+                onClick={() => chooseGroup(group)}>{group}<small>{groupCounts.get(group) || 0}</small></button>)}
             </div>}
           </div>
         </>}

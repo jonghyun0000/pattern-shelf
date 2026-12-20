@@ -1,0 +1,51 @@
+.deck-sample {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  justify-items: center;
+  gap: 14px;
+  background: #f3f2ea;
+  color: #224348;
+  padding: clamp(12px, 3vw, 22px);
+  font-size: .87rem;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.deck-sample small {font-size: .77rem; color: #576764}
+.ds-controls {display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px}
+.ds-controls button, .font-reference select {
+  background: #fff; border-radius: 8px; border: 1px solid #d9dbd2; padding: 8px 13px; color: #254542;
+  font-weight: 620; font-size: .83rem; min-height: 36px;
+}
+.ds-controls button[aria-pressed=true], .ds-controls button:hover {color: #fff; background: #214b4a; border-color: #214b4a}
+.font-proof {
+  display: grid; place-items: center; background: linear-gradient(transparent 24%,#96b1bb44 24% 25%,transparent 25% 75%,#96b1bb44 75% 76%,transparent 76%), #f0f3ef;
+}
+.font-proof img {width: 82%; height: 78%; min-width: 0; object-fit: contain}
+.font-compare {width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: .78rem}
+.font-compare > div {min-width: 0; border-radius: 9px; background: #fff; overflow: hidden}
+.font-compare strong {display: block; padding: 8px}
+.font-compare .font-proof {height: 102px}
+.font-reference {display: flex; width: 100%; justify-content: center; align-items: center; gap: 10px}
+.font-reference select {max-width: 70%; min-width: 0}
+
+.palette-thumb {display: grid; place-items: center; background: #f3f2ea}
+.palette-plot {width: 85%; height: 86%; min-width: 0; display: block; background: #fff; border-radius: 8px}
+.deck-sample .palette-plot {height: auto; width: min(100%,330px); padding: 6px}
+.palette-values {display: flex; justify-content: center; flex-wrap: wrap; gap: 6px}
+.palette-values button {display: inline-flex; align-items: center; gap: 5px; padding: 8px; background: #fff; color: #253c43; font: 12px ui-monospace, monospace; border-radius: 7px}
+.palette-values button:hover {box-shadow: 0 0 0 1px #235653}
+.palette-values i {width: 19px; height: 19px; border-radius: 50%; border: 1px solid #0001}
+.deck-sample a {text-decoration: underline; text-underline-offset: 3px}
+
+.deck-keyboard {display: flex; flex-direction: column; justify-content: center; gap: .8em; align-items: center; padding: 6%; background: #f5ece2; color: #844332; container-type: inline-size}
+.deck-keyboard small {font-size: clamp(8px,5cqw,13px); font-weight: 640}
+.deck-keys {display: flex; justify-content: center; align-items: center; flex-wrap: wrap; max-width: 100%; gap: .38em; font-size: clamp(14px,3.2vw,22px); line-height: 1; padding-bottom: 4px}
+.deck-keyboard .deck-keys {font-size: clamp(8px,5.6cqw,18px)}
+.deck-keys kbd {display: inline-block; border: 1px solid #d9c8b4; border-radius: .4em; color: #553d30; background: #fffdf9; font-weight: 700; line-height: 1.13; font-family: inherit; padding: .53em; min-width: 2em; text-align: center; box-shadow: 0 .19em #dfd3c6, 0 .35em .22em #75533112}
+.deck-keys kbd:last-child {color: white; background: #b4482d; border-color: #9f3a21; box-shadow: 0 .2em #8e3422}
+.quiz-choices {display: flex; flex-wrap: wrap; gap: 6px; justify-content: center}
+.quiz-choices button {border: 1px solid #dedbd0; border-radius: 8px; padding: 10px; font-weight: 650; background: white; color: #344843}
+.quiz-choices button:enabled:hover {border-color: #265852}
+.quiz-choices .wrong {color: #9d412c; background: #f6ded4}
+.quiz-choices .right {color: #145140; background: #c3e5d9; border-color: #387861}
