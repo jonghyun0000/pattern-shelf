@@ -1,0 +1,10 @@
+.deck-move{display:grid;align-content:center;justify-items:center;gap:14px;width:100%;min-width:0;padding:7%;background:#ebe7d9}
+.deck-move>svg{display:block;width:100%;max-width:225px;height:auto;overflow:hidden;border-radius:4px;box-shadow:0 3px 10px #24342a1f}
+.deck-move-live{padding:20px 13px}
+.deck-move-live>svg{max-width:410px}
+.deck-move-controls{width:100%;max-width:410px;display:flex;gap:6px;align-items:center;color:#233e39;font-size:.86rem}
+.deck-move-controls button{border:0;border-radius:7px;background:#165c59;color:white;font:inherit;font-weight:650;min-width:7.2em;white-space:nowrap;height:36px;padding:0 6px;cursor:pointer}
+.deck-move-controls input{accent-color:#165c59;min-width:0;width:100%;flex:1;height:30px;cursor:pointer}
+.deck-move-controls span{width:3em;font-variant-numeric:tabular-nums;text-align:right}
+.deck-move-controls .deck-move-reset{display:grid;place-items:center;min-width:32px;padding:0;background:#fff9e9;color:#165c59;border:1px solid #a7b9b4}
+.deck-move-live p{margin:0;font-size:.87rem;color:#2f504c;text-align:center;word-break:keep-all;line-height:1.5}

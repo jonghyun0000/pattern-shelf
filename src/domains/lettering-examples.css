@@ -1,0 +1,53 @@
+@font-face {
+  font-family: LetteringSource;
+  src: url('/fonts/source-serif-4.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+.lt-study {
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  background: #ebe6db;
+  padding: 7%;
+  gap: 12px;
+}
+.lt-study > svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: 232px;
+  border: 1px solid #d8d4c2;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px #2d382516;
+}
+.lt-study-live {
+  padding: 18px 12px 14px;
+}
+.lt-study-live > svg {
+  max-width: 414px;
+}
+.lt-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.lt-tools button {
+  font-size: .89rem;
+  color: #27524e;
+  background: #fff;
+  border: 1px solid #a4bab3;
+  padding: 7px 10px;
+  border-radius: 7px;
+  max-width: 100%;
+}
+.lt-tools button[aria-pressed="true"] {
+  color: #fff;
+  background: #1b605b;
+  border-color: #1b605b;
+}

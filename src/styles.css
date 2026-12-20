@@ -193,7 +193,10 @@ button svg,a svg{flex:none}
 .guide-entry:hover{color:#1a170f;border-color:currentColor}
 .detail-guide{display:flex;align-items:center;gap:6px;margin-top:16px;font-size:.9rem;font-weight:650;color:#70551f}
 .detail-guide:hover{text-decoration:underline}
-.slide-filters{flex-wrap:wrap}
+.slide-filters .slide-subgroups{border-left:3px solid #e8d49d;padding-left:10px;margin-top:-6px}
+.slide-subgroups .filter{height:29px;background:transparent;border-color:transparent;color:#565349}
+.slide-subgroups .filter:hover{background:#f3efe4}
+.slide-subgroups .filter[aria-pressed=true]{background:#34352e;color:white;border-color:#34352e}
 @media(max-width:540px){.guide-entry{margin-top:9px;font-size:.79rem}}
 
 .slide-filters .filter small{font-size:.72rem;font-weight:500;opacity:.83;font-variant-numeric:tabular-nums}

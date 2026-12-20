@@ -1,3 +1,7 @@
+import { playbookTerms } from './domains/playbook-terms.js'
+import { letteringTerms } from './domains/lettering-terms.js'
+import { smartTerms } from './domains/smart-terms.js'
+import { deckMotionTerms } from './domains/deck-motion-terms.js'
 import { chartAtlasTerms } from './domains/chart-atlas-terms.js'
 import { storyAtlasTerms } from './domains/story-atlas-terms.js'
 import { notationTerms } from './domains/notation-terms.js'
@@ -31,12 +35,22 @@ import { blogTerms, typographyTerms } from './domains/publishing-terms.js'
 
 export const slideTopics = [
   ['기획과 구성', ['메시지·구성', '스토리 구성', '장표 유형', '설명 도식']],
+  ['SmartArt 도식', ['목록 배치', '단계와 흐름', '순환과 방사', '계층과 조직', '관계와 비교']],
+  ['발표 애니메이션', ['슬라이드 전환', '개체 애니메이션', '강조 효과', '이동 경로', '재생 타이밍']],
+  ['글자와 서체', ['글자 구조', '서체 분류', '한글·문단 조판', '오픈타입 기능']],
+  ['기획 워크숍', ['참여형 워크숍', '팀 운영·회고', '전략·사업 기획', '제품·서비스 설계']],
   ['차트와 지도', ['차트 선택', '데이터 표현', '지도 읽기', '지도 투영', '확률 분포', '수치 표현']],
   ['편집과 시각 효과', ['배치·간격', '편집·지각', '배색 설계', '색·서식', '레이어 혼합', '그라디언트·패턴', '벡터 선·채움', '이미지 효과']],
   ['도형과 기호', ['도형·프레임', '화살표·설명선', '배너·시각 기호', '업무 표기법', '구조·데이터 표기', '동작·상호작용 표기']],
   ['제작과 발표', ['제작·편집', '실행 단추', '발표·전달']]
 ]
 export const slideGroups = slideTopics.flatMap(([, groups]) => groups)
+export const slideTopicByGroup = new Map(slideTopics.flatMap(([topic, groups]) =>
+  groups.map(group => [group, topic])
+))
+export function matchesSlideGroup(term, selected) {
+  return selected === '전체' || term.group === selected || slideTopicByGroup.get(term.group) === selected
+}
 export const uiCategories = ['입력 요소', '내비게이션', '피드백', '레이아웃·콘텐츠']
 export const fields = ['UI 디자인', 'PPT 디자인', 'API 키·인증', 'API 연동', '업무 자동화', '인터랙션', '모션·포인터', '영상 촬영', '영상 편집', '색보정', '오디오', '블로그·출판', '타이포그래피', '경영·마케팅', '사업계획서·문서', 'React', 'API·데이터', 'Git·배포', '기획·분석', '웹 접근성']
 export const categories = [...uiCategories, ...fields.slice(1)]
@@ -292,7 +306,7 @@ function alternate(collections) {
     collections.flatMap(items => items[index] ? [items[index]] : [])
   ).flat()
 }
-const allSlides = [...slideTerms, ...slideLayoutTerms, ...chartAtlasTerms, ...storyAtlasTerms, ...pptToolTerms, ...graphicTerms, ...artworkTerms, ...notationTerms, ...shapeTerms, ...dataVizTerms]
+const allSlides = [...slideTerms, ...slideLayoutTerms, ...chartAtlasTerms, ...storyAtlasTerms, ...pptToolTerms, ...graphicTerms, ...artworkTerms, ...notationTerms, ...shapeTerms, ...dataVizTerms, ...smartTerms, ...deckMotionTerms, ...letteringTerms, ...playbookTerms]
 const slides = alternate(slideGroups.map(group => allSlides.filter(term => term.group === group)))
 const shelves = [
   slides, credentialTerms, alternate([integrationTerms, connectionLabTerms]), alternate([automationTerms, workflowLabTerms]),
