@@ -2,14 +2,25 @@
 
 발표 디자인·개발·업무 자동화·경영·영상 제작·블로그 운영의 실무 용어를 카드에서 직접 조작해 보는 한국어 사전입니다. 방문자마다 자신의 북마크와 용어를 보관할 수 있습니다. React와 Vite로 만들었습니다.
 
-[사전 열기](https://pattern-shelf-blue.vercel.app/) · [새로 추가한 1,000개](https://pattern-shelf-blue.vercel.app/#new) · [이전 모음 1,000개](https://pattern-shelf-blue.vercel.app/#previous) · [PPT 차트 42종](https://pattern-shelf-blue.vercel.app/#field/PPT%20%EB%94%94%EC%9E%90%EC%9D%B8/%EC%B0%A8%ED%8A%B8%20%EC%84%A0%ED%83%9D) · [실습 가이드](https://pattern-shelf-blue.vercel.app/#guide/ppt) · [마그네틱 버튼](https://pattern-shelf-blue.vercel.app/#term/magnetic-button) · [돌리 줌](https://pattern-shelf-blue.vercel.app/#term/film-dolly-zoom) · [J컷](https://pattern-shelf-blue.vercel.app/#term/film-j-cut)
+[사전 열기](https://pattern-shelf-blue.vercel.app/) · [새로 추가한 1,000개](https://pattern-shelf-blue.vercel.app/#new) · [2차 모음 1,000개](https://pattern-shelf-blue.vercel.app/#second) · [1차 모음 1,000개](https://pattern-shelf-blue.vercel.app/#previous) · [PPT 차트 42종](https://pattern-shelf-blue.vercel.app/#field/PPT%20%EB%94%94%EC%9E%90%EC%9D%B8/%EC%B0%A8%ED%8A%B8%20%EC%84%A0%ED%83%9D) · [실습 가이드](https://pattern-shelf-blue.vercel.app/#guide/ppt) · [마그네틱 버튼](https://pattern-shelf-blue.vercel.app/#term/magnetic-button) · [돌리 줌](https://pattern-shelf-blue.vercel.app/#term/film-dolly-zoom) · [J컷](https://pattern-shelf-blue.vercel.app/#term/film-j-cut)
 
 ## 기획
 
-정확한 이름을 알면 검색하고, 이름이 생각나지 않으면 예시 화면을 훑어볼 수 있게 두 탐색 경로를 함께 제공합니다. 33개 분야에 3,177개 용어를 담았습니다. 전체 보기에서는 분야를 번갈아 보여 주고, 분야를 고르면 해당 예시만 살펴볼 수 있습니다. 영상은 자체 제작한 장면으로 촬영·편집을 모의 체험하며, 오디오 샘플은 듣기 버튼을 눌러 재생합니다.
+정확한 이름을 알면 검색하고, 이름이 생각나지 않으면 예시 화면을 훑어볼 수 있게 두 탐색 경로를 함께 제공합니다. 44개 분야에 4,177개 용어를 담았습니다. 전체 보기에서는 분야를 번갈아 보여 주고, 분야를 고르면 해당 예시만 살펴볼 수 있습니다. 영상은 자체 제작한 장면으로 촬영·편집을 모의 체험하며, 오디오 샘플은 듣기 버튼을 눌러 재생합니다.
 
 | 분야 | 용어 수 | 체험 예시 |
 | --- | ---: | --- |
+| 웹 색상 | 139 | 글자색과 문구를 바꾸고 명암비를 확인한 뒤 HEX, RGB, CSS를 복사합니다. |
+| HTML | 100 | 태그의 실제 렌더링 또는 설정 예시를 확인합니다. |
+| 단위 변환 | 100 | 온도, 길이, 인쇄 치수 등의 값을 입력하고 단위를 맞바꿉니다. |
+| 파일 형식 | 121 | 확장자를 확인하고 MIME 유형과 파일 선택창 코드를 복사합니다. |
+| HTTP 상태 | 60 | 두 응답 코드를 선택해 발생 상황과 대응을 비교합니다. |
+| 정규식 | 60 | 입력 문장에서 일치한 부분과 개수를 확인합니다. |
+| 마크다운 | 40 | 원문과 렌더링을 비교하고 HTML을 복사합니다. |
+| 수학 기호 | 80 | 수식 예문을 바꾸고 기호를 복사합니다. |
+| 편집 기호 | 60 | 문장 속 인용 부호, 구분선과 화살표 등을 확인합니다. |
+| 이모지 | 120 | 용도에 맞는 문구를 작성하고 문자와 코드값을 복사합니다. |
+| 현지화 | 120 | 같은 날짜와 금액을 언어와 지역에 따라 어떻게 쓰는지 비교합니다. |
 | AI·머신러닝 | 80 | 비슷한 개념을 나란히 비교하고 분류 결과의 정밀도와 재현율을 계산합니다. |
 | 아이콘 디자인 | 100 | 쓰임으로 아이콘을 찾고 크기·두께·색을 바꿔 SVG로 저장합니다. |
 | JavaScript | 125 | 배열, 객체, 문자열 등의 메서드에 들어가는 값을 바꾼 두 예를 비교합니다. |
@@ -56,7 +67,16 @@
 
 ## 새 항목 활용법
 
-[새로 추가](https://pattern-shelf-blue.vercel.app/#new)에서 10개 분야 중 하나를 선택하고 세부 분류 보기로 들어가면 더 좁혀 볼 수 있습니다. 각 카드에는 참고 자료가 연결됩니다.
+[새로 추가](https://pattern-shelf-blue.vercel.app/#new)에서 11개 분야를 선택할 수 있습니다.
+
+- [웹 색상](https://pattern-shelf-blue.vercel.app/#term/atlas-color-rebeccapurple)은 같은 색상값의 별칭을 묶었습니다. 단위 변환은 최대 유효숫자 10자리로 표시합니다.
+- [HTTP 401](https://pattern-shelf-blue.vercel.app/#term/atlas-status-401)과 403을 비교하거나 [정규식](https://pattern-shelf-blue.vercel.app/#term/atlas-regex-1)으로 문장 속 숫자를 찾아 보세요.
+- 파일 형식은 파일명과 대표 MIME 유형을 보여 주며 파일 내용은 검사하지 않습니다. 현지화는 브라우저의 Intl 지원에 따라 달라지며 환율 계산은 하지 않습니다.
+- 이모지 이름·키워드와 파일 형식은 Unicode CLDR 및 mime-db를 참고했습니다. [Unicode](public/licenses/Unicode.txt)와 [mime-db](public/licenses/mime-db.txt) 이용 조건을 함께 제공합니다.
+
+## 2차 모음
+
+[2차 모음](https://pattern-shelf-blue.vercel.app/#second)에서 10개 분야 중 하나를 선택하고 세부 분류 보기로 들어가면 더 좁혀 볼 수 있습니다. 각 카드에는 참고 자료가 연결됩니다.
 
 - [분류 정밀도](https://pattern-shelf-blue.vercel.app/#term/intelligence-precision)에서는 감지한 사례 수와 오탐 수를 바꿔 혼동 행렬과 평가 지표를 함께 확인합니다.
 - [책갈피 아이콘](https://pattern-shelf-blue.vercel.app/#term/pict-bookmark)처럼 [Lucide](https://lucide.dev/icons/)의 각 아이콘을 SVG로 내려받을 수 있습니다. 파일 안에 출처와 라이선스가 포함됩니다.
@@ -65,9 +85,9 @@
 - [회의 안건](https://pattern-shelf-blue.vercel.app/#term/office-agenda) 같은 업무 영어 어휘에는 직접 작성한 영문 예문과 한국어 뜻이 있습니다.
 - [장3화음](https://pattern-shelf-blue.vercel.app/#term/musiclab-major-triad) 등 음악 이론 예시의 음은 사용자가 재생 버튼을 눌렀을 때 브라우저에서 합성합니다. 화음은 도를 기준으로 쌓은 한 가지 구성 예시입니다.
 
-## 이전 모음
+## 1차 모음
 
-[이전 모음](https://pattern-shelf-blue.vercel.app/#previous)에는 아래 여섯 묶음이 있습니다. 이전에 공유한 세부 모음 주소도 열 수 있습니다.
+[1차 모음](https://pattern-shelf-blue.vercel.app/#previous)에는 아래 여섯 묶음이 있습니다. 이전에 공유한 세부 모음 주소도 열 수 있습니다.
 
 - **서체 견본 120개** · [Google Fonts](https://fonts.google.com/)의 한글 38종과 영문 82종을 비교합니다. 같은 문구와 숫자를 글자 윤곽으로 그려 두어 글꼴 설치 없이도 열립니다. 실제 발표 파일에서 편집하려면 원문에서 해당 글꼴과 이용 조건을 확인하세요.
 - **색상 팔레트 110개** · 차트와 격자 보기를 전환하고 원하는 색 또는 전체 HEX 목록을 복사합니다. [CARTOColors](https://carto.com/carto-colors/), [ColorBrewer](https://colorbrewer2.org/), [Matplotlib](https://matplotlib.org/stable/users/explain/colors/colormaps.html), [cmocean](https://matplotlib.org/cmocean/)에서 발췌해 6~8색으로 구성했습니다. 출처별 표기와 이용 조건은 `public/licenses/`에 있습니다.

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  terms, fields, fieldOf, fieldGroups, latestTerms, latest, editions, previous, matchesFilter, slideTopics
+  terms, fields, fieldOf, fieldGroups, latestTerms, latest, editions, previous, second, matchesFilter, slideTopics
 } from '../src/terms.js'
 import {parseLibrary} from '../src/library.js'
 
@@ -10,7 +10,7 @@ const recent = new Set(latestTerms.map(t => t.id))
 assert.equal(byId.size, terms.length, 'Duplicate term ID')
 assert.equal(recent.size, latestTerms.length, 'Duplicate addition')
 assert.equal(recent.size, 1000)
-assert.equal(terms.length, 3177)
+assert.equal(terms.length, 4177)
 
 for (const t of terms) {
   const field = fieldOf(t)
@@ -34,8 +34,10 @@ for (const property of ['name','en']) {
   }
 }
 
-assert.equal(fields.length, 33)
+assert.equal(fields.length, 44)
 assert.equal(editions.get(previous).length, 1000)
+assert.equal(editions.get(second).length, 1000)
+assert.equal(new Set([...editions.values()].flat().map(t=>t.id)).size,3000)
 assert(editions.get(previous).every(t=>!recent.has(t.id)))
 for (const term of [...editions.values()].flat()) {
   assert.equal(byId.get(term.id), term)
@@ -62,7 +64,7 @@ for (const term of [...editions.values()].flat()) {
   }
 }
 
-for (const term of latestTerms) {
+for (const term of editions.get(second)) {
   if (term.cases) {
     assert.equal(term.cases.length, 2)
     assert.notDeepEqual(term.cases[0].output, term.cases[1].output, term.id)
@@ -76,7 +78,7 @@ for (const term of latestTerms) {
     assert(term.steps.length > 0 && term.steps.every(note => Number.isFinite(note) && note >= 0))
   }
 }
-assert.equal(latestTerms.filter(t => t.scene === 'metric').length, 30)
+assert.equal(editions.get(second).filter(t => t.scene === 'metric').length, 30)
 assert.equal(new Set(latestTerms.map(t => t.description)).size, latestTerms.length)
 
 for (const [topic, groups] of slideTopics) {
@@ -84,9 +86,21 @@ for (const [topic, groups] of slideTopics) {
   assert(selected.length > 0 && selected.every(t => groups.includes(t.group)), topic)
 }
 
-const counts = Object.fromEntries(fieldGroups.get(latest).map(group =>
-  [group, terms.filter(t => matchesFilter(t, latest, group)).length]))
+const totals = field => Object.fromEntries(fieldGroups.get(field).map(group =>
+  [group, terms.filter(t => matchesFilter(t, field, group)).length]))
+const counts = totals(latest)
 assert.deepEqual(counts, {
+  '웹 색상':139, HTML:100, '단위 변환':100, '파일 형식':121, 'HTTP 상태':60, '정규식':60,
+  '마크다운':40, '수학 기호':80, '편집 기호':60, '이모지':120, '현지화':120,
+})
+for (const t of latestTerms) {
+  const d=t.atlas
+  if (d.pattern) assert(new RegExp(d.pattern, 'gu').test(d.sample),t.id)
+  if (d.factor) assert(Number.isFinite(d.factor) && d.factor>0 && Number.isFinite(d.offset))
+  if (d.mime) assert(d.mime.includes('/'))
+  if (d.language) assert(Intl.getCanonicalLocales(d.tag).length)
+}
+assert.deepEqual(totals(second), {
   'AI·머신러닝':80, '아이콘 디자인':100, 'JavaScript':125, 'Python':125, 'SQL':100,
   '데이터 분석':100, '디지털 마케팅':100, '이커머스':100, '업무 영어':70, '음악 이론':100
 })

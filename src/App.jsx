@@ -3,10 +3,11 @@ import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'rea
 import {
   Archive, Bookmark, BookOpen, Check, ChevronDown, Copy, Download,
   Grid2X2, Layers3, LayoutGrid, List, MessageSquare,
+  Globe2, FileCode, Calculator, Brackets, Smile, Binary, Paintbrush, Regex, Pilcrow, FileType, Activity,
   BrainCircuit, Shapes, Braces, FileCode2, Table2, ChartSpline, Megaphone, ShoppingBag, Languages, Music, History,
   Sheet, SwatchBook, Clapperboard, Plus, Route, Search, SlidersHorizontal, Sparkles, SquareCode, X, Atom, Database, GitBranch, ChartNoAxesColumnIncreasing, ExternalLink, MousePointer2, BriefcaseBusiness, FileText, Accessibility, Link2, Film, Camera, PenLine, AudioLines, Type, Palette, Orbit, Library, KeyRound, Cable, Workflow, Presentation, ArrowUpRight
 } from 'lucide-react'
-import { fields, fieldOf, fieldGroups, latest, latestTerms, previous, editions, groupOf, matchesFilter, slideTopics, slideTopicByGroup, uiCategories, terms } from './terms.js'
+import { fields, fieldOf, fieldGroups, latest, latestTerms, previous, second, editions, groupOf, matchesFilter, slideTopics, slideTopicByGroup, uiCategories, terms } from './terms.js'
 import { changeLibrary, initialLibrary, mergeLibrary, subscribeLibrary } from './library.js'
 import SourceIndex from './SourceIndex.jsx'
 import { guides } from './practice-guides.js'
@@ -14,6 +15,7 @@ import Editor from './Editor.jsx'
 import Backup from './Backup.jsx'
 
 const Preview = lazy(() => import('./Preview.jsx'))
+const AtlasExamples = lazy(() => import('./domains/AtlasExamples.jsx'))
 const CodebookExamples = lazy(() => import('./domains/CodebookExamples.jsx'))
 const TableLabExamples = lazy(() => import('./domains/TableLabExamples.jsx'))
 const CommerceExamples = lazy(() => import('./domains/CommerceExamples.jsx'))
@@ -63,6 +65,8 @@ const BusinessExamples = lazy(() => import('./domains/BusinessExamples.jsx'))
 const WritingExamples = lazy(() => import('./domains/WritingExamples.jsx'))
 const categoryIcons = { '전체': LayoutGrid, '입력 요소': SlidersHorizontal, '내비게이션': Route, '피드백': MessageSquare, '레이아웃·콘텐츠': Layers3, '개발 개념': SquareCode }
 const fieldIcons = {
+  [second]:History, '웹 색상':Paintbrush, '현지화':Globe2, '단위 변환':Calculator, '이모지':Smile, '편집 기호':Pilcrow,
+  '수학 기호':Binary, 'HTML':FileCode, 'HTTP 상태':Activity, '정규식':Regex, '마크다운':Brackets, '파일 형식':FileType,
   [previous]:History, '아이콘 디자인':Shapes, '음악 이론':Music, 'AI·머신러닝':BrainCircuit, '업무 영어':Languages,
   JavaScript:Braces, Python:FileCode2, SQL:Table2, '데이터 분석':ChartSpline, '디지털 마케팅':Megaphone, '이커머스':ShoppingBag,
   [latest]:Sparkles, '엑셀·시트':Sheet, '디자인 기법':SwatchBook, '영상·음향 효과':Clapperboard, 'PPT 디자인':Presentation, 'API 키·인증':KeyRound, 'API 연동':Cable, '업무 자동화':Workflow, '모션·포인터':Orbit, '영상 촬영':Camera, '영상 편집':Film, '색보정':Palette, '오디오':AudioLines, '블로그·출판':PenLine, '타이포그래피':Type, '인터랙션':MousePointer2, '경영·마케팅':BriefcaseBusiness, '사업계획서·문서':FileText, '웹 접근성':Accessibility, '전체': LayoutGrid, 'UI 디자인': Layers3, React: Atom, 'API·데이터': Database, 'Git·배포': GitBranch, '기획·분석': ChartNoAxesColumnIncreasing, '개발 개념': SquareCode }
@@ -72,6 +76,7 @@ const demosByField = {
   '디지털 마케팅':CommerceExamples, '이커머스':CommerceExamples,
   '엑셀·시트':FormulaExamples, '디자인 기법':StyleLabExamples, '영상·음향 효과':StudioExamples, 'PPT 디자인':SlideExamples, 'API 키·인증':CredentialExamples, 'API 연동':IntegrationExamples, '업무 자동화':AutomationExamples, '모션·포인터':MotionExamples, '영상 촬영':FilmExamples, '영상 편집':FilmExamples, '색보정':PostExamples, '오디오':PostExamples, '블로그·출판':BlogExamples, '타이포그래피':TypographyExamples, '인터랙션':InteractionExamples, '경영·마케팅':BusinessExamples, '사업계획서·문서':WritingExamples, '웹 접근성':AccessibilityExamples, React: ReactExamples, 'API·데이터': ApiExamples, 'Git·배포': GitExamples, '기획·분석': ProductExamples }
 const collectionsWithExamples = [
+  ['atlas-', AtlasExamples],
   ['specimen-', SpecimenExamples], ['palette-', PaletteExamples], ['ppt-keys-', ShortcutExamples],
   ['notation-', NotationExamples], ['shape-atlas-', ShapeExamples], ['data-viz-', DataVizExamples],
   ['playbook-', PlaybookExamples],
@@ -93,7 +98,7 @@ const fieldKeywords = {
 const builtinTerms = new Map(terms.map(term => [term.id, term]))
 function fieldHash(field, group = '전체') {
   if (field === '전체') return '#dictionary'
-  const base = field === latest ? '#new' : field === previous ? '#previous' : '#field/' + encodeURIComponent(field)
+  const base = field === latest ? '#new' : field === previous ? '#previous' : field === second ? '#second' : '#field/' + encodeURIComponent(field)
   return fieldGroups.has(field) && group !== '전체' ? base + '/' + encodeURIComponent(group) : base
 }
 const routes = new Map([...fields, ...editions.keys(), '개발 개념'].map(field => [fieldHash(field), {field}]))
@@ -101,10 +106,12 @@ for (const [field, groups] of fieldGroups) {
   const topics = field === 'PPT 디자인' ? slideTopics.map(([topic]) => topic) : []
   for (const group of [...groups, ...topics]) routes.set(fieldHash(field, group), {field, group})
 }
-// Keep earlier shared links to the first 1,000-card collection usable.
-for (const group of fieldGroups.get(previous)) {
-  const hash = fieldHash(latest, group)
-  if (!routes.has(hash)) routes.set(hash, {field:previous, group})
+// Earlier editions shared links under #new. Resolve those to the original group.
+for (const field of [previous,second]) {
+  for (const group of fieldGroups.get(field)) {
+    const hash = fieldHash(latest, group)
+    if (!routes.has(hash)) routes.set(hash, {field, group})
+  }
 }
 const linkedField = () => routes.get(location.hash)?.field || '전체'
 const linkedGroup = () => routes.get(location.hash)?.group || '전체'
@@ -116,6 +123,8 @@ function linkedDetail() {
 }
 const norm = value => value.normalize('NFKC').toLocaleLowerCase().replace(/[\s·_-]+/g, '')
 const tagStyles = {
+  '웹 색상':'rose', '현지화':'green', '단위 변환':'violet', '이모지':'amber', '편집 기호':'blue', '수학 기호':'green',
+  'HTML':'amber', 'HTTP 상태':'violet', '정규식':'blue', '마크다운':'green', '파일 형식':'rose',
   '아이콘 디자인':'green', '음악 이론':'violet', 'AI·머신러닝':'violet', '업무 영어':'blue',
   JavaScript:'amber', Python:'green', SQL:'blue', '데이터 분석':'green', '디지털 마케팅':'rose', '이커머스':'amber',
   '엑셀·시트':'green', '디자인 기법':'rose', '영상·음향 효과':'violet', 'PPT 디자인':'amber', 'API 키·인증':'green', 'API 연동':'blue', '업무 자동화':'violet', '모션·포인터':'violet', '영상 촬영':'green', '영상 편집':'blue', '색보정':'pink', '오디오':'violet', '블로그·출판':'amber', '타이포그래피':'rose', '인터랙션':'blue', '경영·마케팅':'green', '사업계획서·문서':'amber', '웹 접근성':'green', '입력 요소':'blue', '내비게이션':'amber', '피드백':'green', '레이아웃·콘텐츠':'violet', '개발 개념':'pink', React:'blue', 'API·데이터':'green', 'Git·배포':'violet', '기획·분석':'rose' }
@@ -205,7 +214,7 @@ function Hero() {
   return <section className="hero" aria-labelledby="hero-title">
     <div className="hero-copy"><div className="eyebrow"><BookOpen size={15} strokeWidth={2.2} /> VISUAL DICTIONARY</div>
       <h1 id="hero-title">눈으로 보는 <br /><span>실무 용어 사전</span></h1>
-      <p>AI부터 업무 영어와 음악 이론까지. <a href="#new" className="new-arrivals">신규 {latestTerms.length.toLocaleString('ko-KR')}개 보기</a></p>
+      <p>웹 색상부터 문서 기호와 단위 변환까지. <a href="#new" className="new-arrivals">신규 {latestTerms.length.toLocaleString('ko-KR')}개 보기</a></p>
       <a className="guide-entry" href="#guide/ppt">실습 가이드 열기 <ArrowUpRight size={15}/></a>
     </div><img className="hero-art" src="/hero-art.webp" width="1325" height="715" alt="" fetchPriority="high" />
   </section>
@@ -285,7 +294,7 @@ export default function App() {
   const filterGroups = field === 'PPT 디자인' ? slideTopics.map(([topic]) => topic) : fieldGroups.get(field)
   const filterName = field === 'PPT 디자인' ? 'PPT 분류' : '세부 분류'
   const fieldFilters = ['전체', ...(!shelf ? [...editions.keys()] : []), ...fields, ...(fieldCounts.has('개발 개념') || field === '개발 개념' ? ['개발 개념'] : [])]
-  const compact = ['전체', latest, previous, 'PPT 디자인', 'UI 디자인', 'AI·머신러닝', '아이콘 디자인', '엑셀·시트', '디자인 기법', '영상·음향 효과']
+  const compact = ['전체', latest, second, previous, 'PPT 디자인', 'UI 디자인', '웹 색상', 'HTML', '단위 변환', 'AI·머신러닝', '엑셀·시트']
   const visibleFields = expandedFields ? fieldFilters : fieldFilters.filter(f => f === field || compact.includes(f))
   const editionField = editions.has(field) && fieldGroups.has(category)
   const hasFilters = Boolean(query) || category !== '전체' || field !== '전체'
@@ -386,12 +395,12 @@ export default function App() {
         })}</div>}
         {filterGroups && <>
           <label className="slide-group-picker">{filterName}<select aria-label={filterName} value={category} onChange={event => chooseGroup(event.target.value)}>
-            <option value="전체">{field === latest ? '신규 전체' : field === previous ? '이전 모음 전체' : '모든 ' + field} · {fieldCounts.get(field) || 0}개</option>
+            <option value="전체">{field === latest ? '신규 전체' : editions.has(field) ? field + ' 전체' : '모든 ' + field} · {fieldCounts.get(field) || 0}개</option>
             <SlideGroupOptions field={field} counts={groupCounts} includeTopics/>
           </select></label>
           <div className="slide-filters" role="group" aria-label={field + ' 분류'}>
             <div className="subfilters">
-              <button className="filter" aria-pressed={category === '전체'} onClick={() => chooseGroup('전체')}>{field === latest ? '신규 전체' : field === previous ? '이전 모음 전체' : '모든 ' + field}<small>{fieldCounts.get(field) || 0}</small></button>
+              <button className="filter" aria-pressed={category === '전체'} onClick={() => chooseGroup('전체')}>{field === latest ? '신규 전체' : editions.has(field) ? field + ' 전체' : '모든 ' + field}<small>{fieldCounts.get(field) || 0}</small></button>
               {filterGroups.map(topic => <button key={topic} className="filter" aria-pressed={activeTopic === topic}
                 onClick={() => chooseGroup(topic)}>{topic}<small>{groupCounts.get(topic) || 0}</small></button>)}
             </div>
