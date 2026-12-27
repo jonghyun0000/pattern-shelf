@@ -12,6 +12,7 @@ const initialFields = {
 
 export default function Editor({ term, onSave, onCancel }) {
   const [fields, setFields] = useState(() => ({ ...initialFields, ...term }))
+  const [exampleField,chooseExample]=useState(()=>fieldOf(terms.find(t=>t.id===term?.kind)||{category:''}))
   const [errors, setErrors] = useState({})
   const [imageError, setImageError] = useState('')
   const [processing, setProcessing] = useState(false)
@@ -95,14 +96,18 @@ export default function Editor({ term, onSave, onCancel }) {
         </select><ChevronDown size={16} aria-hidden="true"/></div>
       </div>
       <div className="sf-field">
-        <label htmlFor={formId + 'kind'}>예시 유형</label>
-        <div className="sf-select"><select id={formId + 'kind'} value={fields.kind}
+        <label htmlFor={formId + 'exampleField'}>예시 유형</label>
+        <div className="sf-select"><select id={formId+'exampleField'} aria-label="예시 분야"  value={exampleField} onChange={e=>{chooseExample(e.target.value);update('kind','note')}}>
+          <option value="">기본 용어 카드</option>
+          {dictionaryFields.map(field=><option key={field}>{field}</option>)}
+        </select><ChevronDown size={16} aria-hidden="true"/></div>
+        {exampleField&&<div className="sf-select"><select aria-label="예시 선택" id={formId + 'kind'} value={fields.kind}
           onChange={e => update('kind', e.target.value)}>
           <option value="note">기본 용어 카드</option>
-          {dictionaryFields.map(field => <optgroup key={field} label={field}>
+          {[exampleField].map(field => <optgroup key={field} label={field}>
             {terms.filter(item => fieldOf(item) === field).map(item => <option key={item.kind} value={item.kind}>{item.name}</option>)}
           </optgroup>)}
-        </select><ChevronDown size={16} aria-hidden="true"/></div>
+        </select><ChevronDown size={16} aria-hidden="true"/></div>}
       </div>
     </div>
     {fieldGroups.has(fields.category) && <div className="sf-field">

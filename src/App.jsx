@@ -7,7 +7,7 @@ import {
   BrainCircuit, Shapes, Braces, FileCode2, Table2, ChartSpline, Megaphone, ShoppingBag, Languages, Music, History,
   Sheet, SwatchBook, Clapperboard, Plus, Route, Search, SlidersHorizontal, Sparkles, SquareCode, X, Atom, Database, GitBranch, ChartNoAxesColumnIncreasing, ExternalLink, MousePointer2, BriefcaseBusiness, FileText, Accessibility, Link2, Film, Camera, PenLine, AudioLines, Type, Palette, Orbit, Library, KeyRound, Cable, Workflow, Presentation, ArrowUpRight
 } from 'lucide-react'
-import { fields, fieldOf, fieldGroups, latest, latestTerms, previous, second, editions, groupOf, matchesFilter, slideTopics, slideTopicByGroup, uiCategories, terms } from './terms.js'
+import { fields, fieldOf, fieldGroups, latest, latestTerms, previous, third, second, editions, groupOf, matchesFilter, slideTopics, slideTopicByGroup, uiCategories, terms } from './terms.js'
 import { changeLibrary, initialLibrary, mergeLibrary, subscribeLibrary } from './library.js'
 import SourceIndex from './SourceIndex.jsx'
 import { guides } from './practice-guides.js'
@@ -15,6 +15,8 @@ import Editor from './Editor.jsx'
 import Backup from './Backup.jsx'
 
 const Preview = lazy(() => import('./Preview.jsx'))
+const Recommend = lazy(() => import('./Recommend.jsx'))
+const WorldExamples = lazy(() => import('./domains/WorldExamples.jsx'))
 const AtlasExamples = lazy(() => import('./domains/AtlasExamples.jsx'))
 const CodebookExamples = lazy(() => import('./domains/CodebookExamples.jsx'))
 const TableLabExamples = lazy(() => import('./domains/TableLabExamples.jsx'))
@@ -65,6 +67,7 @@ const BusinessExamples = lazy(() => import('./domains/BusinessExamples.jsx'))
 const WritingExamples = lazy(() => import('./domains/WritingExamples.jsx'))
 const categoryIcons = { '전체': LayoutGrid, '입력 요소': SlidersHorizontal, '내비게이션': Route, '피드백': MessageSquare, '레이아웃·콘텐츠': Layers3, '개발 개념': SquareCode }
 const fieldIcons = {
+  [third]:History, '웹 효과':Sparkles, '그라디언트':Paintbrush, 'SVG 아이콘':Shapes, '디자인 색상':Palette, '이모지 확장':Smile,
   [second]:History, '웹 색상':Paintbrush, '현지화':Globe2, '단위 변환':Calculator, '이모지':Smile, '편집 기호':Pilcrow,
   '수학 기호':Binary, 'HTML':FileCode, 'HTTP 상태':Activity, '정규식':Regex, '마크다운':Brackets, '파일 형식':FileType,
   [previous]:History, '아이콘 디자인':Shapes, '음악 이론':Music, 'AI·머신러닝':BrainCircuit, '업무 영어':Languages,
@@ -76,6 +79,7 @@ const demosByField = {
   '디지털 마케팅':CommerceExamples, '이커머스':CommerceExamples,
   '엑셀·시트':FormulaExamples, '디자인 기법':StyleLabExamples, '영상·음향 효과':StudioExamples, 'PPT 디자인':SlideExamples, 'API 키·인증':CredentialExamples, 'API 연동':IntegrationExamples, '업무 자동화':AutomationExamples, '모션·포인터':MotionExamples, '영상 촬영':FilmExamples, '영상 편집':FilmExamples, '색보정':PostExamples, '오디오':PostExamples, '블로그·출판':BlogExamples, '타이포그래피':TypographyExamples, '인터랙션':InteractionExamples, '경영·마케팅':BusinessExamples, '사업계획서·문서':WritingExamples, '웹 접근성':AccessibilityExamples, React: ReactExamples, 'API·데이터': ApiExamples, 'Git·배포': GitExamples, '기획·분석': ProductExamples }
 const collectionsWithExamples = [
+  ['world-', WorldExamples],
   ['atlas-', AtlasExamples],
   ['specimen-', SpecimenExamples], ['palette-', PaletteExamples], ['ppt-keys-', ShortcutExamples],
   ['notation-', NotationExamples], ['shape-atlas-', ShapeExamples], ['data-viz-', DataVizExamples],
@@ -98,7 +102,7 @@ const fieldKeywords = {
 const builtinTerms = new Map(terms.map(term => [term.id, term]))
 function fieldHash(field, group = '전체') {
   if (field === '전체') return '#dictionary'
-  const base = field === latest ? '#new' : field === previous ? '#previous' : field === second ? '#second' : '#field/' + encodeURIComponent(field)
+  const base = field === latest ? '#new' : field === previous ? '#previous' : field === third ? '#third' : field === second ? '#second' : '#field/' + encodeURIComponent(field)
   return fieldGroups.has(field) && group !== '전체' ? base + '/' + encodeURIComponent(group) : base
 }
 const routes = new Map([...fields, ...editions.keys(), '개발 개념'].map(field => [fieldHash(field), {field}]))
@@ -107,7 +111,7 @@ for (const [field, groups] of fieldGroups) {
   for (const group of [...groups, ...topics]) routes.set(fieldHash(field, group), {field, group})
 }
 // Earlier editions shared links under #new. Resolve those to the original group.
-for (const field of [previous,second]) {
+for (const field of [previous,second,third]) {
   for (const group of fieldGroups.get(field)) {
     const hash = fieldHash(latest, group)
     if (!routes.has(hash)) routes.set(hash, {field, group})
@@ -214,7 +218,8 @@ function Hero() {
   return <section className="hero" aria-labelledby="hero-title">
     <div className="hero-copy"><div className="eyebrow"><BookOpen size={15} strokeWidth={2.2} /> VISUAL DICTIONARY</div>
       <h1 id="hero-title">눈으로 보는 <br /><span>실무 용어 사전</span></h1>
-      <p>웹 색상부터 문서 기호와 단위 변환까지. <a href="#new" className="new-arrivals">신규 {latestTerms.length.toLocaleString('ko-KR')}개 보기</a></p>
+      <p>49개 분야 · 15,944개 용어와 디자인 자료 <a href="#new" className="new-arrivals">신규 {latestTerms.length.toLocaleString('ko-KR')}개 보기</a></p>
+      <a className="studio-entry" href="#recommend"><Sparkles size={16}/> 내 사이트에 맞는 효과 찾기 <ArrowUpRight size={16}/></a>
       <a className="guide-entry" href="#guide/ppt">실습 가이드 열기 <ArrowUpRight size={15}/></a>
     </div><img className="hero-art" src="/hero-art.webp" width="1325" height="715" alt="" fetchPriority="high" />
   </section>
@@ -222,7 +227,7 @@ function Hero() {
 
 export default function App() {
   const [library, setLibrary] = useState(initialLibrary)
-  const [page, setPage] = useState(() => location.hash === '#shelf' ? 'shelf' : 'all')
+  const [page, setPage] = useState(() => location.hash === '#shelf' ? 'shelf' : location.hash === '#recommend' ? 'recommend' : 'all')
   const [shelfFilter, setShelfFilter] = useState('전체')
   const [field, setField] = useState(linkedField)
   const [expandedFields, setExpandedFields] = useState(false)
@@ -234,6 +239,7 @@ export default function App() {
   const [notice, setNotice] = useState('')
   const timer = useRef(null)
   const search = useRef(null)
+  const studio = page === 'recommend'
   const shelf = page === 'shelf'
   const all = useMemo(() => [...library.custom, ...terms], [library.custom])
   const searchIndex = useMemo(() => new Map(all.map(term => {
@@ -250,7 +256,7 @@ export default function App() {
   useEffect(() => subscribeLibrary(setLibrary), [])
   useEffect(() => {
     const route = () => {
-      setPage(location.hash === '#shelf' ? 'shelf' : 'all')
+      setPage(location.hash === '#shelf' ? 'shelf' : location.hash === '#recommend' ? 'recommend' : 'all')
       setField(linkedField()); setCategory(linkedGroup()); setShelfFilter('전체'); setQuery(''); setLimit(12); setModal(linkedDetail())
       window.scrollTo({top: 0, behavior: 'instant'})
     }
@@ -294,7 +300,7 @@ export default function App() {
   const filterGroups = field === 'PPT 디자인' ? slideTopics.map(([topic]) => topic) : fieldGroups.get(field)
   const filterName = field === 'PPT 디자인' ? 'PPT 분류' : '세부 분류'
   const fieldFilters = ['전체', ...(!shelf ? [...editions.keys()] : []), ...fields, ...(fieldCounts.has('개발 개념') || field === '개발 개념' ? ['개발 개념'] : [])]
-  const compact = ['전체', latest, second, previous, 'PPT 디자인', 'UI 디자인', '웹 색상', 'HTML', '단위 변환', 'AI·머신러닝', '엑셀·시트']
+  const compact = ['전체', latest, third, second, previous, 'PPT 디자인', 'UI 디자인', '웹 효과', '그라디언트', 'SVG 아이콘']
   const visibleFields = expandedFields ? fieldFilters : fieldFilters.filter(f => f === field || compact.includes(f))
   const editionField = editions.has(field) && fieldGroups.has(category)
   const hasFilters = Boolean(query) || category !== '전체' || field !== '전체'
@@ -360,12 +366,14 @@ export default function App() {
     <header className="mast"><div className="container mast-inner">
       <a href="#dictionary" className="brand" aria-label="패턴서가 홈"><img src="/brand.svg" width="37" height="37" alt="" /><span>패턴서가</span></a>
       <nav className="topnav" aria-label="주 메뉴">
-        <a href="#dictionary" aria-current={!shelf ? 'page' : undefined} title="용어 사전"><BookOpen size={17} /><span>용어 사전</span></a>
+        <a href="#dictionary" aria-current={!shelf && !studio ? 'page' : undefined} title="용어 사전"><BookOpen size={17} /><span>용어 사전</span></a>
+        <a href="#recommend" aria-current={studio ? 'page' : undefined}><Sparkles size={17}/><span>효과 추천</span></a>
         <a href="#shelf" aria-current={shelf ? 'page' : undefined} title="내 서가"><Bookmark size={17} /><span>내 서가</span></a>
       </nav>
-      <button className="add-button" onClick={() => openModal({type:'edit'})}><Plus size={17} strokeWidth={2.4} /> 용어 추가</button>
+      <button className="add-button" aria-label="용어 추가" title="용어 추가" onClick={() => openModal({type:'edit'})}><Plus size={17} strokeWidth={2.4} /> 용어 추가</button>
     </div></header>
     <main className="container main-content">
+      {studio ? <Suspense fallback={<p>효과 준비 중…</p>}><Recommend saved={saved} save={toggleSave} detail={id=>openModal({type:'detail',id})}/></Suspense> : <>
       {!shelf ? <Hero /> : <section className="shelf-banner"><div className="shelf-symbol"><Archive size={28} /></div><div><h1>내 서가</h1><p>북마크한 용어와 직접 기록한 용어를 모아 봐요.</p></div><button className="compact-button backup-open" onClick={() => openModal({type:'backup'})}><Download size={16} /> 백업 관리</button></section>}
       <section className="catalog" aria-labelledby="catalog-title">
         <div className="catalog-heading"><div className="catalog-title"><h2 id="catalog-title">{shelf ? '내 용어' : '용어 둘러보기'}</h2><span className="total-count" aria-label={filtered.length + '개'}>{filtered.length}</span></div>
@@ -418,7 +426,7 @@ export default function App() {
           : <div className="empty-state">{hasFilters ? <Search size={30}/> : <BookOpen size={30} />}<h3>{hasFilters ? '일치하는 용어가 없어요' : '아직 담아 둔 용어가 없어요'}</h3><p>{hasFilters ? '다른 이름이나 동의어로 검색해 보세요.' : '사전에서 북마크를 누르거나 나만의 용어를 추가해 보세요.'}</p>{hasFilters ? <button className="compact-button" onClick={clear}>검색과 필터 초기화</button> : <a className="compact-button" href="#dictionary">사전 둘러보기</a>}</div>}
         {filtered.length > limit && <div className="more-row"><button className="more-button" onClick={() => setLimit(limit + 12)}>용어 더 보기 <span>{Math.min(limit,filtered.length)} / {filtered.length}</span><ChevronDown size={15} /></button></div>}
       </section>
-    </main>
+    </>} </main>
     <footer className="site-footer container"><div><img src="/brand.svg" alt="" width="21" height="21" /><strong>패턴서가</strong><span>Pattern Shelf</span></div><button onClick={() => openModal({type:'backup'})}>내 데이터 관리</button></footer>
     {modal?.type === 'detail' && active && <Dialog key={'detail'+active.id} title={active.name} detail feedback={notice} onClose={closeDetail}><Detail term={active} saved={saved.has(active.id)} bookmark={() => toggleSave(active.id)} edit={() => openModal({type:'edit',id:active.id})} remove={() => removeTerm(active.id)} notify={notify} /></Dialog>}
     {modal?.type === 'edit' && <Dialog key={'edit'+(active?.id || '')} title={active ? '용어 수정' : '새 용어 추가'} feedback={notice} onClose={() => setModal(active ? {type:'detail',id:active.id} : null)}><Editor term={active || undefined} onSave={saveTerm} onCancel={() => setModal(active ? {type:'detail',id:active.id} : null)} /></Dialog>}

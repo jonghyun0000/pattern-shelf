@@ -1,0 +1,45 @@
+.ps-screen,.ps-wrap,.ps-demo{min-width:0;width:100%;overflow-wrap:anywhere}
+.ps-screen,.ps-wrap{display:grid;place-items:center;overflow:hidden;background:#eff2f7;container-type:inline-size}
+.ps-wrap:not(.ps-live),.ps-mini{height:100%}
+.ps-swatch{width:100%;height:100%;display:grid;place-content:center;text-align:center;gap:6px;padding:6%;font-size:clamp(10px,5cqw,17px)}
+.ps-swatch b,.ps-glyph{font-size:2em}
+.ps-glyph{font-size:clamp(30px,20cqw,62px)}
+.ps-live,.ps-demo{padding:18px;display:grid;grid-template-columns:minmax(0,1fr);background:#f3f3f0;gap:14px;font-size:14px;border-radius:14px}
+.ps-live .ps-swatch{min-height:140px;border-radius:10px}
+.ps-live label,.ps-controls,.ps-controls label,.ps-action{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;max-width:100%}
+.ps-live input,.ps-controls textarea{min-width:0;max-width:100%;border:1px solid #c9c9be;border-radius:7px;padding:6px;accent-color:#3f4133}
+.ps-live input[type=color]{padding:2px;height:36px}
+.ps-controls textarea{width:100%}
+.ps-controls input{accent-color:#393932;width:110px}
+.ps-controls label{font-variant-numeric:tabular-nums;font-size:13px}
+.ps-action{background:white;border-radius:9px;border:1px solid #deded8;font-weight:600;font-size:13px;padding:9px 11px;min-height:38px}
+.ps-action:hover,.ps-action[aria-pressed=true]{background:#302f29;color:white}
+.ps-tip{color:#62635d;text-align:center;font-size:13px;line-height:1.6;word-break:keep-all}
+.ps-demo pre{font-size:12px;max-height:240px;overflow:auto;background:#202323;color:#fdf9e8;border-radius:10px;white-space:pre-wrap;padding:15px;margin:0}
+.ps-screen{background:color-mix(in srgb,var(--brand) 7%,white);grid-template-columns:minmax(0,1fr)}
+.ps-screen:not(.ps-mini){border-radius:12px;border:1px solid #161c311a}
+.ps-chrome{background:white;display:flex;gap:4px;width:100%;align-items:center;padding:11px 14px;border-bottom:1px solid #161c3112}
+.ps-chrome i{width:7px;height:7px;background:#d1d0c9;border-radius:50%}
+.ps-chrome span{margin:auto;padding-right:29px;font-size:11px;color:#595c60}
+.ps-scene{width:100%;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:6%;padding:7%;min-height:245px}
+.ps-scene>div:first-child{display:flex;align-items:flex-start;flex-direction:column;gap:16px;min-width:0}
+.ps-scene small{font-size:10px;letter-spacing:.16em;font-weight:750}
+.ps-title{display:inline-block;line-height:1.2;font-size:clamp(18px,5cqw,38px);letter-spacing:-.04em;word-break:keep-all;color:#1a1b1e;padding-bottom:4px}
+.ps-cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 17px;background-color:var(--brand);color:var(--inkOn);font-weight:650;font-size:14px;border-radius:9px;white-space:nowrap}
+.ps-tile{background-color:var(--brand);color:var(--inkOn);border-radius:16px;width:100%;box-shadow:0 10px 28px #20212014;overflow:hidden}
+.ps-tile>div{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:14%;background:repeating-radial-gradient(circle at 100% 0,transparent 0 11px,#fff2 12px 13px);font-size:clamp(11px,2.6cqw,17px)}
+.ps-screen [id]{cursor:pointer;touch-action:manipulation}
+.ps-mini .ps-tile{width:48%;max-width:110px;border-radius:10px}
+.ps-mini .ps-tile>div{padding:10%;gap:4px}
+.ps-mini .ps-cta{padding:8px 10px;font-size:clamp(10px,5cqw,14px)}
+.ps-mini .ps-title{font-size:clamp(15px,12cqw,33px)}
+@container(max-width:365px){
+ .ps-scene{padding:5%;gap:4%;min-height:200px}
+ .ps-tile>div{padding:18% 3%;gap:6px}
+ .ps-cta{padding:10px 8px;font-size:12px}
+ .ps-scene small{font-size:8px}
+}
+@container(max-width:125px){.ps-mini .ps-tile{width:76%}.ps-mini .ps-cta svg{display:none}}
+@media(max-width:540px){.ps-live,.ps-demo{padding:10px}.ps-action{padding:8px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ps-screen [id],.ps-screen [id]>*{animation:none!important;transition:none!important;transform:none!important}}
+.ps-cta{white-space:normal;max-width:100%;overflow-wrap:anywhere}.ps-tile b{max-width:100%;text-align:center}.ps-scene{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}

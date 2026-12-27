@@ -20,9 +20,14 @@ export default function SourceIndex({initialField, initialGroup}) {
   const [limit,setLimit] = useState(18)
   const words = query.trim().split(/\s+/).filter(Boolean).map(norm)
   const matchesScope = term => matchesFilter(term, field, group)
+  function names(article){
+    const visible=article.terms.filter(matchesScope)
+    return visible.slice(0,8).map(t=>t.name).join(' · ')+(visible.length>8?' 외 '+(visible.length-8).toLocaleString('ko-KR')+'개':'')
+  }
   const list = articles.filter(a => {
     const relevant = a.terms.filter(matchesScope)
     if (!relevant.length) return false
+    if(!words.length)return true
     const hay = norm([a.label,a.host,...relevant.flatMap(t=>[t.name,t.en,...t.keywords])].join(' '))
     return words.every(w=>hay.includes(w))
   })
@@ -32,7 +37,7 @@ export default function SourceIndex({initialField, initialGroup}) {
     {fieldGroups.has(field) && <label className="source-topic">{field === 'PPT 디자인' ? 'PPT 분류' : '세부 분류'}<select aria-label={field === 'PPT 디자인' ? 'PPT 분류' : '세부 분류'} value={group} onChange={e=>{setGroup(e.target.value);setLimit(18)}}>
         <option>전체</option><SlideGroupOptions field={field} includeTopics/></select></label>}
     <p className="source-count" role="status">원문 {list.length}개</p>
-    <ul className="source-list">{list.slice(0,limit).map(a=><li key={a.url}><a href={a.url} target="_blank" rel="noreferrer"><small>{a.host}</small><strong>{a.label} <ExternalLink size={13} aria-label="새 창"/></strong><span>{a.terms.filter(matchesScope).map(t=>t.name).join(' · ')}</span></a></li>)}</ul>
+    <ul className="source-list">{list.slice(0,limit).map(a=><li key={a.url}><a href={a.url} target="_blank" rel="noreferrer"><small>{a.host}</small><strong>{a.label} <ExternalLink size={13} aria-label="새 창"/></strong><span>{names(a)}</span></a></li>)}</ul>
     {list.length===0 && <p className="source-none">다른 저자나 용어로 검색해 보세요.</p>}
     {list.length>limit && <button className="compact-button" onClick={()=>setLimit(n=>n+30)}>원문 더 보기</button>}
   </section>

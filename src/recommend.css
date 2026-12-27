@@ -1,0 +1,56 @@
+.rs{max-width:1110px;margin:10px auto 50px;word-break:keep-all;overflow-wrap:anywhere}
+.rs-head,.rs-row,.rs-brand{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rs-head{margin:12px 0 25px}
+.rs-head small,.rs-head button,.rs-device button,.rs-check,.rs-brand label,.rs-upload,.rs-near,.rs-row button,.rs-detail{display:inline-flex;gap:7px;align-items:center;font-weight:600;font-size:14px}
+.rs-head small{color:#88601b;font-size:11px;letter-spacing:.13em;font-weight:800}
+.rs h1{font-size:clamp(26px,3.5vw,41px);letter-spacing:-.045em;margin:8px 0}
+.rs p{color:#64635d;line-height:1.6;font-size:15px}
+.rs-head button,.rs-row button{flex:none;font-size:13px;color:#605e54}
+.rs-layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start}
+.rs aside,.rs-feature,.rs-ranks button{border:1px solid #e1ded5;border-radius:18px;padding:23px;background:white;min-width:0}
+.rs-options{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}
+.rs-select{display:grid;gap:8px;font-size:14px;font-weight:660;min-width:0}
+.rs-select:nth-child(-n+2){grid-column:1/-1}
+.rs-select select{width:100%;min-width:0;height:44px;padding:0 9px;border-radius:9px;border:1px solid #dcdad1;background:white;font-weight:500}
+.rs-device{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#f3f2ec;border-radius:10px;margin:20px 0 14px}
+.rs-device button{justify-content:center;border-radius:7px;color:#6b6a61;padding:10px 3px}
+.rs-device button[aria-pressed=true]{background:white;color:#262620;box-shadow:0 1px 4px #0001}
+.rs-check input{accent-color:#38372f;width:17px;height:17px;margin:0}
+.rs hr{border:none;border-top:1px solid #e9e6db;margin:20px 0}
+.rs-brand{font-size:14px}
+.rs-brand input{width:30px;height:30px;border:0;padding:0;background:none}
+.rs-near{font-size:13px;margin:7px 0 14px;color:#645d50;text-align:left}
+.rs-upload{width:100%;position:relative;justify-content:center;padding:15px 4px;background:#fff8e5;border:1px dashed #d3b571;color:#664815;border-radius:10px}
+.rs-upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.rs-upload:focus-within{outline:3px solid #795a25}
+.rs aside p{font-size:12px;margin-top:10px}
+.rs-palette{display:flex;gap:9px}
+.rs-palette button{width:32px;height:32px;border-radius:50%;margin-top:14px;border:1px solid #0002}
+.rs-palette button[aria-pressed=true]{outline:2px solid #312e29;outline-offset:2px}
+.rs-result h2{font-size:22px;letter-spacing:-.04em}
+.rs-result h2 small{font-size:14px;color:#807b6e}
+.rs-ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0}
+.rs-ranks button{text-align:left;line-height:1.35;font-weight:680;padding:15px;border-radius:13px;font-size:16px;letter-spacing:-.02em}
+.rs-ranks button:hover{border-color:#977628}
+.rs-ranks button small{display:block;margin-bottom:6px;color:#716c5b;font-size:12px}
+.rs-ranks button[aria-pressed=true]{background:#292922;color:#fff;border-color:#292922}
+.rs-ranks button[aria-pressed=true] small{color:#ffda78}
+.rs-feature h3{font-size:24px;letter-spacing:-.04em}
+.rs-feature p{margin:7px 0}
+.rs-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.rs-tags span{background:#fff2d0;color:#79510a;font-size:12px;font-weight:640;padding:5px 8px;border-radius:6px}
+.rs-feature .ps-demo{background:none;padding:0;gap:10px}
+.rs-feature .ps-tip{font-size:13px;margin:0}
+.rs-feature .ps-controls:last-of-type button:first-child{background:#292922;color:white}
+.rs-detail{margin-top:20px;color:#6a5629;font-size:13px}
+@media(max-width:950px){.rs-layout{grid-template-columns:265px minmax(0,1fr);gap:14px}.rs aside,.rs-feature{padding:15px}.rs-ranks button{font-size:14px;padding:10px}}
+@media(max-width:760px){
+ .rs-layout{grid-template-columns:minmax(0,1fr);gap:21px}.rs-head{margin-bottom:14px;align-items:flex-start;position:relative}
+ .rs-head button{position:absolute;right:0;top:0}.rs-head p{font-size:13px}.rs-options{gap:12px}
+ .rs-select:nth-child(-n+2){grid-column:auto}.rs-select{font-size:13px;gap:5px}.rs-select select{height:39px}
+ .rs-device{margin:13px 0 10px}.rs hr{margin:12px 0}
+ .rs-ranks{gap:6px}.rs-ranks button{padding:9px 7px;font-size:13px}
+ .rs-feature h3{font-size:19px}.rs-feature p{font-size:14px}
+}
+.rs-paging{display:flex;gap:14px}.rs-feature p b{color:#292922}
+.rs-copy{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:14px;font-weight:600}.rs-copy input{flex:1;min-width:0;border:1px solid #e1ded5;border-radius:8px;padding:9px 12px;font-size:16px;font-weight:450}

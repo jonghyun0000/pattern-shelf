@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  terms, fields, fieldOf, fieldGroups, latestTerms, latest, editions, previous, second, matchesFilter, slideTopics
+  terms, fields, fieldOf, fieldGroups, latestTerms, latest, editions, previous, second, third, matchesFilter, slideTopics
 } from '../src/terms.js'
 import {parseLibrary} from '../src/library.js'
 
@@ -9,8 +9,8 @@ const byId = new Map(terms.map(t => [t.id, t]))
 const recent = new Set(latestTerms.map(t => t.id))
 assert.equal(byId.size, terms.length, 'Duplicate term ID')
 assert.equal(recent.size, latestTerms.length, 'Duplicate addition')
-assert.equal(recent.size, 1000)
-assert.equal(terms.length, 4177)
+assert.equal(recent.size, 11767)
+assert.equal(terms.length, 15944)
 
 for (const t of terms) {
   const field = fieldOf(t)
@@ -34,10 +34,10 @@ for (const property of ['name','en']) {
   }
 }
 
-assert.equal(fields.length, 44)
+assert.equal(fields.length, 49)
 assert.equal(editions.get(previous).length, 1000)
 assert.equal(editions.get(second).length, 1000)
-assert.equal(new Set([...editions.values()].flat().map(t=>t.id)).size,3000)
+assert.equal(new Set([...editions.values()].flat().map(t=>t.id)).size,14767)
 assert(editions.get(previous).every(t=>!recent.has(t.id)))
 for (const term of [...editions.values()].flat()) {
   assert.equal(byId.get(term.id), term)
@@ -89,11 +89,12 @@ for (const [topic, groups] of slideTopics) {
 const totals = field => Object.fromEntries(fieldGroups.get(field).map(group =>
   [group, terms.filter(t => matchesFilter(t, field, group)).length]))
 const counts = totals(latest)
-assert.deepEqual(counts, {
+assert.deepEqual(counts, {'웹 효과':120,'그라디언트':376,'SVG 아이콘':4865,'디자인 색상':4947,'이모지 확장':1459})
+assert.deepEqual(totals(third), {
   '웹 색상':139, HTML:100, '단위 변환':100, '파일 형식':121, 'HTTP 상태':60, '정규식':60,
   '마크다운':40, '수학 기호':80, '편집 기호':60, '이모지':120, '현지화':120,
 })
-for (const t of latestTerms) {
+for (const t of editions.get(third)) {
   const d=t.atlas
   if (d.pattern) assert(new RegExp(d.pattern, 'gu').test(d.sample),t.id)
   if (d.factor) assert(Number.isFinite(d.factor) && d.factor>0 && Number.isFinite(d.offset))
@@ -113,3 +114,42 @@ const restored = parseLibrary(JSON.stringify({version:1, custom, saved}))
 assert.deepEqual(restored.saved, saved)
 assert.deepEqual(restored.custom.map(t => t.group), custom.map(t => t.group))
 console.log(terms.length + ' terms in ' + fields.length + ' fields. Additions:', counts)
+
+const {effects,rank,sites,moods,goals,cssFor,effectId} = await import('../src/domains/effects.js')
+for (const t of terms) assert(t.keywords.every(k=>typeof k==='string'),t.id)
+const icons=new Map()
+const values=new Set()
+for(const t of latestTerms){
+  const {slug,chunk,hex,stops,sign,f}=t.world
+  let value
+  if(slug){
+    if(!icons.has(chunk)){
+      const path=new URL('../src/domains/world/icons/'+chunk+'.json',import.meta.url)
+      icons.set(chunk,new Map(JSON.parse(readFileSync(path,'utf8'))))
+    }
+    const paths=icons.get(chunk).get(slug)
+    assert(paths.length&&paths.every(p=>p.d),t.id)
+    value=JSON.stringify(paths)
+  }else if(hex){
+    assert.match(hex,/^#[a-f0-9]{6}$/)
+    value=hex
+  }else if(stops){
+    assert(stops.length>=2&&stops.every(c=>/^#[a-f0-9]{6}$/.test(c)))
+    value=stops.join(',')
+  }else if(sign)value=sign
+  else value=f.css?f.extra+f.css.replace(/@keyframes \w+/,''):f.active
+  assert(value&&!values.has(value),t.id)
+  values.add(value)
+}
+for(const f of effects){
+  assert.equal(byId.get(effectId(f)).world.f,f)
+  assert(cssFor(f,'#112233',300).includes('prefers-reduced-motion'))
+}
+let checks=0
+for(const site of sites.keys())for(const mood of moods.keys())for(const goal of goals.keys())
+for(const touch of [true,false])for(const reduce of [true,false])for(const target of ['자동','카드','버튼','제목']){
+  const result=rank({site,mood,goal,touch,reduce,target})
+  assert(result.length&&result.every(f=>(!touch||f.mode!=='pointer')&&(!reduce||f.mode==='still')&&(target==='자동'||f.target===target)))
+  checks++
+}
+console.log('Recommendation profiles checked:',checks)

@@ -1,3 +1,4 @@
+import {worldCollections} from './domains/world-terms.js'
 import {atlasCollections} from './domains/atlas-terms.js'
 import {codebookTerms} from './domains/codebook-terms.js'
 import {tableLabTerms} from './domains/tablelab-terms.js'
@@ -78,7 +79,7 @@ const priorCollections = [
   choose(tableLabTerms, 'SQL'), choose(tableLabTerms, '데이터 분석'), choose(commerceTerms, '디지털 마케팅'),
   choose(commerceTerms, '이커머스'), officeTerms, musicLabTerms,
 ]
-const additions = [...atlasCollections, ...priorCollections]
+const additions = [...worldCollections, ...atlasCollections, ...priorCollections]
 export const newFields = additions.map(list => list[0].category)
 export const fields = ['UI 디자인', 'PPT 디자인', ...newFields, '엑셀·시트', '디자인 기법', '영상·음향 효과', 'API 키·인증', 'API 연동', '업무 자동화', '인터랙션', '모션·포인터', '영상 촬영', '영상 편집', '색보정', '오디오', '블로그·출판', '타이포그래피', '경영·마케팅', '사업계획서·문서', 'React', 'API·데이터', 'Git·배포', '기획·분석', '웹 접근성']
 export const categories = [...uiCategories, ...fields.slice(1)]
@@ -86,23 +87,27 @@ export const fieldOf = term => uiCategories.includes(term.category) ? 'UI 디자
 
 export const latest = '새로 추가'
 export const previous = '1차 모음'
+export const third = '3차 모음'
 export const second = '2차 모음'
 const previousGroups = [
   ['서체 견본', specimenTerms], ['색상 팔레트', paletteTerms], ['PPT 단축키', shortcutTerms],
   ['엑셀·시트', formulaTerms], ['디자인 기법', styleLabTerms], ['영상·음향 효과', studioTerms],
 ]
 const newShelves = additions.map(grouped)
-export const latestTerms = alternate(newShelves.slice(0,atlasCollections.length))
-const secondTerms = alternate(newShelves.slice(atlasCollections.length))
+export const latestTerms = alternate(worldCollections.map(grouped))
+const thirdTerms = alternate(atlasCollections.map(grouped))
+const secondTerms = alternate(priorCollections.map(grouped))
 const previousTerms = alternate(previousGroups.map(([, list]) => grouped(list)))
-export const editions = new Map([[latest, latestTerms], [second, secondTerms], [previous, previousTerms]])
+export const editions = new Map([[latest, latestTerms], [third, thirdTerms], [second, secondTerms], [previous, previousTerms]])
 const labels = new Map([
   [latest, new Map(latestTerms.map(term => [term.id, term.category]))],
+  [third, new Map(thirdTerms.map(term => [term.id, term.category]))],
   [second, new Map(secondTerms.map(term => [term.id, term.category]))],
   [previous, new Map(previousGroups.flatMap(([group, list]) => list.map(term=>[term.id,group])))],
 ])
 export const fieldGroups = new Map([
-  [latest, atlasCollections.map(list=>list[0].category)],
+  [latest, worldCollections.map(list=>list[0].category)],
+  [third, atlasCollections.map(list=>list[0].category)],
   [second, priorCollections.map(list=>list[0].category)],
   [previous, previousGroups.map(([group]) => group)],
   ...additions.map(list => [list[0].category, groupsOf(list)]),

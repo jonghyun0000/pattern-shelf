@@ -2,14 +2,19 @@
 
 발표 디자인·개발·업무 자동화·경영·영상 제작·블로그 운영의 실무 용어를 카드에서 직접 조작해 보는 한국어 사전입니다. 방문자마다 자신의 북마크와 용어를 보관할 수 있습니다. React와 Vite로 만들었습니다.
 
-[사전 열기](https://pattern-shelf-blue.vercel.app/) · [새로 추가한 1,000개](https://pattern-shelf-blue.vercel.app/#new) · [2차 모음 1,000개](https://pattern-shelf-blue.vercel.app/#second) · [1차 모음 1,000개](https://pattern-shelf-blue.vercel.app/#previous) · [PPT 차트 42종](https://pattern-shelf-blue.vercel.app/#field/PPT%20%EB%94%94%EC%9E%90%EC%9D%B8/%EC%B0%A8%ED%8A%B8%20%EC%84%A0%ED%83%9D) · [실습 가이드](https://pattern-shelf-blue.vercel.app/#guide/ppt) · [마그네틱 버튼](https://pattern-shelf-blue.vercel.app/#term/magnetic-button) · [돌리 줌](https://pattern-shelf-blue.vercel.app/#term/film-dolly-zoom) · [J컷](https://pattern-shelf-blue.vercel.app/#term/film-j-cut)
+[사전 열기](https://pattern-shelf-blue.vercel.app/) · [효과 추천](https://pattern-shelf-blue.vercel.app/#recommend) · [신규 11,767개](https://pattern-shelf-blue.vercel.app/#new) · [3차 모음 1,000개](https://pattern-shelf-blue.vercel.app/#third) · [2차 모음 1,000개](https://pattern-shelf-blue.vercel.app/#second) · [1차 모음 1,000개](https://pattern-shelf-blue.vercel.app/#previous) · [PPT 차트 42종](https://pattern-shelf-blue.vercel.app/#field/PPT%20%EB%94%94%EC%9E%90%EC%9D%B8/%EC%B0%A8%ED%8A%B8%20%EC%84%A0%ED%83%9D) · [실습 가이드](https://pattern-shelf-blue.vercel.app/#guide/ppt) · [마그네틱 버튼](https://pattern-shelf-blue.vercel.app/#term/magnetic-button) · [돌리 줌](https://pattern-shelf-blue.vercel.app/#term/film-dolly-zoom) · [J컷](https://pattern-shelf-blue.vercel.app/#term/film-j-cut)
 
 ## 기획
 
-정확한 이름을 알면 검색하고, 이름이 생각나지 않으면 예시 화면을 훑어볼 수 있게 두 탐색 경로를 함께 제공합니다. 44개 분야에 4,177개 용어를 담았습니다. 전체 보기에서는 분야를 번갈아 보여 주고, 분야를 고르면 해당 예시만 살펴볼 수 있습니다. 영상은 자체 제작한 장면으로 촬영·편집을 모의 체험하며, 오디오 샘플은 듣기 버튼을 눌러 재생합니다.
+정확한 이름을 알면 검색하고, 이름이 생각나지 않으면 예시 화면을 훑어볼 수 있게 두 탐색 경로를 함께 제공합니다. 49개 분야에 15,944개 용어와 디자인 자료를 담았습니다. 전체 보기에서는 분야를 번갈아 보여 주고, 분야를 고르면 해당 예시만 살펴볼 수 있습니다. 영상은 자체 제작한 장면으로 촬영·편집을 모의 체험하며, 오디오 샘플은 듣기 버튼을 눌러 재생합니다.
 
 | 분야 | 용어 수 | 체험 예시 |
 | --- | ---: | --- |
+| 웹 효과 | 120 | 마우스·터치 반응과 등장·퇴장 효과를 조절하고 React 코드와 CSS를 복사합니다. |
+| 그라디언트 | 376 | 방향과 색 순서를 바꿔 CSS 배경을 만듭니다. |
+| SVG 아이콘 | 4,865 | 색상·크기·굵기를 맞추고 SVG를 저장합니다. |
+| 디자인 색상 | 4,947 | HEX와 글자색 대비를 확인합니다. |
+| 이모지 확장 | 1,459 | 제목이나 알림에 쓸 기호와 HTML 문자 참조를 복사합니다. |
 | 웹 색상 | 139 | 글자색과 문구를 바꾸고 명암비를 확인한 뒤 HEX, RGB, CSS를 복사합니다. |
 | HTML | 100 | 태그의 실제 렌더링 또는 설정 예시를 확인합니다. |
 | 단위 변환 | 100 | 온도, 길이, 인쇄 치수 등의 값을 입력하고 단위를 맞바꿉니다. |
@@ -67,7 +72,20 @@
 
 ## 새 항목 활용법
 
-[새로 추가](https://pattern-shelf-blue.vercel.app/#new)에서 11개 분야를 선택할 수 있습니다.
+[효과 추천](https://pattern-shelf-blue.vercel.app/#recommend)에서 사이트 유형, 목표, 분위기, 대상, 기기와 동작 줄이기를 정합니다. 유형을 바꾸면 기본 목표가 자동으로 바뀝니다. 직접 입력한 문구와 지정한 색상으로 미리 보고 React와 CSS를 복사할 수 있습니다. 화면 캡처는 브라우저에서 대표색 후보를 뽑는 데만 씁니다. 서버에 업로드하지 않습니다.
+
+추천은 브라우저에서 실행하는 규칙 기반 방식입니다. 사이트 유형, 목표, 분위기와 어울리는 효과에 점수를 더합니다. 터치에서는 포인터 추적을 제외하고 동작 줄이기에서는 이동 없는 반응만 남깁니다. 퇴장과 큰 흔들림 등은 사전에서 따로 볼 수 있습니다. 북마크는 효과 항목을 저장하며 개인화한 코드가 필요하면 복사해 두세요.
+
+[신규 자료](https://pattern-shelf-blue.vercel.app/#new)에는 직접 구성한 웹 반응 24개와 아래 공개 자료를 바탕으로 만든 예시가 있습니다. 아이콘 파일은 분류별로 나눠 필요할 때 불러옵니다.
+
+- [Animate.css 4.1.1](https://github.com/animate-css/animate.css)에서 96개 키프레임과 회전축을 가져왔습니다. [라이선스](public/licenses/Animate.txt)
+- [Tabler 3.62.0](https://github.com/tabler/tabler-icons)의 선형 아이콘을 사용합니다. 로고와 숫자·알파벳 전용 분류를 제외했습니다. [라이선스](public/licenses/Tabler.txt)
+- [Color Name List 14.90.0](https://github.com/meodai/color-names)의 Best Of 색상과 [uiGradients](https://github.com/Ghosh/uiGradients)의 색상 배열을 사용합니다. 색 분류는 HSL 기반이며 사이트의 가까운 색은 RGB 거리로 계산합니다. [색 이름 이용 조건](public/licenses/ColorNames.txt) · [그라디언트 이용 조건](public/licenses/uiGradients.txt)
+- [Unicode Emoji](https://unicode.org/emoji/charts/full-emoji-list.html)와 [CLDR](https://cldr.unicode.org/)에서 한국어·영어 이름을 지원하는 항목을 골랐습니다. [라이선스](public/licenses/Unicode.txt)
+
+## 3차 모음
+
+[3차 모음](https://pattern-shelf-blue.vercel.app/#third)에서 11개 분야를 선택할 수 있습니다.
 
 - [웹 색상](https://pattern-shelf-blue.vercel.app/#term/atlas-color-rebeccapurple)은 같은 색상값의 별칭을 묶었습니다. 단위 변환은 최대 유효숫자 10자리로 표시합니다.
 - [HTTP 401](https://pattern-shelf-blue.vercel.app/#term/atlas-status-401)과 403을 비교하거나 [정규식](https://pattern-shelf-blue.vercel.app/#term/atlas-regex-1)으로 문장 속 숫자를 찾아 보세요.
